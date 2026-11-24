@@ -6,14 +6,12 @@ export class CustomEyebrow extends LiteElement {
       :host {
         display: inline-flex;
         width: fit-content;
-        padding: 8px 14px;
-        border-radius: 999px;
-        background: rgba(168, 84, 39, 0.1);
+        padding: 0;
         color: var(--md-sys-color-primary);
         text-transform: uppercase;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.1em;
         font-size: 12px;
-        font-weight: 800;
+        font-weight: 700;
       }
     `
   ]

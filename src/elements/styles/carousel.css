@@ -2,15 +2,11 @@
   --carousel-glow-rgb: ${DEFAULT_GLOW_RGB};
   position: relative;
   overflow: hidden;
-  border-radius: 22px;
-  box-shadow:
-    0 22px 46px rgba(0, 0, 0, 0.28),
-    0 0 64px -24px rgba(var(--carousel-glow-rgb), 0.52);
+  border-radius: 4px;
+  box-shadow: none;
   height: auto;
   display: block;
-  background:
-    radial-gradient(circle at top, rgba(var(--carousel-glow-rgb), 0.16), transparent 58%),
-    linear-gradient(180deg, rgba(35, 26, 22, 0.96), rgba(22, 16, 13, 0.98));
+  background: #e8e8e4;
   margin: 0;
   transition:
     box-shadow 240ms ease,
@@ -22,20 +18,27 @@
   width: 100%;
   height: 0;
   padding-bottom: 66%;
-  border-radius: 22px;
+  border-radius: 4px;
   touch-action: pan-y pinch-zoom;
-  background:
-    radial-gradient(circle at top, rgba(var(--carousel-glow-rgb), 0.18), transparent 60%),
-    rgba(43, 32, 27, 0.82);
+  background: #252522;
 }
-.carousel::after {
-  content: '';
+.fullscreen-trigger {
   position: absolute;
-  inset: auto 0 0 0;
-  height: 28%;
-  background: linear-gradient(180deg, transparent, rgba(20, 12, 9, 0.42));
-  z-index: 2;
-  pointer-events: none;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: zoom-in;
+}
+.fullscreen-trigger:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary, #d35218);
+  outline-offset: -4px;
+}
+:host([fullscreen]) .fullscreen-trigger { display: none; }
+.carousel::after {
+  display: none;
 }
 .carousel img {
   position: absolute;
@@ -55,7 +58,7 @@
     opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
   will-change: transform, opacity;
-  border-radius: 22px;
+  border-radius: 4px;
 }
 .carousel img.previous {
   transform-origin: left;
@@ -74,17 +77,7 @@
   opacity: 1 !important;
 }
 .indicators {
-  position: absolute;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  z-index: 3;
-  gap: 6px;
-  padding: 8px;
-  border-radius: 999px;
-  background: rgba(11, 8, 6, 0.56);
-  backdrop-filter: blur(10px);
+  display: none;
 }
 .counter {
   position: absolute;
@@ -97,9 +90,9 @@
   min-width: 64px;
   min-height: 34px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: rgba(11, 8, 6, 0.62);
-  color: var(--md-sys-color-on-surface);
+  color: #ffffff;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -109,7 +102,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: auto;
+  width: 44px;
+  min-height: 44px;
   box-sizing: border-box;
   padding: 5px 4px;
   cursor: pointer;
@@ -131,9 +125,21 @@
     width 0.24s ease;
 }
 .indicator.active {
-  background: var(--md-sys-color-on-surface);
+  background: #ffffff;
   width: 40px;
-  box-shadow: 0 0 0 4px rgba(var(--carousel-glow-rgb), 0.28);
+  box-shadow: none;
+}
+
+:host([minimal]) .indicators {
+  display: none;
+}
+
+:host([minimal]) .counter {
+  min-width: 52px;
+  min-height: 30px;
+  background: rgba(20, 20, 20, 0.48);
+  color: #ffffff;
+  font-size: 12px;
 }
 :host([fullscreen]) img {
   margin: auto;
@@ -146,20 +152,28 @@ custom-icon-button {
   transition:
     opacity 0.2s ease-out,
     transform 0.2s ease-out;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: rgba(14, 10, 8, 0.46);
   backdrop-filter: blur(10px);
   touch-action: manipulation;
 }
+custom-icon-button[icon='close'],
+custom-icon-button[icon='pause'],
+custom-icon-button[icon='resume'] {
+  display: none;
+}
 custom-icon-button[icon='arrow_back'],
 custom-icon-button[icon='arrow_forward'] {
   transition: opacity 0.2s ease-in;
-  opacity: 1;
+  opacity: 0;
 }
 .carousel:hover custom-icon-button[icon='arrow_back'],
-.carousel:hover custom-icon-button[icon='arrow_forward'] {
+.carousel:hover custom-icon-button[icon='arrow_forward'],
+.carousel:focus-within custom-icon-button[icon='arrow_back'],
+.carousel:focus-within custom-icon-button[icon='arrow_forward'] {
+  opacity: 1;
   transform: translateY(-50%) scale(1.04);
 }
 custom-icon-button[icon='arrow_back'] {
@@ -207,11 +221,16 @@ custom-icon-button[icon='arrow_forward'] {
   width: 100%;
   padding: 0;
   box-sizing: border-box;
-  border-radius: 22px;
+  border-radius: 0;
   object-fit: contain;
 }
 
 @media (max-width: 800px) {
+  custom-icon-button[icon='arrow_back'],
+  custom-icon-button[icon='arrow_forward'] {
+    opacity: 0.82;
+  }
+
   .carousel {
     padding-bottom: 74%;
   }
@@ -223,9 +242,7 @@ custom-icon-button[icon='arrow_forward'] {
   }
 
   .indicators {
-    bottom: 14px;
-    max-width: calc(100% - 28px);
-    overflow-x: auto;
+    display: none;
   }
 
   .indicator.active {
@@ -242,7 +259,15 @@ custom-icon-button[icon='arrow_forward'] {
 :host([fullscreen]) custom-icon-button[icon='arrow_forward'] {
   right: 48px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
 :host([fullscreen]) custom-icon-button[icon='close'] {
+  display: block;
   top: 24px;
   right: 48px;
   z-index: 10;
@@ -250,6 +275,7 @@ custom-icon-button[icon='arrow_forward'] {
   transition: opacity 0.2s ease-in;
 }
 :host([fullscreen]:not([paused])) custom-icon-button[icon='pause'] {
+  display: block;
   bottom: 24px;
   z-index: 10;
   left: 50%;
@@ -257,6 +283,7 @@ custom-icon-button[icon='arrow_forward'] {
   opacity: 1;
 }
 :host([fullscreen][paused]) custom-icon-button[icon='resume'] {
+  display: block;
   bottom: 24px;
   z-index: 10;
   left: 50%;

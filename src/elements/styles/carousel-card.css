@@ -2,15 +2,13 @@
   --card-glow-rgb: 168, 84, 39;
   display: block;
   position: relative;
-  border-radius: var(--card-radius, 24px);
-  padding: 18px 18px 22px;
+  border-radius: 0;
+  padding: 0 0 28px;
   max-width: 420px;
-  background:
-    radial-gradient(circle at top, rgba(var(--card-glow-rgb), 0.14), transparent 58%),
-    linear-gradient(180deg, rgba(35, 26, 22, 0.94), rgba(22, 16, 13, 0.96));
-  color: var(--md-sys-color-on-surface, #fff);
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
   box-shadow: none;
-  border: 1px solid rgba(var(--card-glow-rgb), 0.22);
+  border: 0;
   top: 0;
   transition:
     top 180ms ease,
@@ -20,7 +18,7 @@
 }
 
 :host(:hover) {
-  top: -4px;
+  top: 0;
   box-shadow: none;
 }
 
@@ -30,9 +28,14 @@
   text-decoration: none;
 }
 
+.card-link:focus-visible {
+  outline: 3px solid rgba(211, 82, 24, 0.3);
+  outline-offset: 3px;
+}
+
 custom-carousel {
   margin-bottom: 18px;
-  border-radius: var(--card-radius, 16px);
+  border-radius: 4px;
   overflow: hidden;
 }
 
@@ -49,9 +52,9 @@ custom-carousel {
   display: inline-flex;
   align-items: center;
   min-height: 28px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 11px;
+  padding: 0;
+  border-radius: 0;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -59,16 +62,16 @@ custom-carousel {
 
 .kicker {
   color: var(--md-sys-color-primary);
-  background: rgba(168, 84, 39, 0.18);
+  background: transparent;
 }
 
 .count {
   color: var(--md-sys-color-on-surface-variant);
-  background: rgba(53, 39, 33, 0.9);
-  border: 1px solid rgba(204, 173, 150, 0.08);
+  background: transparent;
+  border: 0;
 }
 
-h4 {
+h2 {
   font-size: 1.45rem;
   font-family: var(--font-display);
   font-weight: 700;

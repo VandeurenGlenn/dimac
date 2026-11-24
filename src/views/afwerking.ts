@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'afwerking-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -120,7 +122,8 @@ export default customElements.define(
           .card {
             border-radius: 16px;
             padding: 18px;
-            background: rgba(41, 30, 25, 0.5);
+            background: #ffffff;
+            border: 1px solid #e2e2dd;
             display: grid;
             gap: 10px;
           }
@@ -137,16 +140,16 @@ export default customElements.define(
         </style>
         <main>
           <section class="hero">
-            <span class="eyebrow">Dienst — Afwerking</span>
-            <h1>Afwerking die het verschil maakt</h1>
+            <span class="eyebrow">Binnenafwerking · regio Diest</span>
+            <h1>De laatste centimeters maken het verschil.</h1>
             <p>
-              Gyproc, schilderwerken en vloerwerken bepalen hoe een woning uiteindelijk aanvoelt.
-              Dimac zorgt voor een verzorgde afwerking met oog voor detail en samenhang.
+              We laten wanden, plafonds, vloeren en schilderwerk visueel op elkaar aansluiten.
+              Aansluitingen, randen en materiaalovergangen krijgen daarbij evenveel aandacht als de grote vlakken.
             </p>
           </section>
 
           <section>
-            <h2>Onderdeel van een groter geheel</h2>
+            <h2>Afwerking zonder losse eindjes</h2>
             <div class="grid">
               ${this.onderdelen.map(
                 (item) => html`

@@ -3,10 +3,10 @@ import './eyebrow.js'
 import styles from './styles/section.css' with { type: 'css' }
 export class CustomSection extends LiteElement {
   @property({ type: String }) accessor type: 'hero' | 'media' = 'hero'
-  @property({ type: String }) accessor title
-  @property({ type: String }) accessor subtitle
-  @property({ type: String }) accessor description
-  @property({ type: String }) accessor eyebrow
+  @property({ type: String }) accessor title = ''
+  @property({ type: String }) accessor subtitle = ''
+  @property({ type: String }) accessor description = ''
+  @property({ type: String }) accessor eyebrow = ''
   @property({ type: Boolean, reflect: true }) accessor bubbles = false
 
   #renderLabel() {
@@ -31,7 +31,7 @@ export class CustomSection extends LiteElement {
 
   #renderSubtitle() {
     if (this.subtitle) {
-      return html`<h4>${this.subtitle}</h4>`
+      return html`<p class="subtitle">${this.subtitle}</p>`
     }
     return null
   }

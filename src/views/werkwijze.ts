@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'werkwijze-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -15,19 +17,19 @@ export default customElements.define(
       },
       {
         title: 'Analyse en advies',
-        text: 'U krijgt duidelijke inzichten, concrete mogelijkheden en een aanpak die technisch en praktisch klopt.'
+        text: 'We leggen prioriteiten, technische randvoorwaarden en haalbare keuzes naast elkaar.'
       },
       {
         title: 'Offerte en planning',
-        text: 'We maken een transparante offerte op en stemmen de uitvoering af in een heldere planning.'
+        text: 'U ziet welke werken inbegrepen zijn, welke keuzes nog openstaan en hoe de uitvoering wordt opgebouwd.'
       },
       {
         title: 'Uitvoering',
-        text: 'Dimac coördineert en realiseert uw project van A tot Z met één aanspreekpunt en korte opvolging.'
+        text: 'Eén projectverantwoordelijke stemt vakmensen en leveringen af en houdt u op de hoogte.'
       },
       {
         title: 'Oplevering',
-        text: 'Alles wordt correct afgewerkt, gecontroleerd en opgeleverd zonder losse eindjes.'
+        text: 'We controleren het uitgevoerde werk, bespreken de laatste punten en leveren samen met u op.'
       }
     ]
 
@@ -85,7 +87,7 @@ export default customElements.define(
             display: inline-flex;
             width: fit-content;
             padding: 7px 12px;
-            border-radius: 999px;
+            border-radius: 10px;
             background: rgba(168, 84, 39, 0.12);
             color: var(--md-sys-color-primary);
             text-transform: uppercase;
@@ -136,7 +138,7 @@ export default customElements.define(
             align-items: center;
             justify-content: center;
             min-height: 50px;
-            border-radius: 999px;
+            border-radius: 10px;
             padding: 0 22px;
             text-decoration: none;
             font-weight: 700;
@@ -151,7 +153,7 @@ export default customElements.define(
           }
 
           .btn-primary {
-            background: linear-gradient(135deg, var(--md-sys-color-primary), #8c421b);
+            background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
           }
 
@@ -230,10 +232,10 @@ export default customElements.define(
         <main>
           <section class="hero">
             <span class="eyebrow">Werkwijze</span>
-            <h1>Zo verloopt een traject bij Dimac</h1>
+            <h1>Van eerste vraag tot verzorgde oplevering.</h1>
             <p>
-              Van eerste analyse tot oplevering. Dimac houdt uw renovatie- of bouwproject helder,
-              gestructureerd en technisch goed afgestemd.
+              U weet wie beslist, wie uitvoert en wat de volgende stap is. Zo blijft uw renovatie
+              beheersbaar, ook wanneer verschillende vakmensen na elkaar aan het werk zijn.
             </p>
           </section>
 
@@ -263,10 +265,8 @@ export default customElements.define(
 
           <section>
             <h2>Niet zeker waar te beginnen?</h2>
-            <p>
-              Start met een woningscan. Zo weet u beter wat nodig is vóór de werken starten — en
-              wordt de scan verrekend als u met Dimac aan de slag gaat.
-            </p>
+            <p>Start met een woningscan, zo weet u beter wat nodig is vóór de werken starten.</p>
+            <p>Of weet je al wat je wilt, dan kan je altijd een offerte aanvragen.</p>
             <div class="cta-row">
               <a
                 class="btn btn-primary"

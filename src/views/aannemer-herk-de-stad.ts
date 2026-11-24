@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'aannemer-herk-de-stad-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -94,20 +96,20 @@ export default customElements.define(
         </style>
         <main>
           <section class="hero">
-            <span class="eyebrow">Verborgen landingspagina</span>
-            <h1>Aannemer in Herk-de-Stad voor renovatie en bouw</h1>
+            <span class="eyebrow">Dimac · actief in Herk-de-Stad</span>
+            <h1>Uw renovatie in Herk-de-Stad, als één geheel gepland.</h1>
             <p>
-              Dimac is actief in Herk-de-Stad voor renovaties, totaalprojecten en technische werken
-              met één aanspreekpunt en duidelijke opvolging.
+              We combineren bouwkundige ingrepen, elektriciteit, sanitair en afwerking in één
+              uitvoerbaar traject, van eerste plaatsbezoek tot laatste detail.
             </p>
           </section>
           <section>
-            <h2>Van analyse tot uitvoering</h2>
+            <h2>De juiste volgorde voorkomt dubbel werk</h2>
             <ul>
               <li>Woningscan als slimme eerste stap</li>
               <li>Totaalrenovatie en nieuwbouw met structuur</li>
               <li>Keuken, badkamer, sanitair en elektriciteit geïntegreerd</li>
-              <li>Correcte planning en lokaal opgevolgde uitvoering</li>
+              <li>Een planning waarin ruwbouw, technieken en afwerking op elkaar volgen</li>
             </ul>
           </section>
         </main>

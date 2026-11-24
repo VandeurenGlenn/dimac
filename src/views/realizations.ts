@@ -6,21 +6,25 @@ import './../elements/section.js'
 export default customElements.define(
   'realizations-view',
   class extends LiteElement {
-    @property({ type: Object, consumes: 'realizationsManifest' }) accessor manifest
+    @property({ type: String }) accessor selectedPlace = 'Alle plaatsen'
+    @property({ type: Object, consumes: 'realizationsManifest' }) accessor manifest: Record<
+      string,
+      string[]
+    > = {}
 
-    private loadedResolve: (value: boolean) => void
+    private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
     })
     async firstRender(): Promise<void> {
-      await (this.shadowRoot.querySelector('custom-carousel-card') as CustomCarouselCard | null)
+      await (this.shadowRoot?.querySelector('custom-carousel-card') as CustomCarouselCard | null)
         ?.loaded
       this.loadedResolve(true)
     }
 
     async onChange(propertyKey: string, value: any): Promise<void> {
       if (propertyKey === 'manifest') {
-        await (this.shadowRoot.querySelector('custom-carousel-card') as CustomCarouselCard | null)
+        await (this.shadowRoot?.querySelector('custom-carousel-card') as CustomCarouselCard | null)
           ?.loaded
         this.loadedResolve(true)
       }
@@ -51,18 +55,18 @@ export default customElements.define(
       const lower = value.toLowerCase()
       const imageCount = images?.length || 0
       if (lower.includes('postbaan')) {
-        return `Residentiele afwerking en interieurbeelden uit een projectdossier met ${imageCount} foto${imageCount === 1 ? '' : "'s"}.`
+        return `Keuken en leefruimte als één rustig interieur, met aansluitende materialen en geïntegreerde technieken.`
       }
       if (lower.includes('oudebaan')) {
-        return `Renovatie- en afwerkingsmomenten die de technische en visuele opbouw van het project tonen in ${imageCount} beelden.`
+        return `Een blik op de opbouw en afwerking van deze renovatie, van werffase tot afgewerkt interieur.`
       }
       if (lower.includes('sintjan') || lower.includes('koning') || lower.includes('demer')) {
-        return `Interieur- en afwerkingsdetails uit een residentieel project, samengebracht in ${imageCount} geselecteerde beelden.`
+        return `Materialen, maatwerk en technische details zorgvuldig samengebracht in een afgewerkt wooninterieur.`
       }
       if (lower.includes('turnhoutsebaan') || lower.includes('bosbessenstraat')) {
-        return `Een selectie beelden die materiaal, uitvoering en voortgang binnen dit project overzichtelijk tonen.`
+        return `Van ruwbouw tot afwerking: beelden die tonen hoe de verschillende fases op elkaar aansluiten.`
       }
-      return `Een beknopte selectie van ${imageCount} beelden die het uitgevoerde werk en de afwerkingsgraad zichtbaar maakt.`
+      return `${imageCount} beelden van het uitgevoerde werk, met aandacht voor materiaalkeuzes en aansluitdetails.`
     }
 
     #sortedProjects() {
@@ -72,6 +76,9 @@ export default customElements.define(
     }
 
     render() {
+      const projects = this.#sortedProjects()
+      const places = [...new Set(projects.map(([key]) => this.#projectKicker(key)))].sort((a, b) => a.localeCompare(b, 'nl'))
+      const visibleProjects = projects.filter(([key]) => this.selectedPlace === 'Alle plaatsen' || this.#projectKicker(key) === this.selectedPlace)
       return html`
         <style>
           :host {
@@ -90,11 +97,12 @@ export default customElements.define(
           }
 
           .intro {
-            background: var(--md-sys-color-surface);
-            border: var(--surface-border);
-            border-radius: var(--panel-radius);
-            box-shadow: var(--card-shadow);
-            padding: clamp(32px, 4vw, 52px);
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid #d9d9d4;
+            border-radius: 0;
+            box-shadow: none;
+            padding: clamp(40px, 6vw, 80px) 0;
             display: grid;
             gap: 16px;
           }
@@ -102,9 +110,9 @@ export default customElements.define(
           .eyebrow {
             display: inline-flex;
             width: fit-content;
-            padding: 8px 14px;
-            border-radius: 999px;
-            background: rgba(168, 84, 39, 0.1);
+            padding: 0;
+            border-radius: 0;
+            background: transparent;
             color: var(--md-sys-color-primary);
             text-transform: uppercase;
             letter-spacing: 0.12em;
@@ -140,6 +148,16 @@ export default customElements.define(
             max-width: none;
           }
 
+          .project-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+          .project-tools label { font-weight: 650; }
+          .project-tools select {
+            font: inherit; color: inherit; padding: 12px 36px 12px 14px;
+            border: 1px solid #cfcfc9; border-radius: 6px; background: #fff;
+            min-height: 48px; max-width: 100%;
+          }
+          .project-tools select:focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: 3px; }
+          .project-tools p { font-size: 0.9rem; }
+
           @media (max-width: 1500px) {
             .card-container {
               grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -162,12 +180,19 @@ export default customElements.define(
           <custom-section
             type="hero"
             eyebrow="Realisaties"
-            title="Projecten die overtuigen door materiaalkeuze, uitvoering en technische samenhang."
-            description="Een selectie van uitgevoerde werken die toont hoe Dimac ruimtes opwaardeert: helder opgebouwd, zorgvuldig gedetailleerd en professioneel afgewerkt. Geen losse snapshots, maar projectbeelden die de kwaliteit van de uitvoering tastbaar maken.">
+            title="Werk dat voor zichzelf spreekt."
+            description="Bekijk echte projecten tijdens en na de uitvoering. Zo ziet u niet alleen het eindbeeld, maar ook wat erachter zit.">
           </custom-section>
 
+          <div class="project-tools">
+            <label for="project-place">Bekijk projecten in</label>
+            <select id="project-place" @change=${(event: Event) => { this.selectedPlace = (event.target as HTMLSelectElement).value }}>
+              ${['Alle plaatsen', ...places].map((place) => html`<option value=${place} .selected=${place === this.selectedPlace}>${place}</option>`)}
+            </select>
+            <p role="status">${visibleProjects.length} ${visibleProjects.length === 1 ? 'project' : 'projecten'}</p>
+          </div>
           <span class="card-container">
-            ${this.#sortedProjects().map(
+            ${visibleProjects.map(
               ([key, value]) =>
                 html` <custom-carousel-card
                   .title=${this.#formatTitle(key)}

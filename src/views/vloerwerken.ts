@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'vloerwerken-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -94,15 +96,15 @@ export default customElements.define(
         </style>
         <main>
           <section class="hero">
-            <span class="eyebrow">Afwerking — Vloerwerken</span>
-            <h1>Vloerwerken in regio Diest</h1>
+            <span class="eyebrow">Vloerwerken · regio Diest</span>
+            <h1>Een vloer die ruimte en gebruik samenbrengt.</h1>
             <p>
-              Dimac plaatst vloeren als onderdeel van een totaalproject, met correcte voorbereiding,
-              plaatsing en een verzorgde afwerking.
+              Van tegel tot parket: we stemmen materiaal, legpatroon en aansluitdetails af op de ruimte,
+              de ondergrond en het dagelijkse gebruik.
             </p>
           </section>
           <section>
-            <h2>Een vloer die technisch en visueel klopt</h2>
+            <h2>De ondergrond bepaalt het resultaat</h2>
             <ul>
               <li>Tegelvloeren voor renovatie en nieuwbouw</li>
               <li>Vinyl en andere onderhoudsvriendelijke oplossingen</li>

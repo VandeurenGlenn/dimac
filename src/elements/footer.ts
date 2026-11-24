@@ -8,12 +8,14 @@ export class CustomFooter extends LiteElement {
       <div class="footer-intro">
         <div class="footer-brand-copy footer-brand-copy--lead">
           <span class="footer-kicker">Dimac BV</span>
-          <div class="footer-heading">Professioneel bouwen zonder ruis.</div>
-          <div class="footer-subtitle">Technisch juist, helder uitgewerkt en verzorgd afgewerkt.</div>
+          <div class="footer-heading">Eén partner voor uw bouwproject.</div>
+          <div class="footer-subtitle">
+            Technieken, uitvoering en afwerking op elkaar afgestemd.
+          </div>
         </div>
         <div class="footer-copy">
-          Van technieken en automatisatie tot dakwerken: Dimac werkt met duidelijke afspraken, verzorgde uitvoering en
-          oplossingen die technisch blijven kloppen.
+          Van technieken en automatisatie tot complete renovaties: Dimac werkt met duidelijke
+          afspraken, verzorgde uitvoering en oplossingen die technisch blijven kloppen.
         </div>
       </div>
 
@@ -21,11 +23,17 @@ export class CustomFooter extends LiteElement {
         <section class="footer-card">
           <span class="footer-title">Adres</span>
           <div class="footer-stack">
-            <span class="footer-contact"><custom-icon icon="road"></custom-icon>Schansstraat 8</span>
-            <span class="footer-contact"><custom-icon icon="location_city"></custom-icon>3290 Diest</span>
+            <span class="footer-contact"
+              ><custom-icon icon="road"></custom-icon>Schansstraat 8</span
+            >
+            <span class="footer-contact"
+              ><custom-icon icon="location_city"></custom-icon>3290 Diest</span
+            >
           </div>
           <div class="footer-meta">
-            <span class="footer-contact footer-contact--meta"><strong class="tax">BTW</strong>BE 0479.917.693</span>
+            <span class="footer-contact footer-contact--meta"
+              ><strong class="tax">BTW</strong>BE 0479.917.693</span
+            >
           </div>
         </section>
 
@@ -51,14 +59,14 @@ export class CustomFooter extends LiteElement {
           <div class="footer-meta">
             <a
               class="footer-contact footer-contact--meta"
-              href="https://instagram.com/dimac_bv"
+              href="https://instagram.com/dimac.be"
               target="_blank"
               rel="noopener"
               title="Instagram">
               <custom-icon
                 icon="instagram"
                 alt="Instagram"></custom-icon>
-              @dimac_bv
+              @dimac.be
             </a>
           </div>
         </section>

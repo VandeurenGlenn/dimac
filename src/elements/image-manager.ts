@@ -725,7 +725,8 @@ export class DimacImageManager extends LiteElement {
           <input
             .value=${this.newProjectName}
             ?disabled=${this.busy || !this.directoryReady}
-            @input=${(event) => (this.newProjectName = (event.target as HTMLInputElement).value)}
+            @input=${(event: Event) =>
+              (this.newProjectName = (event.target as HTMLInputElement).value)}
             placeholder="Nieuwe projectmap, bv. nieuw project diest" />
           <button
             ?disabled=${this.busy || !this.directoryReady}
@@ -759,7 +760,8 @@ export class DimacImageManager extends LiteElement {
               <input
                 .value=${this.renameProjectName}
                 ?disabled=${this.busy || !this.directoryReady || !this.selectedProject}
-                @input=${(event) => (this.renameProjectName = (event.target as HTMLInputElement).value)}
+                @input=${(event: Event) =>
+                  (this.renameProjectName = (event.target as HTMLInputElement).value)}
                 placeholder="Nieuwe naam voor geselecteerde projectmap" />
               <button
                 class="secondary"
@@ -771,10 +773,10 @@ export class DimacImageManager extends LiteElement {
             <div
               class="drop-zone"
               ?active=${this.dropActive}
-              @dragenter=${(event) => this.#onDropAreaEnter(event)}
-              @dragleave=${(event) => this.#onDropAreaLeave(event)}
-              @dragover=${(event) => this.#onDropAreaOver(event)}
-              @drop=${(event) => this.#onDropAreaDrop(event)}>
+              @dragenter=${(event: DragEvent) => this.#onDropAreaEnter(event)}
+              @dragleave=${(event: DragEvent) => this.#onDropAreaLeave(event)}
+              @dragover=${(event: DragEvent) => this.#onDropAreaOver(event)}
+              @drop=${(event: DragEvent) => this.#onDropAreaDrop(event)}>
               Sleep beelden hierheen om ze direct toe te voegen aan ${this.selectedProject || 'de gekozen projectmap'}.
             </div>
             ${this.#selectedEntries.length

@@ -4,7 +4,10 @@ import { adminAuthEnabled, isAdminLoggedIn, loginAdmin, logoutAdmin, onAdminSess
 export default customElements.define(
   'admin-view',
   class extends LiteElement {
-    @property({ type: Object, consumes: 'realizationsManifest' }) accessor manifest
+    @property({ type: Object, consumes: 'realizationsManifest' }) accessor manifest: Record<
+      string,
+      string[]
+    > = {}
 
     @property({ type: Boolean }) accessor adminEnabled = adminAuthEnabled
 
@@ -20,7 +23,7 @@ export default customElements.define(
 
     accessor removeAdminSessionListener: (() => void) | undefined
 
-    private loadedResolve: (value: boolean) => void
+    private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
     })
@@ -253,11 +256,12 @@ export default customElements.define(
               : html`
                   <form
                     class="admin-form"
-                    @submit=${(event) => this.#handleAdminLogin(event)}>
+                    @submit=${(event: SubmitEvent) => this.#handleAdminLogin(event)}>
                     <input
                       type="password"
                       .value=${this.adminPassword}
-                      @input=${(event) => (this.adminPassword = (event.target as HTMLInputElement).value)}
+                      @input=${(event: Event) =>
+                        (this.adminPassword = (event.target as HTMLInputElement).value)}
                       placeholder="Admin-wachtwoord" />
                     <button ?disabled=${this.adminBusy}>Aanmelden</button>
                   </form>

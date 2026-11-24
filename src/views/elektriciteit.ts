@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'elektriciteit-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -15,7 +17,7 @@ export default customElements.define(
       },
       {
         title: 'Herkabeling bestaande woning',
-        text: 'Verouderde installaties worden veilig en correct vervangen conform AREI-normen.'
+        text: 'Verouderde bekabeling en componenten worden vervangen en aangepast aan het huidige gebruik.'
       },
       {
         title: 'Uitbreiding en aanpassing',
@@ -31,7 +33,7 @@ export default customElements.define(
       },
       {
         title: 'Keuring en conformiteitsattest',
-        text: 'Dimac zorgt voor een correcte uitvoering zodat uw installatie zonder problemen wordt gekeurd.'
+        text: 'We voeren de installatie uit volgens de geldende AREI-voorschriften en bereiden schema’s en documentatie voor de elektrische keuring voor.'
       }
     ]
 
@@ -77,7 +79,7 @@ export default customElements.define(
             display: inline-flex;
             width: fit-content;
             padding: 7px 12px;
-            border-radius: 999px;
+            border-radius: 10px;
             background: rgba(168, 84, 39, 0.12);
             color: var(--md-sys-color-primary);
             text-transform: uppercase;
@@ -140,14 +142,14 @@ export default customElements.define(
             align-items: center;
             justify-content: center;
             min-height: 50px;
-            border-radius: 999px;
+            border-radius: 10px;
             padding: 0 22px;
             text-decoration: none;
             font-weight: 800;
           }
 
           .btn-primary {
-            background: linear-gradient(135deg, var(--md-sys-color-primary), #8c421b);
+            background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
           }
 
@@ -164,10 +166,10 @@ export default customElements.define(
           }
 
           .card {
-            border-radius: 20px;
-            border: 1px solid rgba(204, 173, 150, 0.12);
+            border-radius: 12px;
+            border: 1px solid #e2e2dd;
             padding: 18px;
-            background: rgba(41, 30, 25, 0.72);
+            background: #ffffff;
             display: grid;
             gap: 8px;
           }
@@ -187,11 +189,11 @@ export default customElements.define(
 
         <main>
           <section class="hero">
-            <span class="eyebrow">Dienst — Elektriciteit</span>
-            <h1>Elektriciteit als onderdeel van uw bouw- of renovatieproject</h1>
+            <span class="eyebrow">Elektriciteit · renovatie en nieuwbouw</span>
+            <h1>Elektriciteit klaar voor vandaag én morgen.</h1>
             <p>
-              Dimac integreert elektrische installaties binnen totaalprojecten, met een correcte
-              afstemming op alle andere werken.
+              Van basisinstallatie en verlichting tot uitbreiding en vernieuwing. We denken vooruit
+              over gebruik, keuring en toekomstige noden, en stemmen alles af met de andere werken.
             </p>
             <div class="cta-row">
               <a
@@ -201,20 +203,28 @@ export default customElements.define(
               >
               <a
                 class="btn btn-secondary"
-                href="#!/contact"
-                >Contacteer ons</a
+                href="#!/realizations"
+                >Bekijk realisaties</a
               >
             </div>
+            <img class="hero-image" src="./assets/__realizations/koning albertstraat diest/IMG_2283_1200x900.webp" alt="Afgewerkt interieur met geïntegreerde elektriciteit door Dimac" loading="eager" fetchpriority="high" decoding="async" />
           </section>
 
           <section>
-            <h2>Elektriciteit als deel van het geheel</h2>
+            <h2>Doordacht geplaatst, veilig aangesloten</h2>
             <p>
               Elektriciteit is een essentieel onderdeel van elke woning, maar staat nooit op
               zichzelf. Binnen een bouw- of renovatieproject moet de installatie correct afgestemd
-              zijn op indeling, technieken en afwerking.
+              zijn op indeling, technieken en afwerking. We werken volgens de geldende
+              AREI-voorschriften en houden rekening met de vereisten voor keuring en
+              conformiteitsattest.
             </p>
             <p>Dimac zorgt ervoor dat dit naadloos gebeurt binnen het volledige project.</p>
+            <p>
+              Wilt u later verlichting, klimaat, energie of beveiliging automatiseren? Dan voorzien
+              we van bij de elektrische installatie de juiste bekabeling, meetpunten en componenten
+              voor integratie met Home Assistant.
+            </p>
           </section>
 
           <section>
@@ -241,6 +251,11 @@ export default customElements.define(
               class="btn btn-secondary"
               href="#!/totaalrenovatie"
               >Meer over totaalrenovatie</a
+            >
+            <a
+              class="btn btn-secondary"
+              href="#!/automatisatie"
+              >Meer over automatisatie</a
             >
           </section>
 

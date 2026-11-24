@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'hernieuwbare-energie-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -12,6 +14,7 @@ export default customElements.define(
       'Voorbereiding op zonnepanelen en energiebeheer',
       'Integratie van warmtepompen binnen totaalprojecten',
       'Afstemming met isolatie, elektriciteit en sanitair',
+      'Energiemeting en sturing via Home Assistant',
       'Keuzes die comfort en verbruik op lange termijn verbeteren'
     ]
 
@@ -65,7 +68,7 @@ export default customElements.define(
             display: inline-flex;
             width: fit-content;
             padding: 7px 12px;
-            border-radius: 999px;
+            border-radius: 10px;
             background: rgba(168, 84, 39, 0.12);
             color: var(--md-sys-color-primary);
             text-transform: uppercase;
@@ -110,13 +113,13 @@ export default customElements.define(
             align-items: center;
             justify-content: center;
             min-height: 50px;
-            border-radius: 999px;
+            border-radius: 10px;
             padding: 0 22px;
             text-decoration: none;
             font-weight: 800;
           }
           .btn-primary {
-            background: linear-gradient(135deg, var(--md-sys-color-primary), #8c421b);
+            background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
           }
           .btn-secondary {
@@ -128,11 +131,11 @@ export default customElements.define(
 
         <main>
           <section class="hero">
-            <span class="eyebrow">Dienst — Hernieuwbare energie</span>
-            <h1>Hernieuwbare energie als deel van uw project</h1>
+            <span class="eyebrow">Energiezuinig renoveren · regio Diest</span>
+            <h1>Energieoplossingen die bij uw woning passen.</h1>
             <p>
-              Dimac integreert energiezuinige oplossingen binnen renovatie- en bouwprojecten, zodat
-              technieken, verbruik en comfort goed op elkaar aansluiten.
+              Een warmtepomp of zonne-installatie rendeert pas echt wanneer isolatie, afgiftesysteem
+              en elektriciteit erop zijn voorbereid. Daarom bekijken we eerst het volledige plaatje.
             </p>
             <div class="cta-row">
               <a
@@ -149,10 +152,10 @@ export default customElements.define(
           </section>
 
           <section>
-            <h2>Bouwen met oog voor de toekomst</h2>
+            <h2>Eerst de woning, dan de installatie</h2>
             <p>
-              Hernieuwbare energie werkt het best wanneer ze vanaf de start mee bekeken wordt. Zo
-              kunnen isolatie, technieken en toekomstige uitbreidingen correct afgestemd worden.
+              We stemmen vermogen, leidingen, elektrische capaciteit en mogelijke latere uitbreidingen
+              op elkaar af. Zo kiest u geen los toestel, maar een systeem dat logisch samenwerkt.
             </p>
             <ul>
               ${this.oplossingen.map((item) => html`<li>${item}</li>`)}

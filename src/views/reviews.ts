@@ -1,4 +1,5 @@
 import { html, LiteElement, property } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 type Review = {
   name: string
@@ -12,6 +13,7 @@ type ReviewsPayload = { updatedAt: string | null; source: string; reviews: Revie
 export default customElements.define(
   'reviews-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -79,7 +81,7 @@ export default customElements.define(
           }
 
           section + section {
-            border-top: 1px solid rgba(204, 173, 150, 0.08);
+            border-top: 1px solid #dfdfda;
           }
 
           .hero {
@@ -96,7 +98,7 @@ export default customElements.define(
             width: 380px;
             height: 380px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(168, 84, 39, 0.13), transparent 65%);
+            background: radial-gradient(circle, rgba(211, 82, 24, 0.08), transparent 65%);
             pointer-events: none;
           }
 
@@ -128,7 +130,8 @@ export default customElements.define(
           }
 
           h1 {
-            font-size: clamp(2rem, 3.1vw, 3.1rem);
+            font-size: clamp(2.7rem, 4.8vw, 5.4rem);
+            font-weight: 800;
             max-width: 22ch;
           }
 
@@ -155,15 +158,17 @@ export default customElements.define(
 
           .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 clamp(32px, 6vw, 80px);
             align-items: stretch;
           }
 
           .card {
-            border-radius: 14px;
-            padding: 16px;
-            background: rgba(41, 30, 25, 0.5);
+            border-radius: 0;
+            padding: 26px 0;
+            background: transparent;
+            border: 0;
+            border-top: 1px solid #d9d9d4;
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -177,14 +182,10 @@ export default customElements.define(
           }
 
           .card-text {
-            font-size: 0.86rem;
-            line-height: 1.5;
-            display: -webkit-box;
-            -webkit-line-clamp: 4;
-            line-clamp: 4;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            display: block;
+            overflow: visible;
             color: var(--md-sys-color-on-surface-variant);
             min-height: 0;
           }
@@ -195,7 +196,7 @@ export default customElements.define(
             gap: 10px;
             margin-top: auto;
             padding-top: 10px;
-            border-top: 1px solid rgba(204, 173, 150, 0.08);
+            border-top: 1px solid #e5e5e1;
           }
 
           .card-author img,
@@ -212,6 +213,10 @@ export default customElements.define(
             font-weight: 800;
             font-size: 0.8rem;
             flex-shrink: 0;
+          }
+
+          @media (max-width: 760px) {
+            .grid { grid-template-columns: 1fr; }
           }
 
           .card-meta {
@@ -239,7 +244,7 @@ export default customElements.define(
           .empty {
             padding: 24px;
             border-radius: 16px;
-            background: rgba(41, 30, 25, 0.4);
+            background: #f0f0ed;
             color: var(--md-sys-color-on-surface-variant);
           }
 
@@ -255,14 +260,14 @@ export default customElements.define(
             align-items: center;
             justify-content: center;
             min-height: 50px;
-            border-radius: 999px;
+            border-radius: 10px;
             padding: 0 22px;
             text-decoration: none;
             font-weight: 800;
           }
 
           .btn-primary {
-            background: linear-gradient(135deg, var(--md-sys-color-primary), #8c421b);
+            background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
           }
 
@@ -275,11 +280,11 @@ export default customElements.define(
 
         <main>
           <section class="hero">
-            <span class="eyebrow">Reviews</span>
-            <h1>Wat klanten zeggen over Dimac</h1>
+            <span class="eyebrow">Ervaringen van klanten</span>
+            <h1>Een renovatie beleeft u van dichtbij.</h1>
             <p>
-              Heldere communicatie, correcte opvolging en een verzorgd eindresultaat. Dat is wat
-              klanten het vaakst benoemen wanneer ze met Dimac samenwerken.
+              Een project draait niet alleen om het eindbeeld. Lees hoe klanten de afspraken,
+              werfopvolging en uitvoering door Dimac hebben ervaren.
             </p>
           </section>
 
@@ -325,10 +330,10 @@ export default customElements.define(
           </section>
 
           <section>
-            <h2>Ook uw project bespreken?</h2>
+            <h2>Benieuwd wat er mogelijk is in uw woning?</h2>
             <p>
-              Wil u weten hoe Dimac uw renovatie of bouwproject kan aanpakken? Neem contact op of
-              plan eerst een woningscan voor extra duidelijkheid.
+              Vertel ons wat u wilt veranderen. Is de juiste aanpak nog niet helder, dan kan een
+              woningscan een bruikbaar vertrekpunt zijn.
             </p>
             <div class="cta-row">
               <a

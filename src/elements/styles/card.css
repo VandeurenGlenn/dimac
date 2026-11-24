@@ -3,22 +3,23 @@
   flex-direction: column;
   box-sizing: border-box;
   gap: 12px;
-  padding: 18px 20px;
-  border-radius: 22px;
-  background: linear-gradient(180deg, rgba(44, 32, 27, 0.76), rgba(30, 22, 18, 0.9));
-  border: 1px solid rgba(204, 173, 150, 0.08);
+  padding: 18px 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #d9d9d4;
   align-items: start;
 }
 img {
   width: 100%;
-  border-radius: 12px;
+  border-radius: 4px;
   margin-bottom: 16px;
   box-shadow: none;
 }
 h3 {
   margin: 0;
   color: var(--md-sys-color-primary);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }

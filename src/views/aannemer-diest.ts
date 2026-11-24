@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'aannemer-diest-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -94,20 +96,20 @@ export default customElements.define(
         </style>
         <main>
           <section class="hero">
-            <span class="eyebrow">Verborgen landingspagina</span>
-            <h1>Aannemer in Diest voor renovatie en bouw</h1>
+            <span class="eyebrow">Dimac · actief in Diest</span>
+            <h1>Renoveren in Diest, met de werf dichtbij.</h1>
             <p>
-              Dimac begeleidt projecten in Diest van woningscan en totaalrenovatie tot nieuwbouw,
-              badkamer, keuken en technieken.
+              Vanuit de regio realiseren we totaalrenovaties, badkamers, keukens en technische werken.
+              De korte afstand maakt plaatsbezoeken en werfopvolging praktisch.
             </p>
           </section>
           <section>
-            <h2>Lokale partner met één aanspreekpunt</h2>
+            <h2>Bouwkundige werken en technieken op elkaar afgestemd</h2>
             <ul>
               <li>Totaalrenovatie en nieuwbouw in Diest</li>
               <li>Badkamer- en keukenrenovaties</li>
               <li>Elektriciteit, sanitair en afwerking in één traject</li>
-              <li>Heldere communicatie van analyse tot oplevering</li>
+              <li>Regelmatige opvolging van voorbereiding tot oplevering</li>
             </ul>
           </section>
         </main>

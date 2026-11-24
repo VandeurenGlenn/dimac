@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'woningscan-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -10,20 +12,20 @@ export default customElements.define(
 
     faq = [
       {
-        q: 'Wat kost een woningscan?',
-        a: 'De prijs hangt af van de grootte en situatie van uw woning. U ontvangt steeds een duidelijke prijs vooraf.'
+        q: 'Wat kost de scan?',
+        a: 'Dat hangt af van de grootte en de toestand van de woning. We spreken de prijs af vóór we langskomen.'
       },
       {
-        q: 'Is de scan verplicht om met Dimac samen te werken?',
-        a: 'Nee. De scan is een aparte dienst. U beslist nadien zelf hoe u verder gaat.'
+        q: 'Moet ik daarna ook met Dimac werken?',
+        a: 'Nee. U krijgt ons advies en beslist daarna zelf wat u ermee doet.'
       },
       {
-        q: 'Wordt de scan altijd verrekend?',
-        a: 'De scan wordt verrekend wanneer u beslist om de renovatie door Dimac te laten uitvoeren.'
+        q: 'Krijg ik de kost van de scan terug?',
+        a: 'Als Dimac de renovatie uitvoert, verrekenen we de kost van de scan in het project.'
       },
       {
-        q: 'Hoe lang duurt een woningscan?',
-        a: 'Gemiddeld duurt een scan ongeveer 1,5 tot 2 uur, afhankelijk van de woning.'
+        q: 'Hoe lang zijn jullie ter plaatse?',
+        a: 'Meestal anderhalf tot twee uur. Bij een grote of complexe woning kan het wat langer duren.'
       }
     ]
 
@@ -81,7 +83,7 @@ export default customElements.define(
             display: inline-flex;
             width: fit-content;
             padding: 7px 12px;
-            border-radius: 999px;
+            border-radius: 10px;
             background: rgba(168, 84, 39, 0.12);
             color: var(--md-sys-color-primary);
             text-transform: uppercase;
@@ -148,7 +150,7 @@ export default customElements.define(
             align-items: center;
             justify-content: center;
             min-height: 50px;
-            border-radius: 999px;
+            border-radius: 10px;
             padding: 0 22px;
             text-decoration: none;
             font-weight: 700;
@@ -163,7 +165,7 @@ export default customElements.define(
           }
 
           .btn-primary {
-            background: linear-gradient(135deg, var(--md-sys-color-primary), #8c421b);
+            background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
           }
 
@@ -181,8 +183,9 @@ export default customElements.define(
 
           .info-block {
             padding: 24px;
-            border-radius: 18px;
-            background: rgba(41, 30, 25, 0.5);
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid #e2e2dd;
             display: grid;
             gap: 12px;
           }
@@ -198,8 +201,8 @@ export default customElements.define(
             display: grid;
             gap: 10px;
             padding: 20px;
-            border-radius: 18px;
-            background: rgba(41, 30, 25, 0.6);
+            border-radius: 12px;
+            background: #ffffff;
             border: 1px solid rgba(168, 84, 39, 0.18);
             position: relative;
             transition:
@@ -211,7 +214,7 @@ export default customElements.define(
           .step:hover {
             transform: translateY(-3px);
             border-color: rgba(168, 84, 39, 0.4);
-            background: rgba(41, 30, 25, 0.8);
+            background: #fff8f4;
           }
 
           .step-num {
@@ -262,10 +265,10 @@ export default customElements.define(
         <main>
           <section class="hero">
             <span class="eyebrow">Woningscan</span>
-            <h1>Woningscan in regio Diest</h1>
+            <h1>Weet wat uw woning nodig heeft vóór u begint.</h1>
             <p>
-              Eerst inzicht, daarna de juiste keuzes. De woningscan van Dimac brengt de staat van uw
-              woning en de beste aanpak in kaart — zodat u zonder verrassingen kan renoveren.
+              Tijdens een bezoek brengen we de zichtbare bouwkundige en technische aandachtspunten
+              in kaart. U krijgt prioriteiten en concrete vervolgstappen voor aankoop of renovatie.
             </p>
             <div class="cta-row">
               <a
@@ -282,7 +285,7 @@ export default customElements.define(
           </section>
 
           <section>
-            <h2>Wat krijgt u concreet?</h2>
+            <h2>Geen los advies, maar een bruikbaar vertrekpunt</h2>
             <div class="two-col">
               <div class="info-block">
                 <h3>25-punten rapport</h3>
@@ -303,7 +306,7 @@ export default customElements.define(
                 </ul>
               </div>
             </div>
-            <p>De scan wordt verrekend als u beslist de werken door Dimac te laten uitvoeren.</p>
+            <p>Beslist u daarna om de werken door Dimac te laten uitvoeren, dan wordt de kost van de scan verrekend.</p>
           </section>
 
           <section>

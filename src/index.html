@@ -41,7 +41,7 @@
       content="Dimac, aannemer Diest, totaalrenovatie, woningscan, nieuwbouw, badkamer renovatie, keuken renovatie, sanitair, elektriciteit" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, user-scalable=no" />
+      content="width=device-width, initial-scale=1.0" />
 
     <!-- Open Graph Tags -->
     <meta
@@ -58,7 +58,7 @@
       content="https://dimac.be/" />
     <meta
       property="og:image"
-      content="https://dimac.be/assets/icon-512.png" />
+      content="https://dimac.be/assets/__realizations/postbaan%20schaffen/badkamer_lot3_1200x900.webp" />
     <meta
       property="og:locale"
       content="nl_BE" />
@@ -66,7 +66,7 @@
     <!-- Twitter Card Tags -->
     <meta
       name="twitter:card"
-      content="summary" />
+      content="summary_large_image" />
     <meta
       name="twitter:title"
       content="Aannemer in Diest | Totaalrenovatie & Woningscan | Dimac" />
@@ -75,7 +75,7 @@
       content="Dimac is uw aannemer in regio Diest voor totaalrenovaties en nieuwbouw. Start met een woningscan en krijg duidelijkheid voor u verbouwt." />
     <meta
       name="twitter:image"
-      content="https://dimac.be/assets/icon-512.png" />
+      content="https://dimac.be/assets/__realizations/postbaan%20schaffen/badkamer_lot3_1200x900.webp" />
 
     <!-- Canonical URL -->
     <link
@@ -84,10 +84,10 @@
 
     <meta
       name="theme-color"
-      content="#0f1318" />
+      content="#f5f4f0" />
     <meta
       name="color-scheme"
-      content="dark" />
+      content="light" />
 
     <link
       rel="stylesheet"
@@ -101,7 +101,7 @@
       href="https://fonts.gstatic.com"
       crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet" />
 
     <link
@@ -116,18 +116,6 @@
       rel="manifest"
       href="./manifest.json" />
 
-    <link
-      rel="preconnect"
-      as="image"
-      href="./assets/postbaan schaffen/badkamer_lot3_1200x900.webp" />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin="" />
-
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com" />
   </head>
   <body>
     <style>
@@ -147,10 +135,7 @@
         font-family: var(--font-body);
       }
       html {
-        background:
-          radial-gradient(circle at top left, rgba(168, 84, 39, 0.22), transparent 34%),
-          radial-gradient(circle at 82% 10%, rgba(255, 255, 255, 0.05), transparent 24%),
-          linear-gradient(180deg, #0d1014 0%, #13171c 48%, #191d23 100%);
+        background: #f5f4f0;
       }
       body {
         margin: 0;
@@ -160,30 +145,30 @@
       }
       :root {
         --font-body: 'Manrope', 'Segoe UI', sans-serif;
-        --font-display: 'Cormorant Garamond', Georgia, serif;
+        --font-display: 'Manrope', 'Segoe UI', sans-serif;
 
-        --page-max-width: 1680px;
-        --page-gutter: clamp(20px, 4vw, 40px);
+        --page-max-width: 1280px;
+        --page-gutter: clamp(18px, 4vw, 64px);
         --hero-title-size: clamp(1.8rem, 2.45vw, 3rem);
         --hero-title-line-height: 0.96;
         --hero-title-letter-spacing: -0.03em;
-        --panel-radius: 28px;
-        --card-radius: 24px;
-        --card-shadow: none;
-        --surface-border: 1px solid rgba(204, 173, 150, 0.12);
-        --surface-elevated: rgba(27, 20, 17, 0.92);
-        --surface-soft: rgba(51, 38, 32, 0.76);
-        --accent-soft: rgba(168, 84, 39, 0.18);
-        --accent-line: rgba(168, 84, 39, 0.32);
-        --divider-soft: rgba(204, 173, 150, 0.12);
+        --panel-radius: 14px;
+        --card-radius: 14px;
+        --card-shadow: 0 14px 44px rgba(23, 28, 32, 0.07);
+        --surface-border: 1px solid #e5e5e1;
+        --surface-elevated: rgba(255, 255, 255, 0.96);
+        --surface-soft: #f0f0ed;
+        --accent-soft: #fff0e8;
+        --accent-line: rgba(211, 82, 24, 0.28);
+        --divider-soft: #e5e5e1;
 
-        --md-sys-color-primary: #a85427;
-        --md-sys-color-on-primary: #fff5ef;
-        --md-sys-color-on-background: #f0e5dc;
-        --md-sys-color-surface: rgba(29, 22, 18, 0.9);
-        --md-sys-color-on-surface: #f4e8df;
-        --md-sys-color-on-surface-variant: #cdb9ad;
-        --md-sys-color-outline: #8e7260;
+        --md-sys-color-primary: #d35218;
+        --md-sys-color-on-primary: #ffffff;
+        --md-sys-color-on-background: #171b1e;
+        --md-sys-color-surface: #ffffff;
+        --md-sys-color-on-surface: #171b1e;
+        --md-sys-color-on-surface-variant: #626a70;
+        --md-sys-color-outline: #b6b9ba;
 
         --md-sys-typescale-title-large-font-family-name: var(--font-display);
       }

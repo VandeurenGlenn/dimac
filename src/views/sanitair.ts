@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'sanitair-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -19,7 +21,7 @@ export default customElements.define(
       },
       {
         title: 'Plaatsing sanitair',
-        text: 'Lavabo, toilet, douche, bad, bidet en bijhorende toestellen — correct geplaatst en aangesloten.'
+        text: 'Lavabo, toilet, douche, bad en bijhorende toestellen worden geplaatst en aangesloten.'
       },
       {
         title: 'Keuken en wasmachineaansluiting',
@@ -31,7 +33,7 @@ export default customElements.define(
       },
       {
         title: 'Lekkages en herstellingen',
-        text: 'Opsporing en correcte herstelling van lekken in leidingen of sanitaire toestellen.'
+        text: 'We zoeken de oorzaak van lekkages en herstellen leidingen of sanitaire toestellen waar mogelijk.'
       }
     ]
 
@@ -77,7 +79,7 @@ export default customElements.define(
             display: inline-flex;
             width: fit-content;
             padding: 7px 12px;
-            border-radius: 999px;
+            border-radius: 10px;
             background: rgba(168, 84, 39, 0.12);
             color: var(--md-sys-color-primary);
             text-transform: uppercase;
@@ -140,14 +142,14 @@ export default customElements.define(
             align-items: center;
             justify-content: center;
             min-height: 50px;
-            border-radius: 999px;
+            border-radius: 10px;
             padding: 0 22px;
             text-decoration: none;
             font-weight: 800;
           }
 
           .btn-primary {
-            background: linear-gradient(135deg, var(--md-sys-color-primary), #8c421b);
+            background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
           }
 
@@ -164,10 +166,10 @@ export default customElements.define(
           }
 
           .card {
-            border-radius: 20px;
-            border: 1px solid rgba(204, 173, 150, 0.12);
+            border-radius: 12px;
+            border: 1px solid #e2e2dd;
             padding: 18px;
-            background: rgba(41, 30, 25, 0.72);
+            background: #ffffff;
             display: grid;
             gap: 8px;
           }
@@ -187,11 +189,11 @@ export default customElements.define(
 
         <main>
           <section class="hero">
-            <span class="eyebrow">Dienst — Sanitair</span>
-            <h1>Sanitair als onderdeel van uw bouw- of renovatieproject</h1>
+            <span class="eyebrow">Sanitair · renovatie en nieuwbouw</span>
+            <h1>Sanitair waarop u elke dag kunt rekenen.</h1>
             <p>
-              Dimac integreert sanitaire installaties binnen totaalprojecten, met een correcte
-              afstemming op alle andere werken.
+              We plaatsen en vernieuwen leidingen, toestellen en aansluitingen met aandacht voor
+              bereikbaarheid, waterverbruik en een nette integratie in vloer en wand.
             </p>
             <div class="cta-row">
               <a
@@ -201,14 +203,15 @@ export default customElements.define(
               >
               <a
                 class="btn btn-secondary"
-                href="#!/contact"
-                >Contacteer ons</a
+                href="#!/badkamerrenovatie"
+                >Bekijk badkamerrenovatie</a
               >
             </div>
+            <img class="hero-image" src="./assets/__realizations/postbaan schaffen/badkamer_lot3_1200x900.webp" alt="Sanitaire installatie in een afgewerkte badkamer van Dimac" loading="eager" fetchpriority="high" decoding="async" />
           </section>
 
           <section>
-            <h2>Sanitair als deel van het geheel</h2>
+            <h2>Wat u niet ziet, moet even goed afgewerkt zijn</h2>
             <p>
               Sanitair is een essentieel onderdeel van elke woning en moet correct geïntegreerd
               worden in het volledige project.

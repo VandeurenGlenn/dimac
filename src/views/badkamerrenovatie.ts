@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'badkamerrenovatie-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -73,7 +75,7 @@ export default customElements.define(
             display: inline-flex;
             width: fit-content;
             padding: 7px 12px;
-            border-radius: 999px;
+            border-radius: 10px;
             background: rgba(168, 84, 39, 0.12);
             color: var(--md-sys-color-primary);
             text-transform: uppercase;
@@ -136,14 +138,14 @@ export default customElements.define(
             align-items: center;
             justify-content: center;
             min-height: 50px;
-            border-radius: 999px;
+            border-radius: 10px;
             padding: 0 22px;
             text-decoration: none;
             font-weight: 800;
           }
 
           .btn-primary {
-            background: linear-gradient(135deg, var(--md-sys-color-primary), #8c421b);
+            background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
           }
 
@@ -160,10 +162,10 @@ export default customElements.define(
           }
 
           .step {
-            border-radius: 20px;
-            border: 1px solid rgba(204, 173, 150, 0.12);
+            border-radius: 12px;
+            border: 1px solid #e2e2dd;
             padding: 18px;
-            background: rgba(41, 30, 25, 0.72);
+            background: #ffffff;
             display: grid;
             gap: 8px;
           }
@@ -185,11 +187,11 @@ export default customElements.define(
 
         <main>
           <section class="hero">
-            <span class="eyebrow">Dienst — Badkamer renovatie</span>
-            <h1>Badkamer renovatie in regio Diest</h1>
+            <span class="eyebrow">Badkamerrenovatie · regio Diest</span>
+            <h1>Een badkamer die elke dag goed werkt.</h1>
             <p>
-              Van afbraak tot afwerking. Dimac realiseert uw badkamer met oog voor detail,
-              technieken en een doordachte aanpak.
+              We vernieuwen uw badkamer volledig: van afbraak, leidingen en waterdichting tot
+              tegelwerk, sanitair en meubels. Eén team bewaakt elke aansluiting en afwerking.
             </p>
             <div class="cta-row">
               <a
@@ -199,18 +201,19 @@ export default customElements.define(
               >
               <a
                 class="btn btn-secondary"
-                href="#!/contact"
-                >Contacteer Dimac</a
+                href="#!/realizations"
+                >Bekijk realisaties</a
               >
             </div>
+            <img class="hero-image" src="./assets/__realizations/postbaan schaffen/badkamer_lot2_1200x900.webp" alt="Badkamerrenovatie uitgevoerd door Dimac in Schaffen" loading="eager" fetchpriority="high" decoding="async" />
           </section>
 
           <section>
-            <h2>Uw badkamer volledig vernieuwd</h2>
+            <h2>Mooi afgewerkt begint onder de tegels</h2>
             <p>
-              Een badkamer renovatie vraagt meer dan alleen afwerking. Leidingen, technieken en
-              materialen moeten correct op elkaar afgestemd zijn om een duurzaam en kwalitatief
-              resultaat te garanderen.
+              In een badkamer komen water, elektriciteit, ventilatie en afwerking dicht bij elkaar.
+              We bouwen die lagen in de juiste volgorde op, zodat het resultaat niet alleen mooi is,
+              maar ook jarenlang betrouwbaar blijft.
             </p>
             <ul>
               <li>Afbraak en constructie</li>
@@ -252,10 +255,10 @@ export default customElements.define(
           </section>
 
           <section>
-            <h2>Vrijblijvend uw project bespreken?</h2>
+            <h2>Uw badkamerplannen concreet maken?</h2>
             <p>
-              Vertel ons wat u voor ogen hebt. Wij bekijken de mogelijkheden en maken een heldere
-              offerte op maat.
+              Vertel ons over de huidige ruimte, uw wensen en de gewenste timing. We bekijken welke
+              indeling en werken nodig zijn om gericht te kunnen offreren.
             </p>
             <div class="cta-row">
               <a

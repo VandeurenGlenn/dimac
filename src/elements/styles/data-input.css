@@ -30,10 +30,10 @@ custom-dropdown {
   max-width: 100%;
   min-width: 100%;
   width: 100%;
-  border-radius: 20px;
-  border: 1px solid rgba(204, 173, 150, 0.12);
-  background: rgba(24, 18, 15, 0.98);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  border: 1px solid #deded9;
+  background: #ffffff;
+  box-shadow: 0 20px 40px rgba(23, 28, 32, 0.12);
 }
 
 md-outlined-text-field {

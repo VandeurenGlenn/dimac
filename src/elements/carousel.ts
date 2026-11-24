@@ -6,22 +6,30 @@ const DEFAULT_GLOW_RGB = '168, 84, 39'
 const dominantColorCache = new Map<string, string>()
 
 export class CustomCarousel extends LiteElement {
-  @query('img') accessor firstImage: HTMLImageElement
+  @query('img') accessor firstImage!: HTMLImageElement
   @property({ type: Number }) accessor carouselIndex = 0
-  @property({ type: Array }) accessor images
+  @property({ type: Array }) accessor images: string[] = []
+  @property({ type: String }) accessor label = 'Project van Dimac'
   @property({ type: Boolean, reflect: true }) accessor fullscreen = false
   @property({ type: Boolean, reflect: true }) accessor paused = false
 
   @property({ type: Number, attribute: 'delay' }) accessor timeout = 4500
-  carouselTimeout
+  carouselTimeout?: ReturnType<typeof setTimeout>
 
-  private loadedResolve: (value: boolean) => void
+  #previousBodyOverflow = ''
+
+  private loadedResolve!: (value: boolean) => void
 
   loaded = new Promise<boolean>((resolve) => {
     this.loadedResolve = resolve
   })
 
   static styles = [styles]
+
+  connectedCallback() {
+    super.connectedCallback()
+    globalThis.addEventListener('keydown', this.#onWindowKeydown)
+  }
 
   #emitDominantColorChange(rgb: string) {
     this.dispatchEvent(
@@ -136,6 +144,7 @@ export class CustomCarousel extends LiteElement {
 
   setTimeout() {
     clearTimeout(this.carouselTimeout)
+    if (this.images.length < 2 || this.paused) return
     this.carouselTimeout = setTimeout(() => {
       const prevIndex = this.carouselIndex
       this.carouselIndex = (this.carouselIndex + 1) % this.images.length
@@ -146,8 +155,8 @@ export class CustomCarousel extends LiteElement {
     }, this.timeout)
   }
 
-  _setTransitionClasses(prevIndex, currentIndex) {
-    const images = this.shadowRoot.querySelectorAll('.carousel img')
+  _setTransitionClasses(prevIndex: number, currentIndex: number) {
+    const images = this.shadowRoot?.querySelectorAll('.carousel img') || []
     for (let i = 0; i < images.length; i++) {
       images[i].classList.remove('active', 'previous', 'first')
       if (i === 0 && currentIndex === 0) {
@@ -170,7 +179,6 @@ export class CustomCarousel extends LiteElement {
       this._setTransitionClasses(0, 0)
       this.#updateDominantColor(0)
       this.#emitSlideChange()
-      this.setTimeout()
     })
 
     if (this.firstImage?.complete && this.firstImage.naturalWidth) {
@@ -178,19 +186,18 @@ export class CustomCarousel extends LiteElement {
       this._setTransitionClasses(0, 0)
       this.#updateDominantColor(0)
       this.#emitSlideChange()
-      this.setTimeout()
     }
   }
 
-  _goToImage(index) {
+  _goToImage(index: number) {
     this._setTransitionClasses(this.carouselIndex, index)
     this.carouselIndex = index
     this.#updateDominantColor(index)
     this.#emitSlideChange()
-    this.setTimeout()
+    if (this.fullscreen && !this.paused) this.setTimeout()
   }
 
-  _togglePause = (e) => {
+  _togglePause = (e: Event) => {
     // Only toggle pause if in fullscreen and not clicking on controls
     if (!this.fullscreen) return
     this.paused = !this.paused
@@ -201,76 +208,108 @@ export class CustomCarousel extends LiteElement {
     }
   }
 
-  _fullscreen = (e) => {
-    // Only trigger fullscreen if the click is on the carousel container, not on indicators
-    if (e.target.closest('.close-btn, .arrow-btn, .indicator-wrapper')) return
+  _fullscreen = (e: Event) => {
+    if (this.fullscreen) return
     e.preventDefault()
     e.stopPropagation()
+    this.#previousBodyOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     this.fullscreen = true
+    this.setTimeout()
     this.requestRender()
+    queueMicrotask(() =>
+      this.shadowRoot?.querySelector<HTMLElement>('custom-icon-button[icon="close"]')?.focus()
+    )
   }
 
-  _closeFullscreen = (e) => {
-    if (this.paused) {
-      this.paused = false
-      clearTimeout(this.carouselTimeout)
-      this.setTimeout()
-    }
+  _closeFullscreen = (e: Event) => {
+    if (!this.fullscreen) return
+    this.paused = false
+    clearTimeout(this.carouselTimeout)
     e.stopPropagation()
     this.fullscreen = false
+    document.body.style.overflow = this.#previousBodyOverflow
     this.requestRender()
+    queueMicrotask(() => this.shadowRoot?.querySelector<HTMLElement>('.fullscreen-trigger')?.focus())
   }
 
-  _resume = (e) => {
+  _resume = (e: Event) => {
     e.stopPropagation()
     this.paused = false
     this.setTimeout()
   }
 
+  #onWindowKeydown = (event: KeyboardEvent) => {
+    if (!this.fullscreen) return
+    if (event.key === 'Escape') this._closeFullscreen(event)
+    if (event.key === 'ArrowLeft') this._prevImage(event)
+    if (event.key === 'ArrowRight') this._nextImage(event)
+  }
+
   render() {
     return html`
       <div
-        class="carousel"
-        @click=${this._fullscreen}>
+        class="carousel">
+        <button
+          class="fullscreen-trigger"
+          type="button"
+          aria-label="Open ${this.label} in grote weergave"
+          @click=${this._fullscreen}></button>
         <div class="counter">${(this.carouselIndex || 0) + 1}/${this.images?.length || 0}</div>
         <custom-icon-button
           icon="close"
+          aria-label="Sluit grote weergave"
           @click=${this._closeFullscreen}
           type="tonal"></custom-icon-button>
         <custom-icon-button
           icon="pause"
+          aria-label="Pauzeer diavoorstelling"
           @click=${this._togglePause}
           type="tonal"></custom-icon-button>
         <custom-icon-button
           icon="resume"
+          aria-label="Hervat diavoorstelling"
           @click=${this._resume}
           type="tonal"></custom-icon-button>
         <custom-icon-button
           icon="arrow_back"
+          aria-label="Vorige foto"
           @click=${this._prevImage}
           type="tonal"></custom-icon-button>
         <custom-icon-button
           icon="arrow_forward"
+          aria-label="Volgende foto"
           @click=${this._nextImage}
           type="tonal"></custom-icon-button>
 
         ${this.images?.map(
-          (image, index) => html`
+          (image: string, index: number) => html`
             <img
-              loading=${index === 0 ? 'eager' : 'lazy'}
-              fetchpriority=${index === 0 ? 'high' : 'low'}
+              loading="lazy"
+              fetchpriority="low"
+              decoding="async"
+              aria-hidden=${this.carouselIndex === index ? 'false' : 'true'}
               src="${image}"
               class="${index === 0 ? 'first' : ''}"
-              alt="Carousel Image ${index + 1}" />
+              alt="${this.label}, foto ${index + 1} van ${this.images?.length || 0}" />
           `
         )}
       </div>
       <div class="indicators">
         ${this.images?.map(
-          (image, index) => html`
+          (_image: string, index: number) => html`
             <div
               class="indicator-wrapper"
-              @click="${() => this._goToImage(index)}">
+              role="button"
+              tabindex="0"
+              aria-label="Toon foto ${index + 1}"
+              @click="${() => this._goToImage(index)}"
+              @keydown="${(event: KeyboardEvent) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  this._goToImage(index)
+                }
+              }}">
               <div class="indicator ${this.carouselIndex === index ? 'active' : ''}"></div>
             </div>
           `
@@ -279,7 +318,7 @@ export class CustomCarousel extends LiteElement {
     `
   }
 
-  _prevImage = (e) => {
+  _prevImage = (e: Event) => {
     e.stopPropagation()
     const prevIndex = this.carouselIndex
     const newIndex = (this.carouselIndex - 1 + this.images.length) % this.images.length
@@ -287,10 +326,10 @@ export class CustomCarousel extends LiteElement {
     this._setTransitionClasses(prevIndex, newIndex)
     this.#updateDominantColor(newIndex)
     this.#emitSlideChange()
-    this.setTimeout()
+    if (this.fullscreen && !this.paused) this.setTimeout()
   }
 
-  _nextImage = (e) => {
+  _nextImage = (e: Event) => {
     e.stopPropagation()
     const prevIndex = this.carouselIndex
     const newIndex = (this.carouselIndex + 1) % this.images.length
@@ -298,7 +337,14 @@ export class CustomCarousel extends LiteElement {
     this._setTransitionClasses(prevIndex, newIndex)
     this.#updateDominantColor(newIndex)
     this.#emitSlideChange()
-    this.setTimeout()
+    if (this.fullscreen && !this.paused) this.setTimeout()
+  }
+
+  disconnectedCallback() {
+    if (this.carouselTimeout) clearTimeout(this.carouselTimeout)
+    globalThis.removeEventListener('keydown', this.#onWindowKeydown)
+    if (this.fullscreen) document.body.style.overflow = this.#previousBodyOverflow
+    super.disconnectedCallback()
   }
 }
 

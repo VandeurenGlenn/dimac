@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'schilderwerken-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -94,15 +96,15 @@ export default customElements.define(
         </style>
         <main>
           <section class="hero">
-            <span class="eyebrow">Afwerking — Schilderwerken</span>
-            <h1>Schilderwerken in regio Diest</h1>
+            <span class="eyebrow">Schilderwerken · regio Diest</span>
+            <h1>Rust op de muur begint bij de ondergrond.</h1>
             <p>
-              Dimac verzorgt schilderwerken als sluitstuk van uw renovatie of nieuwbouw, met
-              aandacht voor voorbereiding, detail en duurzaamheid.
+              We bereiden wanden en plafonds zorgvuldig voor en brengen de eindlagen aan in kleuren
+              die aansluiten bij het licht, de vloer en het schrijnwerk.
             </p>
           </section>
           <section>
-            <h2>Afwerking die rust brengt</h2>
+            <h2>Voorbereiden, herstellen en egaal afwerken</h2>
             <ul>
               <li>Voorbereiding van ondergronden</li>
               <li>Wanden en plafonds netjes afgewerkt</li>

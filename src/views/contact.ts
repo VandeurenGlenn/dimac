@@ -2,57 +2,63 @@ import { html, LiteElement, property } from '@vandeurenglenn/lite'
 import '@material/web/textfield/outlined-text-field.js'
 import '@material/web/select/outlined-select.js'
 import '@material/web/select/select-option.js'
-import './../elements/data-input.js'
-import { DataInput } from '../elements/data-input.js'
+import { MdOutlinedSelect } from '@material/web/select/outlined-select.js'
 import { MdOutlinedTextField } from '@material/web/textfield/outlined-text-field.js'
 import './../elements/section.js'
 export default customElements.define(
   'contact-view',
   class extends LiteElement {
-    firstRender(): void {
-      this.addListener('click', (e) => {
-        ;(this.shadowRoot.querySelector('data-input') as DataInput | null)?.dropdown &&
-          ((this.shadowRoot.querySelector('data-input') as DataInput).dropdown.open = false)
-      })
+    @property({ type: Boolean }) accessor sending = false
+    @property({ type: String }) accessor feedback = ''
 
-      // iOS keyboard fix using Visual Viewport API
-      if ('visualViewport' in window) {
-        window.visualViewport.addEventListener('resize', () => {
-          const active = this.shadowRoot.activeElement as HTMLElement
-          if (
-            active &&
-            (active.tagName === 'MD-OUTLINED-TEXT-FIELD' ||
-              active.tagName === 'DATA-INPUT' ||
-              active.tagName === 'MD-OUTLINED-SELECT')
-          ) {
-            // Scroll the active input into view if it's hidden by the keyboard
-            setTimeout(() => {
-              active.scrollIntoView({ behavior: 'smooth', block: 'center' })
-            }, 100)
-          }
-        })
+    #onViewportResize = () => {
+      const active = this.shadowRoot?.activeElement as HTMLElement | null
+      if (active?.matches('md-outlined-text-field, md-outlined-select')) {
+        active.scrollIntoView({ block: 'nearest' })
       }
     }
 
-    #send = async () => {
-      const inputs = this.shadowRoot.querySelectorAll(
-        'md-outlined-text-field, md-outlined-select, data-input'
-      ) as NodeListOf<DataInput | MdOutlinedTextField>
-      const values = Array.from(inputs).map((input) => input.value)
-      console.log('Values:', values)
-      console.log('Inputs:', inputs)
+    firstRender(): void {
+      window.visualViewport?.addEventListener('resize', this.#onViewportResize)
+    }
 
+    disconnectedCallback() {
+      window.visualViewport?.removeEventListener('resize', this.#onViewportResize)
+      super.disconnectedCallback()
+    }
+
+    #send = async () => {
+      if (this.sending) return
+      this.feedback = ''
+      const inputs = this.shadowRoot?.querySelectorAll(
+        'md-outlined-text-field, md-outlined-select'
+      ) as NodeListOf<MdOutlinedSelect | MdOutlinedTextField> | undefined
+      if (!inputs) return
       let valid = true
-      const data = {}
+      let firstInvalid: MdOutlinedSelect | MdOutlinedTextField | undefined
+      const data: Record<string, string> = {}
       for (const input of inputs) {
-        if (input.required && !input.value) {
+        if (typeof input.value === 'string') input.value = input.value.trim()
+        input.setCustomValidity('')
+        if (input.required && !input.value) input.setCustomValidity('Vul dit veld in.')
+        else if (input.validity.typeMismatch) input.setCustomValidity('Vul een geldig e-mailadres in.')
+        if (!input.reportValidity()) {
           valid = false
-          input.reportValidity()
+          firstInvalid ??= input
         } else {
-          data[input.dataset.label] = (input as DataInput).place?.formattedAddress || input.value
+          const key = input.dataset.label
+          if (key) data[key] = input.value
         }
       }
+      if (!valid) {
+        this.feedback = 'Controleer de aangeduide velden voordat u uw aanvraag verstuurt.'
+        firstInvalid?.focus()
+        return
+      }
       if (valid) {
+        this.sending = true
+        this.feedback = 'Uw aanvraag wordt verzonden…'
+        try {
         const response = await fetch('https://keepit.dimac.be/api/contact', {
           method: 'POST',
           headers: {
@@ -61,15 +67,18 @@ export default customElements.define(
           body: JSON.stringify(data)
         })
         if (!response.ok) {
-          alert(
-            'Er is een fout opgetreden bij het verzenden van uw bericht. Probeer het later opnieuw.'
-          )
+          this.feedback = 'Verzenden is niet gelukt. Uw gegevens blijven staan. Probeer opnieuw of mail naar info@dimac.be.'
           return
         }
         inputs.forEach((input) => {
           input.value = ''
         })
-        alert('Bedankt voor uw bericht! We nemen zo snel mogelijk contact met u op.')
+        this.feedback = 'Bedankt! Uw aanvraag is verzonden. We nemen contact met u op om de volgende stap te bespreken.'
+        } catch {
+          this.feedback = 'Er kon geen verbinding worden gemaakt. Uw gegevens blijven staan. Probeer opnieuw of bel 013 33 53 35.'
+        } finally {
+          this.sending = false
+        }
       }
     }
     render() {
@@ -92,25 +101,26 @@ export default customElements.define(
 
           .contact-shell {
             display: grid;
-            grid-template-columns: minmax(360px, 0.88fr) minmax(640px, 1.12fr);
-            gap: 30px;
+            grid-template-columns: minmax(320px, 0.78fr) minmax(560px, 1.22fr);
+            gap: clamp(44px, 7vw, 96px);
             align-items: stretch;
+            padding: clamp(42px, 6vw, 80px) 0;
           }
 
           .intro,
           .form-panel,
           .map-panel {
             position: relative;
-            overflow: hidden;
-            background: var(--md-sys-color-surface);
-            border: var(--surface-border);
-            border-radius: var(--panel-radius);
-            box-shadow: var(--card-shadow);
+            overflow: visible;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
           }
 
           .intro,
           .form-panel {
-            padding: clamp(30px, 4vw, 48px);
+            padding: 0;
           }
 
           .intro > *,
@@ -123,9 +133,9 @@ export default customElements.define(
           .eyebrow {
             display: inline-flex;
             width: fit-content;
-            padding: 8px 14px;
-            border-radius: 999px;
-            background: rgba(168, 84, 39, 0.1);
+            padding: 0;
+            border-radius: 0;
+            background: transparent;
             color: var(--md-sys-color-primary);
             text-transform: uppercase;
             letter-spacing: 0.12em;
@@ -141,7 +151,7 @@ export default customElements.define(
             color: var(--md-sys-color-on-surface);
           }
 
-          h6 {
+          .map-copy h2 {
             margin: 0;
             font-size: 1.08rem;
             font-weight: 800;
@@ -173,22 +183,21 @@ export default customElements.define(
             align-items: center;
             gap: 12px;
             min-height: 64px;
-            padding: 0 18px;
-            border-radius: 20px;
+            padding: 10px 0;
+            border-radius: 0;
             text-decoration: none;
             color: var(--md-sys-color-on-surface);
-            background: linear-gradient(180deg, rgba(57, 40, 32, 0.82), rgba(43, 31, 26, 0.94));
-            border: 1px solid rgba(204, 173, 150, 0.08);
-            transition:
-              transform 160ms ease,
-              border-color 160ms ease,
-              box-shadow 160ms ease;
+            background: transparent;
+            border: 0;
+            border-top: 1px solid #d9d9d4;
+            transition: color 160ms ease;
           }
 
           .contact-links a:hover {
-            transform: translateY(-1px);
-            border-color: rgba(168, 84, 39, 0.26);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
+            transform: none;
+            border-color: #d9d9d4;
+            box-shadow: none;
+            color: var(--md-sys-color-primary);
           }
 
           .contact-links custom-icon {
@@ -256,10 +265,10 @@ export default customElements.define(
             display: inline-flex;
             align-items: center;
             min-height: 34px;
-            padding: 0 12px;
-            border-radius: 999px;
-            background: rgba(36, 27, 23, 0.82);
-            border: 1px solid rgba(204, 173, 150, 0.1);
+            padding: 0;
+            border-radius: 0;
+            background: transparent;
+            border: 0;
             color: var(--md-sys-color-on-surface);
             font-size: 0.76rem;
             font-weight: 700;
@@ -279,24 +288,44 @@ export default customElements.define(
             width: 100%;
             margin-top: 0;
             margin-bottom: 0;
-            --md-outlined-field-container-shape: 18px;
-            --md-outlined-text-field-container-shape: 18px;
-            --md-outlined-select-text-field-container-shape: 18px;
-            --md-outlined-text-field-outline-color: rgba(204, 173, 150, 0.28);
-            --md-outlined-text-field-hover-outline-color: rgba(204, 173, 150, 0.44);
+            --md-outlined-field-container-shape: 4px;
+            --md-outlined-text-field-container-shape: 4px;
+            --md-outlined-select-text-field-container-shape: 4px;
+            --md-outlined-text-field-input-text-font: var(--font-body);
+            --md-outlined-text-field-label-text-font: var(--font-body);
+            --md-outlined-text-field-supporting-text-font: var(--font-body);
+            --md-outlined-text-field-supporting-text-size: 0.75rem;
+            --md-outlined-select-text-field-input-text-font: var(--font-body);
+            --md-outlined-select-text-field-label-text-font: var(--font-body);
+            --md-outlined-text-field-outline-color: #cfd1cf;
+            --md-outlined-text-field-hover-outline-color: #aeb2b1;
             --md-outlined-text-field-focus-outline-color: var(--md-sys-color-primary);
             --md-outlined-text-field-input-text-color: var(--md-sys-color-on-surface);
-            --md-outlined-text-field-label-text-color: rgba(244, 231, 221, 0.72);
+            --md-outlined-text-field-label-text-color: #6c7478;
             --md-outlined-text-field-focus-label-text-color: var(--md-sys-color-primary);
-            --md-outlined-text-field-hover-label-text-color: rgba(244, 231, 221, 0.86);
+            --md-outlined-text-field-hover-label-text-color: #343a3e;
             --md-outlined-select-text-field-input-text-color: var(--md-sys-color-on-surface);
-            --md-outlined-select-text-field-label-text-color: rgba(244, 231, 221, 0.72);
+            --md-outlined-select-text-field-label-text-color: #6c7478;
             --md-outlined-select-text-field-focus-label-text-color: var(--md-sys-color-primary);
-            --md-outlined-select-text-field-outline-color: rgba(204, 173, 150, 0.28);
-            --md-outlined-select-text-field-hover-outline-color: rgba(204, 173, 150, 0.44);
+            --md-outlined-select-text-field-outline-color: #cfd1cf;
+            --md-outlined-select-text-field-hover-outline-color: #aeb2b1;
             --md-outlined-select-text-field-focus-outline-color: var(--md-sys-color-primary);
-            --md-outlined-select-text-field-container-color: rgba(34, 25, 21, 0.56);
-            --md-outlined-text-field-container-color: rgba(34, 25, 21, 0.56);
+            --md-outlined-select-text-field-container-color: #ffffff;
+            --md-outlined-text-field-container-color: #ffffff;
+          }
+
+          md-outlined-select {
+            --md-menu-container-color: #ffffff;
+            --md-menu-container-shape: 4px;
+            --md-menu-container-elevation: 3;
+            --md-menu-item-container-color: #ffffff;
+            --md-menu-item-label-text-color: #20282b;
+            --md-menu-item-label-text-font: var(--font-body);
+            --md-menu-item-label-text-size: 0.95rem;
+            --md-menu-item-selected-container-color: #fbede5;
+            --md-menu-item-selected-label-text-color: #b94412;
+            --md-menu-item-hover-state-layer-color: #d35218;
+            --md-menu-item-focus-state-layer-color: #d35218;
           }
 
           md-outlined-text-field[textarea] {
@@ -307,9 +336,12 @@ export default customElements.define(
             display: grid;
             gap: 18px;
             padding: 22px;
-            border-radius: 24px;
-            background: linear-gradient(180deg, rgba(48, 35, 29, 0.56), rgba(32, 24, 20, 0.42));
-            border: 1px solid rgba(204, 173, 150, 0.08);
+            border-radius: 0;
+            background: transparent;
+            border: 0;
+            border-top: 1px solid #d9d9d4;
+            padding-left: 0;
+            padding-right: 0;
           }
 
           .submit-row {
@@ -327,21 +359,27 @@ export default customElements.define(
             min-height: 54px;
             padding: 0 24px;
             border: none;
-            border-radius: 999px;
-            background: linear-gradient(135deg, var(--md-sys-color-primary), #8c421b);
+            border-radius: 4px;
+            background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 18px 32px rgba(120, 57, 24, 0.18);
+            box-shadow: none;
             transition:
               transform 160ms ease,
               box-shadow 160ms ease;
           }
 
           .submit-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 22px 34px rgba(120, 57, 24, 0.22);
+            transform: translateY(-1px);
+            background: #b94412;
+            box-shadow: none;
           }
+
+          .submit-button:disabled { opacity: 0.65; cursor: wait; }
+          .submit-button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+          .submit-row { flex-wrap: wrap; }
+          .form-feedback { flex-basis: 100%; margin: 0; line-height: 1.6; }
 
           .map-panel {
             overflow: hidden;
@@ -368,10 +406,10 @@ export default customElements.define(
             display: inline-flex;
             align-items: center;
             min-height: 34px;
-            padding: 0 12px;
-            border-radius: 999px;
-            background: rgba(36, 27, 23, 0.82);
-            border: 1px solid rgba(204, 173, 150, 0.1);
+            padding: 0;
+            border-radius: 0;
+            background: transparent;
+            border: 0;
             color: var(--md-sys-color-on-surface);
             font-size: 0.76rem;
             font-weight: 700;
@@ -407,9 +445,9 @@ export default customElements.define(
           <section class="contact-shell">
             <custom-section
               type="hero"
-              title="Bespreek uw project met een partner die helder werkt en zorgvuldig oplevert."
-              subtitle="We reageren snel, helder en zonder omwegen."
-              description="Gebruik het formulier voor een offerte, een technische vraag of een eerste verkenning van uw plannen. Liever rechtstreeks contact? Dat kan ook telefonisch, via e-mail of via WhatsApp."
+              title="Vertel ons waar u naartoe wil."
+              subtitle="Een goede eerste inschatting begint met de juiste informatie."
+              description="Beschrijf kort uw woning, de gewenste werken, uw locatie en wanneer u wil starten. Ook als uw plannen nog pril zijn of u eerst een technische vraag hebt, bent u welkom. We bekijken uw aanvraag en nemen contact op om de volgende stap af te spreken."
               eyebrow="Contact">
               <div
                 class="contact-links"
@@ -448,13 +486,15 @@ export default customElements.define(
                 <span class="row">
                   <md-outlined-text-field
                     label="Naam"
+                    autocomplete="name"
                     data-label="name"
                     required></md-outlined-text-field>
-                  <data-input
+                  <md-outlined-text-field
                     label="Adres"
                     data-label="address"
+                    autocomplete="street-address"
                     required
-                    type="place"></data-input>
+                    ></md-outlined-text-field>
                 </span>
 
                 <span class="row">
@@ -462,22 +502,23 @@ export default customElements.define(
                     data-label="phoneNumber"
                     label="Telefoon"
                     type="tel"
-                    pattern="^+?[0-9s-()]{7,15}$"
+                    autocomplete="tel"
                     required></md-outlined-text-field>
                   <md-outlined-text-field
                     label="E-mail"
                     data-label="email"
                     type="email"
-                    pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}$"
+                    autocomplete="email"
                     required></md-outlined-text-field>
                 </span>
                 <span class="row">
                   <md-outlined-select
-                    label="Project type"
+                    label="Type project"
                     data-label="projectType"
                     required>
                     <md-select-option value="nieuwbouw">Nieuwbouw</md-select-option>
                     <md-select-option value="renovatie">Renovatie</md-select-option>
+                    <md-select-option value="automatisatie">Automatisatie</md-select-option>
                     <md-select-option value="projectontwikkeling"
                       >Projectontwikkeling</md-select-option
                     >
@@ -495,6 +536,7 @@ export default customElements.define(
                 </span>
                 <md-outlined-text-field
                   label="Bericht"
+                  supporting-text="Welke werken overweegt u en wanneer wilt u starten?"
                   data-label="message"
                   type="textarea"
                   required
@@ -505,27 +547,32 @@ export default customElements.define(
                 slot="footer">
                 <button
                   class="submit-button"
+                  type="button"
+                  .disabled=${this.sending}
                   @click=${this.#send}>
-                  Verstuur aanvraag
+                  ${this.sending ? 'Bezig met verzenden…' : 'Verstuur mijn aanvraag'}
                 </button>
+                <p class="form-feedback" role="status" aria-live="polite">${this.feedback}</p>
               </span>
             </custom-section>
           </section>
 
           <section class="map-panel">
             <div class="map-copy">
-              <h6>Regio Diest</h6>
+              <h2>Regio Diest</h2>
               <p>
-                We werken in en rond Diest en komen graag ter plaatse kijken om uw project correct
-                in te schatten.
+                We werken in en rond Diest. Wanneer een plaatsbezoek zinvol is, bekijken we de
+                woning, bereikbaarheid en technische aandachtspunten ter plaatse.
               </p>
               <div class="map-badges">
-                <span>Ter plaatse bekeken</span>
-                <span>Heldere inschatting</span>
-                <span>Korte opvolging</span>
+                <span>Lokale werfopvolging</span>
+                <span>Praktisch advies</span>
+                <span>Rechtstreeks contact</span>
               </div>
             </div>
             <iframe
+              title="Locatie van Dimac in Diest"
+              loading="lazy"
               src="https://maps.google.com/maps?q=Dimac schansstraat&t=&z=17&ie=UTF8&iwloc=&output=embed"></iframe>
           </section>
         </main>

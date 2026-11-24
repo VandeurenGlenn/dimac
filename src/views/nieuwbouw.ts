@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'nieuwbouw-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -11,19 +13,19 @@ export default customElements.define(
     fases = [
       {
         title: 'Voorbereiding en vergunning',
-        text: 'Samen met de architect en bevoegde instanties zorgen wij voor de juiste vergunning en voorbereiding.'
+        text: 'We stemmen uitvoeringskeuzes af op de plannen, vergunning, informatie van de architect en voorwaarden van de bevoegde instanties.'
       },
       {
         title: 'Ruwbouw en stabilisatie',
-        text: 'Funderingen, draagstructuur en dakwerken worden vakkundig gerealiseerd.'
+        text: 'Funderingen, draagstructuur en dak vormen de bouwkundige basis voor alle volgende fases.'
       },
       {
         title: 'Technieken',
-        text: 'Elektriciteit, sanitair en HVAC worden geïntegreerd conform de plannen en normen.'
+        text: 'Tracés en aansluitpunten voor elektriciteit, sanitair en HVAC worden vooraf gecoördineerd.'
       },
       {
         title: 'Isolatie en afwerking',
-        text: 'Energieprestatie staat centraal: correcte isolatie en een hoogwaardige binnenafwerking.'
+        text: 'Isolatie, luchtdichtheid en binnenafwerking volgen op een gecontroleerde gebouwschil.'
       }
     ]
 
@@ -69,7 +71,7 @@ export default customElements.define(
             display: inline-flex;
             width: fit-content;
             padding: 7px 12px;
-            border-radius: 999px;
+            border-radius: 10px;
             background: rgba(168, 84, 39, 0.12);
             color: var(--md-sys-color-primary);
             text-transform: uppercase;
@@ -132,14 +134,14 @@ export default customElements.define(
             align-items: center;
             justify-content: center;
             min-height: 50px;
-            border-radius: 999px;
+            border-radius: 10px;
             padding: 0 22px;
             text-decoration: none;
             font-weight: 800;
           }
 
           .btn-primary {
-            background: linear-gradient(135deg, var(--md-sys-color-primary), #8c421b);
+            background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
           }
 
@@ -156,10 +158,10 @@ export default customElements.define(
           }
 
           .card {
-            border-radius: 20px;
-            border: 1px solid rgba(204, 173, 150, 0.12);
+            border-radius: 12px;
+            border: 1px solid #e2e2dd;
             padding: 18px;
-            background: rgba(41, 30, 25, 0.72);
+            background: #ffffff;
             display: grid;
             gap: 8px;
           }
@@ -173,11 +175,11 @@ export default customElements.define(
 
         <main>
           <section class="hero">
-            <span class="eyebrow">Dienst — Nieuwbouw</span>
-            <h1>Nieuwbouw in regio Diest</h1>
+            <span class="eyebrow">Nieuwbouw · regio Diest</span>
+            <h1>Van bouwplan naar een woning die klopt.</h1>
             <p>
-              Van eerste plannen tot oplevering. Dimac realiseert uw nieuwbouwwoning met oog voor
-              kwaliteit, detail en een duidelijke aanpak.
+              We vertalen plannen en keuzes naar een uitvoerbare woning, met aandacht voor
+              energieprestaties, technieken, materiaalovergangen en een verzorgde oplevering.
             </p>
             <div class="cta-row">
               <a
@@ -187,18 +189,18 @@ export default customElements.define(
               >
               <a
                 class="btn btn-secondary"
-                href="#!/contact"
-                >Contacteer ons</a
+                href="#!/realizations"
+                >Bekijk realisaties</a
               >
             </div>
+            <img class="hero-image" src="./assets/__realizations/turnhoutsebaan okselaar/IMG_8025_1200x900.webp" alt="Residentieel bouwproject uitgevoerd door Dimac" loading="eager" fetchpriority="high" decoding="async" />
           </section>
 
           <section>
-            <h2>Uw nieuwbouwwoning van A tot Z</h2>
+            <h2>Beslissingen die op de werf blijven kloppen</h2>
             <p>
-              Een nieuwbouwproject vraagt een goede voorbereiding, duidelijke keuzes en een correcte
-              uitvoering. Dimac begeleidt uw project van de eerste plannen tot de oplevering, met
-              één aanspreekpunt en een gestructureerde aanpak.
+              We toetsen plannen aan de uitvoering, bewaken de volgorde op de werf en stemmen
+              technieken af vóór vloeren, wanden en maatwerk worden geplaatst.
             </p>
             <p>Indien gewenst kunnen wij ook instaan voor de afwerking rondom de woning.</p>
           </section>
@@ -220,9 +222,10 @@ export default customElements.define(
             <h2>Wat Dimac biedt</h2>
             <ul>
               <li>Samenwerking met uw architect of aanbeveling van een architect in de regio</li>
+              <li>Afstemming op vergunning, EPB-verslaggeving en bevoegde instanties</li>
               <li>Volledige coördinatie van ruwbouw tot afwerking</li>
-              <li>Transparante offerte en duidelijke planning</li>
-              <li>Één aanspreekpunt doorheen het hele project</li>
+              <li>Een offerte met afgebakende werken en keuzes</li>
+              <li>Coördinatie tussen de betrokken uitvoerders</li>
               <li>Energiezuinige uitvoering conform EPB-eisen</li>
             </ul>
           </section>
@@ -230,8 +233,8 @@ export default customElements.define(
           <section>
             <h2>Klaar om te starten?</h2>
             <p>
-              Vertel ons over uw project. Wij luisteren naar uw plannen, kijken mee naar de
-              haalbaarheden en maken een heldere offerte op maat.
+              Bezorg ons uw plannen, locatie en gewenste timing. We bekijken de uitvoerbaarheid en
+              bespreken welke informatie nog nodig is voor een gerichte offerte.
             </p>
             <div class="cta-row">
               <a

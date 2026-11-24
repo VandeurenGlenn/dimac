@@ -18,24 +18,26 @@ export class DataInput extends LiteElement {
 
   @property({ type: String }) accessor type: 'text' | 'number' | 'place' = 'text'
 
-  @property({ type: Object }) accessor place: { formattedAddress: string; displayName: string }
-  @property({ type: Boolean }) accessor required
+  @property({ type: Object }) accessor place:
+    | { formattedAddress: string; displayName: string }
+    | undefined = undefined
+  @property({ type: Boolean }) accessor required = false
 
   timeout?: ReturnType<typeof setTimeout>
   suggestions: any[] = []
 
-  @query('custom-dropdown') accessor dropdown: CustomDropdown
-  @query('custom-selector') accessor selector: CustomSelector
+  @query('custom-dropdown') accessor dropdown!: CustomDropdown
+  @query('custom-selector') accessor selector!: CustomSelector
 
   checkValidity = () => {
-    const input = this.shadowRoot.querySelector('md-outlined-text-field')
+    const input = this.shadowRoot?.querySelector('md-outlined-text-field')
     if (input) {
       return input.checkValidity()
     }
     return true
   }
   reportValidity = () => {
-    const input = this.shadowRoot.querySelector('md-outlined-text-field')
+    const input = this.shadowRoot?.querySelector('md-outlined-text-field')
     if (input) {
       if (this.type === 'place' && !this.place) {
         input.setCustomValidity('Please select a place from the suggestions.')
@@ -83,8 +85,6 @@ export class DataInput extends LiteElement {
         let i = 0
         for (let suggestion of suggestions) {
           const placePrediction = suggestion.placePrediction
-          console.log(placePrediction)
-
           // Create a new list element.
           const listItem = document.createElement('li')
           const body = `
@@ -119,15 +119,10 @@ export class DataInput extends LiteElement {
   }
 
   select = async (event: CustomEvent) => {
-    console.log(event.detail)
     let place = this.suggestions[event.detail].placePrediction.toPlace() // Get first predicted place.
     const fields = await place.fetchFields({
       fields: ['displayName', 'formattedAddress']
     })
-    console.log(fields)
-
-    console.log(fields.place.displayName)
-
     this.place = fields.place
 
     this.value = fields.place.displayName
@@ -143,7 +138,7 @@ export class DataInput extends LiteElement {
   render() {
     return html`
       <md-outlined-text-field
-        @input=${(e) => this._change(e)}
+        @input=${(e: Event) => this._change(e)}
         .type=${this.type}
         .label=${this.label}
         ?required=${this.required}
@@ -160,7 +155,7 @@ export class DataInput extends LiteElement {
       <custom-dropdown
         ><custom-selector
           attr-for-selected="data-index"
-          @selected=${(event) => this.select(event)}></custom-selector>
+          @selected=${(event: CustomEvent) => this.select(event)}></custom-selector>
       </custom-dropdown>
     `
   }

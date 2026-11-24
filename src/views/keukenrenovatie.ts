@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'keukenrenovatie-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -19,19 +21,19 @@ export default customElements.define(
       },
       {
         title: 'Vloer en wand',
-        text: 'Tegelwerk, vloer of achterwand naar keuze, vakkundig verwerkt.'
+        text: 'Vloer en spatwand worden afgestemd op gebruik, onderhoud en de gekozen keukenmaterialen.'
       },
       {
         title: 'Plaatsing keuken',
-        text: 'Uw keukenmeubels, toestellen en afzuigkap worden correct geplaatst en aangesloten.'
+        text: 'Keukenmeubels, toestellen en afzuiging worden geplaatst en aangesloten volgens het plan.'
       },
       {
         title: 'Werkblad en afwerking',
-        text: 'Werkblad op maat, correcte aansluiting en een verzorgd eindresultaat.'
+        text: 'Werkblad, plinten, voegen en aansluitranden vormen samen één verzorgde afwerking.'
       },
       {
         title: 'Ventilatie',
-        text: 'Correcte afvoer voor dampkap en ventilatie, conform de geldende normen.'
+        text: 'Afvoer en ventilatie worden voorbereid op de gekozen dampkap, de beschikbare ruimte en de geldende ventilatievereisten.'
       }
     ]
 
@@ -77,7 +79,7 @@ export default customElements.define(
             display: inline-flex;
             width: fit-content;
             padding: 7px 12px;
-            border-radius: 999px;
+            border-radius: 10px;
             background: rgba(168, 84, 39, 0.12);
             color: var(--md-sys-color-primary);
             text-transform: uppercase;
@@ -140,14 +142,14 @@ export default customElements.define(
             align-items: center;
             justify-content: center;
             min-height: 50px;
-            border-radius: 999px;
+            border-radius: 10px;
             padding: 0 22px;
             text-decoration: none;
             font-weight: 800;
           }
 
           .btn-primary {
-            background: linear-gradient(135deg, var(--md-sys-color-primary), #8c421b);
+            background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
           }
 
@@ -164,10 +166,10 @@ export default customElements.define(
           }
 
           .card {
-            border-radius: 20px;
-            border: 1px solid rgba(204, 173, 150, 0.12);
+            border-radius: 12px;
+            border: 1px solid #e2e2dd;
             padding: 18px;
-            background: rgba(41, 30, 25, 0.72);
+            background: #ffffff;
             display: grid;
             gap: 8px;
           }
@@ -187,11 +189,11 @@ export default customElements.define(
 
         <main>
           <section class="hero">
-            <span class="eyebrow">Dienst — Keuken renovatie</span>
-            <h1>Keuken renovatie in regio Diest</h1>
+            <span class="eyebrow">Keukenrenovatie · regio Diest</span>
+            <h1>Een keuken rond uw dagelijks leven.</h1>
             <p>
-              Van voorbereiding tot afwerking. Dimac realiseert uw keuken met aandacht voor
-              functionaliteit, technieken en een doordachte indeling.
+              We stemmen indeling, elektriciteit, sanitair, verlichting en afwerking op elkaar af.
+              Zo krijgt u een keuken die logisch werkt en rustig aansluit bij de rest van uw woning.
             </p>
             <div class="cta-row">
               <a
@@ -201,22 +203,23 @@ export default customElements.define(
               >
               <a
                 class="btn btn-secondary"
-                href="#!/contact"
-                >Contacteer ons</a
+                href="#!/realizations"
+                >Bekijk realisaties</a
               >
             </div>
+            <img class="hero-image" src="./assets/__realizations/postbaan schaffen/keuken_lot3_1200x900.webp" alt="Keukenrenovatie uitgevoerd door Dimac in Schaffen" loading="eager" fetchpriority="high" decoding="async" />
           </section>
 
           <section>
-            <h2>Uw keuken volledig vernieuwd</h2>
+            <h2>Eerst de ruimte, dan de keuken</h2>
             <p>
-              De keuken is één van de meest gebruikte ruimtes in uw woning en vraagt een doordachte
-              aanpak. Een renovatie gaat verder dan enkel het plaatsen van kasten en toestellen.
+              Een goede keuken begint bij looplijnen, licht en gebruiksgemak. Pas daarna leggen we
+              aansluitpunten, materialen en toestellen vast. Zo wordt techniek geen beperking, maar
+              een vanzelfsprekend onderdeel van het ontwerp.
             </p>
             <p>
-              Indeling, leidingen en technieken moeten correct op elkaar afgestemd zijn. Dimac
-              begeleidt uw keuken renovatie van begin tot einde, met één aanspreekpunt en een
-              duidelijke aanpak.
+              We leggen vooraf vast waar water, stroom, ventilatie en verlichting nodig zijn.
+              Daardoor sluiten kasten en toestellen tijdens de plaatsing aan zonder improvisatie.
             </p>
           </section>
 
@@ -237,8 +240,8 @@ export default customElements.define(
             <h2>Combineer met andere werken</h2>
             <p>
               Plant u naast de keuken ook andere renovatiewerken? Dimac kan uw keukenrenovatie
-              eenvoudig integreren in een ruimer renovatietraject, zodat alles efficiënt en
-              kostenbesparend wordt uitgevoerd.
+              integreren in een ruimer renovatietraject, zodat breekwerk, technieken en afwerking
+              maar één keer ingepland hoeven te worden.
             </p>
             <a
               class="btn btn-secondary"
@@ -248,10 +251,10 @@ export default customElements.define(
           </section>
 
           <section>
-            <h2>Vrijblijvend uw project bespreken?</h2>
+            <h2>Uw keukenplannen concreet maken?</h2>
             <p>
-              Neem contact op voor een eerste gesprek. Wij luisteren naar uw plannen en maken een
-              duidelijke offerte op maat.
+              Bezorg ons de huidige situatie, uw gewenste indeling en timing. We bekijken welke
+              voorbereidende en uitvoerende werken nodig zijn voor een gerichte offerte.
             </p>
             <div class="cta-row">
               <a

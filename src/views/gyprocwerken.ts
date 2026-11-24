@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'gyprocwerken-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -94,15 +96,15 @@ export default customElements.define(
         </style>
         <main>
           <section class="hero">
-            <span class="eyebrow">Afwerking — Gyproc</span>
-            <h1>Gyproc werken in regio Diest</h1>
+            <span class="eyebrow">Gyprocwerken · regio Diest</span>
+            <h1>Nieuwe ruimte, strak opgebouwd.</h1>
             <p>
-              Dimac realiseert gyproc werken voor plafonds, voorzetwanden en scheidingswanden met
-              een strakke en verzorgde afwerking.
+              Met voorzetwanden, scheidingswanden en plafonds geven we ruimtes een nieuwe indeling
+              en werken we technieken discreet weg.
             </p>
           </section>
           <section>
-            <h2>Strakke basis voor uw interieur</h2>
+            <h2>Klaar voor de volgende afwerkingslaag</h2>
             <ul>
               <li>Plafonds en verlaagde plafonds</li>
               <li>Scheidingswanden en indelingen</li>

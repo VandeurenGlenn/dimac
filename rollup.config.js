@@ -108,17 +108,23 @@ await Promise.all(
   })
 )
 
-const indexHTML = await readFile('src/index.html', 'utf8')
+let indexHTML = await readFile('src/index.html', 'utf8')
 
 if (isProduction) {
   const serviceWorkerScript = `<script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./service-worker.js')
+          if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+            navigator.serviceWorker.getRegistrations().then((registrations) => {
+              registrations.forEach((registration) => registration.unregister())
+            })
+          } else {
+            navigator.serviceWorker.register('./service-worker.js')
+          }
         })
       }
     </script>`
-  indexHTML.replace('</head>', `${serviceWorkerScript}\n</head>`)
+  indexHTML = indexHTML.replace('</head>', `${serviceWorkerScript}\n</head>`)
 }
 
 try {
@@ -151,7 +157,6 @@ const realizationsManifest = {}
 
 for (const asset of buildAssets) {
   const parts = asset.split('/')
-  console.log({ parts })
   if (parts.length < 5) continue // Skip if not in the expected format
   const filename = parts[parts.length - 1]
   const target = parts[parts.length - 2]

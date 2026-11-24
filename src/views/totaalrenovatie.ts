@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'totaalrenovatie-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -85,7 +87,7 @@ export default customElements.define(
             display: inline-flex;
             width: fit-content;
             padding: 7px 12px;
-            border-radius: 999px;
+            border-radius: 10px;
             background: rgba(168, 84, 39, 0.12);
             color: var(--md-sys-color-primary);
             text-transform: uppercase;
@@ -148,14 +150,14 @@ export default customElements.define(
             align-items: center;
             justify-content: center;
             min-height: 50px;
-            border-radius: 999px;
+            border-radius: 10px;
             padding: 0 22px;
             text-decoration: none;
             font-weight: 800;
           }
 
           .btn-primary {
-            background: linear-gradient(135deg, var(--md-sys-color-primary), #8c421b);
+            background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
           }
 
@@ -178,10 +180,10 @@ export default customElements.define(
           }
 
           .card {
-            border-radius: 20px;
-            border: 1px solid rgba(204, 173, 150, 0.12);
+            border-radius: 12px;
+            border: 1px solid #e2e2dd;
             padding: 18px;
-            background: rgba(41, 30, 25, 0.72);
+            background: #ffffff;
             display: grid;
             gap: 8px;
           }
@@ -202,11 +204,11 @@ export default customElements.define(
 
         <main>
           <section class="hero">
-            <span class="eyebrow">Dienst — Totaalrenovatie</span>
-            <h1>Totaalrenovatie in regio Diest</h1>
+            <span class="eyebrow">Totaalrenovatie · regio Diest</span>
+            <h1>Uw woning vernieuwd als één geheel.</h1>
             <p>
-              Van afbraak tot afwerking. Dimac begeleidt uw volledige renovatie met één
-              aanspreekpunt en een duidelijke aanpak.
+              Indeling, technieken, isolatie en afwerking beïnvloeden elkaar. Daarom brengen we uw
+              volledige renovatie samen in één plan, één planning en één uitvoeringsteam.
             </p>
             <div class="cta-row">
               <a
@@ -220,10 +222,11 @@ export default customElements.define(
                 >Plan uw woningscan</a
               >
             </div>
+            <img class="hero-image" src="./assets/__realizations/postbaan schaffen/IMG_4014_1200x900.webp" alt="Afgewerkt totaalrenovatieproject van Dimac" loading="eager" fetchpriority="high" decoding="async" />
           </section>
 
           <section>
-            <h2>Uw woning volledig vernieuwen</h2>
+            <h2>Geen verzameling losse werken</h2>
             <p>
               Een totaalrenovatie vraagt een doordachte aanpak en een goede coördinatie van alle
               werken. Dimac begeleidt uw renovatie van begin tot einde, zodat u niet hoeft te werken
@@ -278,10 +281,10 @@ export default customElements.define(
           </section>
 
           <section>
-            <h2>Klaar om uw renovatie te starten?</h2>
+            <h2>Uw renovatievraag scherpstellen?</h2>
             <p>
-              Neem contact op voor een vrijblijvend gesprek over uw project. Wij luisteren, kijken
-              mee en maken een heldere offerte op maat.
+              Bezorg ons de locatie, de gewenste werken en uw timing. Zijn de prioriteiten nog niet
+              duidelijk, dan brengen we ze eerst in kaart met een woningscan.
             </p>
             <div class="cta-row">
               <a

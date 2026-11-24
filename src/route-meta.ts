@@ -12,15 +12,15 @@ export const routeMeta: Record<string, RouteMeta> = {
     path: '/'
   },
   about: {
-    title: 'Over Dimac | Aannemer regio Diest | Dimac',
+    title: 'Over Dimac | Bouwkennis en uitvoering onder één dak',
     description:
-      'Leer Dimac kennen als lokale bouwpartner voor renovatie, nieuwbouw en technieken in regio Diest, met een duidelijke aanpak en één aanspreekpunt.',
+      'Ontdek hoe Dimac ontwerpkeuzes, technieken en uitvoering samenbrengt voor doordachte renovaties en bouwprojecten in regio Diest.',
     path: '/about'
   },
   services: {
-    title: 'Aannemer Diest | Renovatie en bouw van A tot Z | Dimac',
+    title: 'Renovatie, bouw en technieken in Diest | Dimac',
     description:
-      'Dimac realiseert renovatie, nieuwbouw, technieken en afwerking in regio Diest. Eén aanspreekpunt voor uw volledige project.',
+      'Bekijk alle diensten van Dimac: totaalrenovatie, nieuwbouw, badkamers, keukens, technieken, automatisatie, energieoplossingen en binnenafwerking.',
     path: '/services'
   },
   woningscan: {
@@ -30,40 +30,46 @@ export const routeMeta: Record<string, RouteMeta> = {
     path: '/woningscan'
   },
   totaalrenovatie: {
-    title: 'Totaalrenovatie Diest | Renovatie van A tot Z | Dimac',
+    title: 'Totaalrenovatie Diest | Eén plan voor uw hele woning',
     description:
-      'Dimac realiseert totaalrenovaties in regio Diest. Van afbraak tot afwerking met één aanspreekpunt en duidelijke aanpak.',
+      'Dimac stemt indeling, ruwbouw, technieken en afwerking op elkaar af voor een samenhangende totaalrenovatie in regio Diest.',
     path: '/totaalrenovatie'
   },
   nieuwbouw: {
-    title: 'Nieuwbouw Diest | Woning bouwen van A tot Z | Dimac',
+    title: 'Nieuwbouw in regio Diest | Van bouwplan tot oplevering',
     description:
-      'Dimac realiseert nieuwbouwwoningen in regio Diest. Van fundering tot afwerking met één aanspreekpunt en duidelijke aanpak.',
+      'Dimac vertaalt uw bouwplan naar een uitvoerbare nieuwbouwwoning met afgestemde ruwbouw, technieken en afwerking.',
     path: '/nieuwbouw'
   },
   badkamerrenovatie: {
-    title: 'Badkamer renovatie Diest | Volledige renovatie van A tot Z | Dimac',
+    title: 'Badkamerrenovatie Diest | Van leidingen tot afwerking',
     description:
-      'Dimac realiseert badkamer renovaties in regio Diest. Van leidingen tot afwerking met één aanspreekpunt en kwalitatieve uitvoering.',
+      'Een volledige badkamerrenovatie in regio Diest: indeling, leidingen, elektriciteit, ventilatie, tegels en sanitair zorgvuldig afgestemd.',
     path: '/badkamerrenovatie'
   },
   keukenrenovatie: {
-    title: 'Keuken renovatie Diest | Volledige keukenrenovatie | Dimac',
+    title: 'Keukenrenovatie Diest | Indeling, technieken en afwerking',
     description:
-      'Dimac realiseert keuken renovaties in regio Diest. Van voorbereiding tot afwerking met één aanspreekpunt en functionele oplossingen.',
+      'Dimac verbouwt keukens in regio Diest met aandacht voor looplijnen, verlichting, elektriciteit, sanitair en een verzorgde aansluiting.',
     path: '/keukenrenovatie'
   },
   elektriciteit: {
-    title: 'Elektriciteit in renovatie en nieuwbouw | Dimac Diest',
+    title: 'Elektriciteitswerken Diest | Renovatie en nieuwbouw',
     description:
-      'Dimac integreert elektriciteit binnen bouw- en renovatieprojecten in regio Diest, correct afgestemd binnen het geheel.',
+      'Elektriciteitswerken voor renovatie en nieuwbouw: van verdeelkast en bekabeling tot verlichting, stopcontacten en voorbereiding op later.',
     path: '/elektriciteit'
   },
   sanitair: {
-    title: 'Sanitair in renovatie en nieuwbouw | Dimac Diest',
+    title: 'Sanitaire werken Diest | Leidingen en toestellen',
     description:
-      'Dimac integreert sanitair binnen bouw- en renovatieprojecten in regio Diest, correct afgestemd binnen het geheel.',
+      'Sanitaire leidingen en toestellen voor keuken, badkamer en woning, afgestemd op indeling, verbruik en onderhoudsgemak.',
     path: '/sanitair'
+  },
+  automatisatie: {
+    title: 'Woningautomatisatie met Home Assistant | Dimac Diest',
+    description:
+      'Dimac integreert verlichting, klimaat, energie en beveiliging in Home Assistant voor één overzichtelijk en uitbreidbaar systeem.',
+    path: '/automatisatie'
   },
   werkwijze: {
     title: 'Werkwijze Dimac | Van analyse tot oplevering | Dimac',
@@ -78,45 +84,39 @@ export const routeMeta: Record<string, RouteMeta> = {
     path: '/reviews'
   },
   technieken: {
-    title: 'Technieken in renovatie en nieuwbouw | Dimac Diest',
+    title: 'Woningtechnieken Diest | Elektriciteit, automatisatie en energie',
     description:
-      'Dimac bundelt elektriciteit, sanitair en energiezuinige technieken binnen één renovatie- of nieuwbouwtraject in regio Diest.',
+      'Laat elektriciteit, sanitair, automatisatie en energieoplossingen samen plannen, zodat alle technieken logisch samenwerken.',
     path: '/technieken'
   },
-  dakwerken: {
-    title: 'Dakwerken Diest | Renovatie en herstelling | Dimac',
-    description:
-      'Dimac voert dakwerken uit in regio Diest, van renovatie en herstelling tot isolatie en afwerking van platte en hellende daken.',
-    path: '/dakwerken'
-  },
   'hernieuwbare-energie': {
-    title: 'Hernieuwbare energie Diest | Energiezuinige installaties | Dimac',
+    title: 'Energiezuinig renoveren in Diest | Warmtepomp en zonne-energie',
     description:
-      'Dimac integreert hernieuwbare energie in bouw- en renovatieprojecten in regio Diest, met oog voor rendement en correcte afstemming.',
+      'Dimac bekijkt warmtepomp, zonne-energie, isolatie en elektriciteit als één systeem binnen uw renovatie- of bouwproject.',
     path: '/hernieuwbare-energie'
   },
   afwerking: {
-    title: 'Afwerking woning Diest | Gyproc, schilder en vloerwerken | Dimac',
+    title: 'Binnenafwerking Diest | Gyproc, schilderen en vloeren',
     description:
       'Dimac verzorgt de afwerking van woningen in regio Diest, van gyproc en schilderwerken tot vloeren en detailafwerking.',
     path: '/afwerking'
   },
   gyprocwerken: {
-    title: 'Gyproc werken Diest | Strakke binnenafwerking | Dimac',
+    title: 'Gyprocwerken Diest | Wanden, plafonds en omkastingen',
     description:
       'Dimac realiseert gyproc werken in regio Diest voor plafonds, scheidingswanden en nette binnenafwerking.',
     path: '/gyprocwerken'
   },
   schilderwerken: {
-    title: 'Schilderwerken Diest | Verzorgde afwerking | Dimac',
+    title: 'Schilderwerken Diest | Voorbereiding en eindafwerking',
     description:
       'Dimac verzorgt schilderwerken in regio Diest met aandacht voor voorbereiding, detail en een duurzaam eindresultaat.',
     path: '/schilderwerken'
   },
   vloerwerken: {
-    title: 'Vloerwerken Diest | Tegels, vinyl en parket | Dimac',
+    title: 'Vloerwerken Diest | Tegels, vinyl en parket plaatsen',
     description:
-      'Dimac realiseert vloerwerken in regio Diest voor renovatie en nieuwbouw, met correcte plaatsing en verzorgde afwerking.',
+      'Dimac plaatst tegelvloeren, vinyl en parket in regio Diest, met aandacht voor ondergrond, legpatroon en nette aansluitdetails.',
     path: '/vloerwerken'
   },
   realizations: {
@@ -132,21 +132,21 @@ export const routeMeta: Record<string, RouteMeta> = {
     path: '/contact'
   },
   'aannemer-diest': {
-    title: 'Aannemer Diest | Renovatie en bouw op maat | Dimac',
+    title: 'Aannemer in Diest | Renovatie, bouw en technieken',
     description:
-      'Op zoek naar een aannemer in Diest? Dimac begeleidt totaalrenovaties, nieuwbouw en technische werken met één aanspreekpunt.',
+      'Dimac realiseert in Diest totaalrenovaties, badkamers, keukens en technieken met lokale werfopvolging.',
     path: '/aannemer-diest'
   },
   'aannemer-herk-de-stad': {
-    title: 'Aannemer Herk-de-Stad | Renovatie en totaalprojecten | Dimac',
+    title: 'Aannemer Herk-de-Stad | Renovatie en technieken',
     description:
-      'Dimac begeleidt renovatie- en bouwprojecten in Herk-de-Stad met duidelijke opvolging, technische coördinatie en kwalitatieve uitvoering.',
+      'Voor renovatie in Herk-de-Stad brengt Dimac bouwkundige werken, elektriciteit, sanitair en afwerking samen in één planning.',
     path: '/aannemer-herk-de-stad'
   },
   'aannemer-paal': {
-    title: 'Aannemer Paal | Renovatie en bouwprojecten | Dimac',
+    title: 'Aannemer in Paal | Renovatie, bouw en afwerking',
     description:
-      'Dimac is actief in Paal voor renovatie, nieuwbouw, badkamers, keukens en technieken met één vast aanspreekpunt.',
+      'Dimac realiseert in Paal renovaties, badkamers, keukens, technieken en binnenafwerking met aandacht voor samenhang en uitvoering.',
     path: '/aannemer-paal'
   },
   admin: {

@@ -3,15 +3,15 @@ import './carousel.js'
 import { CustomCarousel } from './carousel.js'
 import styles from './styles/carousel-card.css' with { type: 'css' }
 export class CustomCarouselCard extends LiteElement {
-  @property({ type: String }) accessor title
-  @property({ type: String }) accessor kicker
-  @property({ type: String }) accessor description
-  @property({ type: String }) accessor href
-  @property({ type: Array }) accessor images
+  @property({ type: String }) accessor title = ''
+  @property({ type: String }) accessor kicker = ''
+  @property({ type: String }) accessor description = ''
+  @property({ type: String }) accessor href = ''
+  @property({ type: Array }) accessor images: string[] = []
 
-  @query('custom-carousel') accessor carousel: CustomCarousel
+  @query('custom-carousel') accessor carousel!: CustomCarousel
 
-  private loadedResolve: (value: boolean) => void
+  private loadedResolve!: (value: boolean) => void
   loaded = new Promise<boolean>((resolve) => {
     this.loadedResolve = resolve
   })
@@ -37,12 +37,13 @@ export class CustomCarouselCard extends LiteElement {
     const content = html`
       <custom-carousel
         .images=${this.images}
+        .label=${this.title}
         @dominant-color-change=${this.#onDominantColorChange}></custom-carousel>
       <div class="meta">
         ${this.kicker ? html`<span class="kicker">${this.kicker}</span>` : html`<span></span>`}
         <span class="count">${this.imageCountLabel}</span>
       </div>
-      <h4>${this.title}</h4>
+      <h2>${this.title}</h2>
       <p>${this.description}</p>
     `
 

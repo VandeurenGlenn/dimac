@@ -21,13 +21,13 @@ export default customElements.define(
             justify-content: center;
             min-height: 52px;
             padding: 0 22px;
-            border-radius: 999px;
+            border-radius: 4px;
             font-weight: 800;
             text-decoration: none;
             margin-top: 24px;
-            background: linear-gradient(135deg, var(--md-sys-color-primary), #8c421b);
+            background: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
-            box-shadow: 0 18px 32px rgba(120, 57, 24, 0.18);
+            box-shadow: none;
           }
 
           main {
@@ -38,10 +38,11 @@ export default customElements.define(
           }
 
           .story {
-            background: var(--md-sys-color-surface);
-            border: var(--surface-border);
-            border-radius: var(--panel-radius);
-            box-shadow: var(--card-shadow);
+            background: transparent;
+            border: 0;
+            border-top: 1px solid #d9d9d4;
+            border-radius: 0;
+            box-shadow: none;
           }
 
           .hero {
@@ -81,7 +82,7 @@ export default customElements.define(
             color: var(--md-sys-color-primary);
           }
 
-          h6 {
+          .story h2 {
             font-size: 1rem;
             font-weight: 800;
             margin: 0 0 10px;
@@ -101,7 +102,29 @@ export default customElements.define(
             display: grid;
             grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
             gap: 28px;
-            padding: clamp(24px, 3vw, 36px);
+            padding: clamp(28px, 4vw, 52px) 0;
+          }
+
+          .history {
+            display: grid;
+            grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.3fr);
+            gap: clamp(28px, 6vw, 88px);
+            padding: clamp(36px, 5vw, 64px) 0;
+            border-top: 1px solid #d9d9d4;
+          }
+
+          .history h2 {
+            margin: 0;
+            max-width: 12ch;
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 3vw, 3rem);
+            line-height: 1.05;
+            letter-spacing: -0.035em;
+          }
+
+          .history-copy {
+            display: grid;
+            gap: 4px;
           }
 
           .reasons {
@@ -110,7 +133,7 @@ export default customElements.define(
             gap: 18px;
           }
 
-          .reasons h6 {
+          .reasons h2 {
             margin: 0;
             font-family: var(--font-display);
             font-size: 1.6rem;
@@ -133,20 +156,17 @@ export default customElements.define(
             display: flex;
             align-items: flex-start;
             gap: 14px;
-            padding: 18px 20px;
-            border-radius: 22px;
-            background:
-              radial-gradient(circle at top left, rgba(168, 84, 39, 0.1), transparent 65%),
-              linear-gradient(180deg, rgba(35, 26, 22, 0.94), rgba(22, 16, 13, 0.96));
-            border: 1px solid rgba(168, 84, 39, 0.18);
-            transition:
-              transform 180ms ease,
-              border-color 180ms ease;
+            padding: 18px 0;
+            border-radius: 0;
+            background: transparent;
+            border: 0;
+            border-top: 1px solid #d9d9d4;
+            transition: color 180ms ease;
           }
 
           li:hover {
-            transform: translateY(-2px);
-            border-color: rgba(168, 84, 39, 0.4);
+            transform: none;
+            color: var(--md-sys-color-primary);
           }
 
           .reason-icon {
@@ -155,8 +175,8 @@ export default customElements.define(
             justify-content: center;
             width: 42px;
             height: 42px;
-            border-radius: 14px;
-            background: rgba(168, 84, 39, 0.14);
+            border-radius: 0;
+            background: transparent;
             color: var(--md-sys-color-primary);
             flex-shrink: 0;
           }
@@ -195,27 +215,35 @@ export default customElements.define(
             justify-self: end;
             width: min(100%, 320px);
             min-height: 0;
-            padding: 20px;
-            border-radius: 22px;
-            background: linear-gradient(180deg, rgba(168, 84, 39, 0.22), rgba(168, 84, 39, 0.08));
-            border: 1px solid rgba(168, 84, 39, 0.18);
+            padding: 28px;
+            border-radius: 4px;
+            background: #20282b;
+            border: 0;
           }
 
           .stat-card strong {
             font-family: var(--font-display);
             font-size: 1.7rem;
-            color: var(--md-sys-color-on-surface);
+            color: #ffffff;
+            line-height: 1.08;
+          }
+
+          .stat-card strong:not(:first-child) {
+            margin-top: 8px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
           }
 
           .stat-card span {
             line-height: 1.6;
             font-size: 0.95rem;
-            color: var(--md-sys-color-on-surface-variant);
+            color: rgba(255, 255, 255, 0.68);
           }
 
           @media (max-width: 1200px) {
             .hero,
-            .story {
+            .story,
+            .history {
               grid-template-columns: 1fr;
             }
 
@@ -233,23 +261,24 @@ export default customElements.define(
           <custom-section
             type="hero"
             eyebrow="Over Dimac"
-            title="Een bouwpartner die technische kennis, verzorgde uitvoering en betrouwbaar overleg samenbrengt."
-            subtitle="Van vastgoed tot vakmanschap">
+            title="We bouwen zoals we zelf zouden willen wonen."
+            subtitle="Doordacht, degelijk en zonder onnodige omwegen.">
             <div
               slot="content"
               class="hero">
               <div>
                 <p>
-                  Dimac BV groeide vanuit een duidelijke voorkeur voor degelijk werk, correcte
-                  uitvoering en duurzame keuzes.
+                  Dimac is een bouw bedrijf met een focus op woningscans, renovatie, nieuwbouw en
+                  technieken. We combineren uitvoering, technische kennis en projectcoördinatie
+                  binnen één team.
                 </p>
                 <p>
-                  Vanuit vastgoed groeiden we door naar het realiseren van betaalbare, hoogwaardig
-                  afgewerkte bouwprojecten waarin planning en afwerking even belangrijk zijn.
+                  Die brede blik helpt ons om problemen vroeg te zien. Een leiding, lichtpunt of
+                  materiaalovergang wordt niet los bekeken, maar als onderdeel van de hele woning.
                 </p>
                 <p>
-                  Wat ons drijft is eenvoudig: oog voor detail, sterke uitvoering en klanten die
-                  achteraf met overtuiging terugkijken.
+                  U krijgt duidelijke afspraken, rechtstreeks contact en vakmensen die weten wat er
+                  vóór en na hun werk moet gebeuren.
                 </p>
                 <a href="#!/contact">Bespreek uw project</a>
               </div>
@@ -258,43 +287,58 @@ export default customElements.define(
                 slot="content">
                 <strong>1 partner</strong>
                 <span
-                  >Voor technieken, automatisatie en dakwerken zonder versnipperde
-                  communicatie.</span
+                  >Voor renovatie, technieken en afwerking zonder versnipperde communicatie.</span
                 >
                 <strong>Tijdloze uitvoering</strong>
                 <span
-                  >Geen vluchtige trends, wel oplossingen die technisch kloppen en esthetisch rustig
-                  blijven.</span
+                  >Materialen en oplossingen die ook na intensief gebruik goed blijven
+                  aanvoelen.</span
                 >
               </aside>
             </div>
           </custom-section>
-          <section class="hero"></section>
-
-          <section class="story">
-            <div>
-              <h6>Wat doen we?</h6>
+          <section class="history">
+            <h2>Van vastgoed naar uitvoering.</h2>
+            <div class="history-copy">
               <p>
-                We ontwikkelen en realiseren onze eigen projecten, maar zetten onze kennis en
-                vakmanschap ook in voor particuliere klanten.
+                Dimac groeide vanuit vastgoed en de realisatie van eigen projecten. Daardoor kijken
+                we niet alleen naar het afzonderlijke werk, maar ook naar gebruik, planning,
+                onderhoud en de waarde van het volledige gebouw.
               </p>
               <p>
-                Met een focus op technieken, automatisatie en dakwerken staat Dimac voor heldere
-                planning, consequente uitvoering en samenwerking met betrouwbare vakmensen en
-                leveranciers.
+                Die ervaring zetten we vandaag in voor particuliere klanten. We combineren
+                bouwkundige werken, technieken en afwerking in één traject, met dezelfde aandacht
+                voor betaalbaarheid, duurzaamheid en een hoogwaardig eindresultaat.
+              </p>
+              <p>
+                We realiseren nog steeds eigen projecten én werken rechtstreeks voor klanten in en
+                rond Diest. Zo blijven ontwerpkeuzes en uitvoering dicht bij elkaar.
+              </p>
+            </div>
+          </section>
+          <section class="story">
+            <div>
+              <h2>Wat doen we?</h2>
+              <p>
+                We realiseren totaalrenovaties, badkamers, keukens, technieken en binnenafwerking
+                voor particuliere klanten in en rond Diest.
+              </p>
+              <p>
+                Doordat we verschillende disciplines samenbrengen, kunnen we de volgorde bewaken en
+                vermijden dat de ene ingreep later opnieuw moet worden opengebroken voor de andere.
               </p>
             </div>
             <div>
-              <h6>Samenwerken?</h6>
+              <h2>Samenwerken?</h2>
               <p>
-                Neem vrijblijvend contact op. We bekijken graag hoe uw project technisch en
-                esthetisch juist kan worden aangepakt.
+                Vertel ons wat u wil veranderen en waar u vandaag vastloopt. We bekijken welke
+                eerste stap zinvol is: een gesprek, een woningscan of meteen een gerichte offerte.
               </p>
             </div>
           </section>
 
           <section class="reasons">
-            <h6>Waarom kiezen voor Dimac?</h6>
+            <h2>Waarom kiezen voor Dimac?</h2>
             <ul>
               ${[
                 {

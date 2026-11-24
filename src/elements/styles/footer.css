@@ -3,7 +3,7 @@
   flex-direction: column;
   width: 100%;
   box-sizing: border-box;
-  margin-top: 56px;
+  margin-top: 68px;
   align-items: center;
 }
 footer {
@@ -11,14 +11,12 @@ footer {
   flex-direction: column;
   align-items: flex-start;
   width: min(100%, var(--page-max-width));
-  background:
-    radial-gradient(circle at top left, rgba(168, 84, 39, 0.16), transparent 28%),
-    linear-gradient(180deg, rgba(44, 31, 26, 0.4), rgba(16, 12, 10, 0.72));
-  border: var(--surface-border);
-  border-radius: 32px 32px 0 0;
-  box-shadow: var(--card-shadow);
+  background: #ebeae5;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   box-sizing: border-box;
-  padding: 32px 44px 18px;
+  padding: clamp(28px, 4vw, 56px) clamp(22px, 4vw, 56px) 18px;
   font-size: 16px;
   font-weight: 500;
   color: var(--md-sys-color-on-surface);
@@ -42,10 +40,10 @@ custom-icon,
   grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-content: center;
   align-items: stretch;
-  gap: 14px;
-  width: min(100%, 1040px);
-  max-width: 1040px;
-  align-self: center;
+  gap: clamp(32px, 7vw, 96px);
+  width: 100%;
+  max-width: none;
+  align-self: stretch;
 }
 
 .footer-intro > *,
@@ -57,10 +55,10 @@ custom-icon,
   display: grid;
   align-content: start;
   gap: 4px;
-  padding: 14px 14px 11px;
-  border-radius: 24px;
-  background: linear-gradient(180deg, rgba(44, 32, 27, 0.76), rgba(30, 22, 18, 0.9));
-  border: 1px solid rgba(204, 173, 150, 0.1);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
 }
 
 .footer-card:last-child {
@@ -88,7 +86,7 @@ custom-icon,
 .footer-meta {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px solid rgba(204, 173, 150, 0.08);
+  border-top: 1px solid #dfdfda;
 }
 
 .footer-contact {
@@ -99,10 +97,10 @@ custom-icon,
   align-items: center;
   box-sizing: border-box;
   color: var(--md-sys-color-on-surface-variant);
-  border-radius: 16px;
-  padding: 0 10px;
-  border: 1px solid rgba(204, 173, 150, 0.08);
-  background: rgba(23, 17, 14, 0.22);
+  border-radius: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   transition:
     background-color 160ms ease,
     border-color 160ms ease,
@@ -110,14 +108,14 @@ custom-icon,
 }
 
 .footer-contact--meta {
-  background: rgba(168, 84, 39, 0.08);
-  border-color: rgba(168, 84, 39, 0.14);
+  background: transparent;
+  border-color: transparent;
   color: var(--md-sys-color-on-surface);
 }
 
 a.footer-contact:hover {
-  background: rgba(35, 26, 22, 0.36);
-  border-color: rgba(168, 84, 39, 0.2);
+  background: transparent;
+  border-color: transparent;
   color: var(--md-sys-color-on-surface);
 }
 
@@ -143,7 +141,7 @@ a.footer-contact:hover {
 .footer-title {
   font-family: var(--font-display);
   font-size: 1.85rem;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 12px;
   display: flex;
   align-items: flex-start;
@@ -164,7 +162,7 @@ a.footer-contact:hover {
   column-gap: 40px;
   row-gap: 18px;
   padding-bottom: 20px;
-  border-bottom: 1px solid rgba(204, 173, 150, 0.12);
+  border-bottom: 1px solid #dfdfda;
 }
 
 .footer-brand-copy {
@@ -180,13 +178,13 @@ a.footer-contact:hover {
 .footer-kicker {
   display: inline-flex;
   width: fit-content;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgba(168, 84, 39, 0.18);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--md-sys-color-primary);
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -195,7 +193,7 @@ a.footer-contact:hover {
   font-size: clamp(1.55rem, 2.2vw, 2rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--md-sys-color-on-surface);
 }
 
@@ -203,7 +201,7 @@ a.footer-contact:hover {
   max-width: 32ch;
   font-size: 0.98rem;
   line-height: 1.45;
-  color: rgba(245, 239, 232, 0.68);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .footer-copy {
@@ -223,14 +221,14 @@ small {
   padding: 14px 12px 4px;
   margin-top: 22px;
   width: 100%;
-  border-top: 1px solid rgba(204, 173, 150, 0.08);
-  color: rgba(245, 239, 232, 0.52);
+  border-top: 1px solid #e3e3df;
+  color: #7b8185;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 0.71rem;
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 800px) {
   .footer-intro {
     grid-template-columns: 1fr;
     align-items: flex-start;
@@ -249,7 +247,7 @@ small {
 
 @media (max-width: 1000px) {
   footer {
-    border-radius: 28px 28px 0 0;
+    border-radius: 0;
     padding: 24px 20px 16px;
   }
 
@@ -295,4 +293,8 @@ small {
   .footer-card .footer-title {
     margin-top: 0;
   }
+}
+
+@media (min-width: 1100px) {
+  :host { margin-top: 80px; }
 }

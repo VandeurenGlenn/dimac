@@ -9,7 +9,7 @@
     "watch": "rollup -c -w",
     "build": "cross-env NODE_ENV=production rollup -c"
   },
-  "description": "project template scaffold",
+  "description": "Website van Dimac BV — renovatie, technieken en afwerking in regio Diest",
   "repository": "https://github.com/vandeurenglenn/dimac",
   "author": "vandeurenglenn <vandeurenglenn@gmail.com>",
   "devDependencies": {

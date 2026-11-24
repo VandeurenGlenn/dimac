@@ -3,14 +3,16 @@ import styles from './styles/drawer.css' with { type: 'css' }
 
 import '@vandeurenglenn/lite-elements/icon.js'
 
+const narrowState = new WeakMap<DimacDrawer, boolean>()
+
 export class DimacDrawer extends LiteElement {
   @property({ type: Boolean, reflect: true }) accessor narrow = false
 
   @property({ type: Boolean, reflect: true, attribute: 'drawer-open' }) accessor drawerOpen = false
 
-  @query('.drawer-region') accessor drawerRegion: HTMLElement
+  @query('.drawer-region') accessor drawerRegion!: HTMLElement
 
-  @query('.scrim') accessor scrim: HTMLElement
+  @query('.scrim') accessor scrim!: HTMLElement
 
   #dragMode: 'open' | 'close' | null = null
 
@@ -45,19 +47,45 @@ export class DimacDrawer extends LiteElement {
   }
 
   firstRender() {
-    this.drawerOpen = !this.narrow
+    this.drawerOpen = false
+    const toggle = this.shadowRoot?.querySelector<HTMLButtonElement>('.drawer-toggle')
+    const close = this.shadowRoot?.querySelector<HTMLButtonElement>('.drawer-close')
+    const scrim = this.shadowRoot?.querySelector<HTMLElement>('.scrim')
+    if (toggle) toggle.onclick = () => this.toggleDrawer()
+    if (close) close.onclick = () => this.closeDrawer()
+    if (scrim) scrim.onclick = () => this.closeDrawer()
   }
 
   onChange(propertyKey: string, value: boolean) {
-    if (propertyKey === 'narrow') this.drawerOpen = !value
+    if (propertyKey === 'drawerOpen') {
+      queueMicrotask(() => {
+        if (!this.isConnected || !this.narrow) return
+        if (this.drawerOpen) this.shadowRoot?.querySelector<HTMLButtonElement>('.drawer-close')?.focus()
+      })
+      return
+    }
+    if (propertyKey !== 'narrow' || narrowState.get(this) === value) return
+    narrowState.set(this, value)
+    this.drawerOpen = false
+    queueMicrotask(() => {
+      this.#dragMode = null
+      this.#dragAxis = null
+      this.#clearDragVisual()
+    })
   }
 
   openDrawer() {
-    this.drawerOpen = true
+    if (this.narrow) this.drawerOpen = true
   }
 
   closeDrawer() {
-    if (this.narrow) this.drawerOpen = false
+    const wasOpen = this.drawerOpen
+    this.drawerOpen = false
+    this.#dragMode = null
+    this.#clearDragVisual()
+    if (wasOpen && this.narrow) {
+      queueMicrotask(() => this.shadowRoot?.querySelector<HTMLButtonElement>('.drawer-toggle')?.focus())
+    }
   }
 
   #drawerWidth() {
@@ -77,7 +105,7 @@ export class DimacDrawer extends LiteElement {
   }
 
   #clearDragVisual() {
-    if (!this.drawerRegion) return
+    if (!this.drawerRegion || !this.scrim) return
     this.drawerRegion.style.transition = ''
     this.scrim.style.transition = ''
     this.drawerRegion.style.transform = ''
@@ -151,8 +179,9 @@ export class DimacDrawer extends LiteElement {
     this.#clearDragVisual()
   }
 
-  #toggleDrawer = () => {
-    this.drawerOpen = !this.drawerOpen
+  toggleDrawer() {
+    if (this.drawerOpen) this.closeDrawer()
+    else this.openDrawer()
   }
 
   #onKeydown = (event: KeyboardEvent) => {
@@ -167,13 +196,12 @@ export class DimacDrawer extends LiteElement {
         @touchmove=${this.#onTouchMove}
         @touchend=${this.#onTouchEnd}
         @touchcancel=${this.#onTouchEnd}>
-        <div class="mobile-bar">
+        <div class="mobile-bar" .inert=${this.narrow && this.drawerOpen}>
           <button
             class="drawer-toggle"
             type="button"
             aria-label=${this.drawerOpen ? 'Sluit menu' : 'Open menu'}
-            aria-expanded=${this.drawerOpen ? 'true' : 'false'}
-            @click=${this.#toggleDrawer}>
+            aria-expanded=${this.drawerOpen ? 'true' : 'false'}>
             <custom-icon .icon=${this.drawerOpen ? 'menu_open' : 'menu'}></custom-icon>
           </button>
 
@@ -184,19 +212,20 @@ export class DimacDrawer extends LiteElement {
             </span>
           </span>
 
-          <span class="mobile-bar-spacer"></span>
+          <nav class="desktop-nav" aria-label="Desktopnavigatie">
+            <slot name="desktop-nav"></slot>
+          </nav>
+
+          <span class="mobile-action"><slot name="mobile-action"></slot></span>
         </div>
 
-        <div
-          class="scrim"
-          @click=${() => this.closeDrawer()}></div>
+        <div class="scrim"></div>
 
-        <aside class="drawer-region">
+        <aside class="drawer-region" aria-label="Menu" .inert=${!this.narrow || !this.drawerOpen}>
           <button
             class="drawer-close"
             type="button"
-            aria-label="Sluit menu"
-            @click=${() => this.closeDrawer()}>
+            aria-label="Sluit menu">
             <custom-icon .icon=${'close'}></custom-icon>
           </button>
           <div class="drawer-slot">
@@ -204,7 +233,7 @@ export class DimacDrawer extends LiteElement {
           </div>
         </aside>
 
-        <div class="content-region">
+        <div class="content-region" .inert=${this.narrow && this.drawerOpen}>
           <div class="content-slot">
             <slot name="content"></slot>
           </div>

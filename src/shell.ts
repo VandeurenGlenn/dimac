@@ -1,7 +1,6 @@
 import '@vandeurenglenn/lite-elements/icon.js'
 import '@vandeurenglenn/lite-elements/icon-button.js'
 import '@vandeurenglenn/lite-elements/icon-set.js'
-import '@vandeurenglenn/lite-elements/selector.js'
 import { LiteElement, html, property, query } from '@vandeurenglenn/lite'
 import style from './shell.css' with { type: 'css' }
 import icons from './icons.js'
@@ -23,9 +22,9 @@ export class DimacShell extends LiteElement {
     'keukenrenovatie',
     'elektriciteit',
     'sanitair',
+    'automatisatie',
     'werkwijze',
     'reviews',
-    'dakwerken',
     'hernieuwbare-energie',
     'afwerking',
     'gyprocwerken',
@@ -41,21 +40,22 @@ export class DimacShell extends LiteElement {
     'keepit-preview'
   ])
 
-  @query('custom-selector') accessor selector
+  @query('main') accessor main!: HTMLElement
 
-  @query('main') accessor main
+  @query('dimac-drawer') accessor drawer!: DimacDrawer
 
-  @query('dimac-drawer') accessor drawer: DimacDrawer
+  @property({ type: String }) accessor selected = 'home'
 
-  @property({ type: String }) accessor selected
+  @property({ type: Boolean }) accessor loaded = false
 
-  @property({ type: Boolean }) accessor loaded
+  @property({ type: Boolean, reflect: true }) accessor narrow = false
 
-  @property({ type: Boolean, reflect: true }) accessor narrow
+  @property({ type: Object, provides: 'realizationsManifest' }) accessor realizationsManifest: Record<
+    string,
+    string[]
+  > = {}
 
-  @property({ type: Object, provides: 'realizationsManifest' }) accessor realizationsManifest
-
-  @property({ type: Object, provides: 'keepitPreview' }) accessor keepitPreview
+  @property({ type: Object, provides: 'keepitPreview' }) accessor keepitPreview: unknown = null
 
   declare shadowRoot: ShadowRoot
 
@@ -69,7 +69,7 @@ export class DimacShell extends LiteElement {
   static styles = [style]
 
   firstRender(): void {
-    const mediaQuery = globalThis.matchMedia('(min-width: 1700px)')
+    const mediaQuery = globalThis.matchMedia('(max-width: 1099px)')
 
     mediaQuery.onchange = this.#onqueryChange.bind(this)
     this.#onqueryChange(mediaQuery)
@@ -85,7 +85,7 @@ export class DimacShell extends LiteElement {
     globalThis.removeEventListener('message', this.#onPreviewMessage)
   }
 
-  #validView(hash) {
+  #validView(hash: string) {
     return DimacShell.#views.has(hash)
   }
 
@@ -123,17 +123,26 @@ export class DimacShell extends LiteElement {
     canonical?.setAttribute('href', `https://dimac.be${meta.path}`)
   }
 
-  #renderNavLink(route, label, icon) {
+  #renderNavLink(route: string, label: string, icon: string) {
     return html`
       <a
         href="#!/${route}"
         data-route=${route}
+        aria-current=${this.selected === route ? 'page' : 'false'}
         @click=${() => this.drawer?.closeDrawer()}
         class="nav-link ${this.selected === route ? 'active' : ''}">
         <span class="nav-icon"><custom-icon .icon=${icon}></custom-icon></span>
         <span class="nav-label">${label}</span>
       </a>
     `
+  }
+
+  #renderTopNavLink(route: string, label: string) {
+    return html`<a
+      slot="desktop-nav"
+      aria-current=${this.selected === route ? 'page' : 'false'}
+      href="#!/${route}"
+      class="top-nav-link ${this.selected === route ? 'active' : ''}">${label}</a>`
   }
 
   async #onhashchange() {
@@ -160,15 +169,11 @@ export class DimacShell extends LiteElement {
     this.loaded = true
   }
 
-  #onqueryChange({ matches }) {
-    if (matches) {
-      this.narrow = false
-    } else {
-      this.narrow = true
-    }
+  #onqueryChange({ matches }: MediaQueryList | MediaQueryListEvent) {
+    this.narrow = matches
   }
 
-  #renderSelected(selected) {
+  #renderSelected(selected: string) {
     if (selected === 'services') {
       return html` <services-view></services-view> `
     }
@@ -193,14 +198,14 @@ export class DimacShell extends LiteElement {
     if (selected === 'sanitair') {
       return html` <sanitair-view></sanitair-view> `
     }
+    if (selected === 'automatisatie') {
+      return html` <automatisatie-view></automatisatie-view> `
+    }
     if (selected === 'werkwijze') {
       return html` <werkwijze-view></werkwijze-view> `
     }
     if (selected === 'reviews') {
       return html` <reviews-view></reviews-view> `
-    }
-    if (selected === 'dakwerken') {
-      return html` <dakwerken-view></dakwerken-view> `
     }
     if (selected === 'hernieuwbare-energie') {
       return html` <hernieuwbare-energie-view></hernieuwbare-energie-view> `
@@ -252,27 +257,35 @@ export class DimacShell extends LiteElement {
     return html`
       ${icons}
       <dimac-drawer .narrow=${this.narrow}>
-        <span slot="mobile-brand">Dimac</span>
+        <a
+          slot="mobile-brand"
+          href="#!/home"
+          aria-label="Dimac — naar de startpagina">Dimac</a
+        >
         <span slot="mobile-status">Technieken en meer</span>
+        ${this.#renderTopNavLink('home', 'Home')}
+        ${this.#renderTopNavLink('services', 'Diensten')}
+        ${this.#renderTopNavLink('realizations', 'Realisaties')}
+        ${this.#renderTopNavLink('werkwijze', 'Werkwijze')}
+        ${this.#renderTopNavLink('about', 'Over Dimac')}
+        <a slot="mobile-action" href="#!/contact">Offerte</a>
         <div
           slot="drawer-content"
           class="drawer-content">
           <div class="brand-stack">
-            <div class="brand-panel">
-              <img
-                src="./assets/dimac.svg"
-                alt="Dimac Logo"
-                class="logo" />
-              <span class="eyebrow">Aannemer in en rond Diest</span>
-            </div>
+            <a
+              class="brand-panel"
+              href="#!/home"
+              aria-label="Dimac — naar de startpagina">
+              <span class="drawer-wordmark">Dimac</span>
+              <span class="drawer-tagline">Technieken en meer</span>
+            </a>
           </div>
 
           <nav
             class="nav-panel"
             aria-label="Hoofdnavigatie">
-            <custom-selector
-              .selected=${this.selected}
-              attr-for-selected="data-route">
+            <div class="nav-list">
               ${this.#renderNavLink('home', 'Home', 'home')}
               ${this.#renderNavLink('about', 'Over Dimac', 'info')}
               ${this.#renderNavLink('services', 'Diensten', 'home_repair_service')}
@@ -281,14 +294,14 @@ export class DimacShell extends LiteElement {
               ${this.#renderNavLink('realizations', 'Realisaties', 'cheer')}
               ${this.#renderNavLink('reviews', 'Reviews', 'star')}
               ${this.#renderNavLink('contact', 'Contact', 'phone_in_talk')}
-            </custom-selector>
+            </div>
           </nav>
 
           <div class="contact-panel">
             <div class="contact-panel-header">
-              <span class="panel-label">Snel contact</span>
+              <span class="panel-label">Project bespreken</span>
               <p class="panel-note">
-                Bel of mail rechtstreeks voor een snelle afstemming van uw project.
+                Een vraag of renovatieplan? Neem rechtstreeks contact op.
               </p>
             </div>
             <a
@@ -335,7 +348,7 @@ export class DimacShell extends LiteElement {
         aria-label="Chat on WhatsApp"
         href="https://wa.me/32473711123">
         <custom-icon-button
-          class="wa-mobile-button"
+          class="wa-mobile-button ${this.selected === 'contact' ? 'is-hidden' : ''}"
           icon="whatsapp"></custom-icon-button>
       </a>
     `

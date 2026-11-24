@@ -1,8 +1,10 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
+import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 
 export default customElements.define(
   'aannemer-paal-view',
   class extends LiteElement {
+    static styles = [premiumStyles]
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
       this.loadedResolve = resolve
@@ -94,20 +96,20 @@ export default customElements.define(
         </style>
         <main>
           <section class="hero">
-            <span class="eyebrow">Verborgen landingspagina</span>
-            <h1>Aannemer in Paal voor renovatie en nieuwbouw</h1>
+            <span class="eyebrow">Dimac · actief in Paal</span>
+            <h1>Van verbouwvraag tot afgewerkte woning in Paal.</h1>
             <p>
-              Dimac begeleidt projecten in Paal van eerste analyse tot uitvoering, met aandacht voor
-              kwaliteit, planning en afwerking.
+              We onderzoeken wat uw woning nodig heeft en vertalen dat naar afgestemde bouwkundige
+              werken, technieken en binnenafwerking.
             </p>
           </section>
           <section>
-            <h2>Een praktische aanpak voor uw project</h2>
+            <h2>Eerst keuzes vastleggen, dan efficiënt uitvoeren</h2>
             <ul>
-              <li>Renovaties en nieuwbouw in één duidelijke structuur</li>
-              <li>Badkamers, keukens en technieken correct afgestemd</li>
-              <li>Lokale opvolging met één aanspreekpunt</li>
-              <li>Offerte of woningscan als logische volgende stap</li>
+              <li>Renovaties en nieuwbouw in een werkbare volgorde</li>
+              <li>Badkamers, keukens en technieken vooraf afgestemd</li>
+              <li>Opvolging van de verschillende werken op de werf</li>
+              <li>Een offerte bij een gekende scope, een woningscan bij twijfel</li>
             </ul>
           </section>
         </main>
