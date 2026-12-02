@@ -265,7 +265,7 @@ export default customElements.define(
         <main>
           <section class="hero">
             <span class="eyebrow">Woningscan</span>
-            <h1>Weet wat uw woning nodig heeft vóór u begint.</h1>
+            <h1>Scan uw woning met inzicht.</h1>
             <p>
               Tijdens een bezoek brengen we de zichtbare bouwkundige en technische aandachtspunten
               in kaart. U krijgt prioriteiten en concrete vervolgstappen voor aankoop of renovatie.
