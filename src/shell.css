@@ -518,3 +518,15 @@ main[slot='content'] > * {
     box-sizing: border-box;
   }
 }
+
+main[slot='content'].page-content--home {
+  padding-inline: 0;
+}
+
+.page-content--home > home-view {
+  max-width: none;
+}
+
+.page-content--home > custom-footer {
+  width: min(var(--page-max-width), calc(100% - 2 * var(--page-gutter)));
+}

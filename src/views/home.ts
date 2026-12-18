@@ -51,26 +51,46 @@ export default customElements.define(
             flex-direction: column;
             gap: clamp(48px, 6vw, 82px);
             width: 100%;
-            max-width: var(--page-max-width);
             min-width: 0;
           }
 
-          /* ── Hero ─────────────────────────────────── */
-          .hero {
-            display: grid;
-            grid-template-columns: repeat(12, minmax(0, 1fr));
-            gap: clamp(38px, 5vw, 88px);
-            align-items: center;
-            min-height: 0;
-            padding: clamp(28px, 4vw, 56px) 0 24px;
+          main > :not(.hero), .hero-inner {
+            width: min(var(--page-max-width), calc(100% - 2 * var(--page-gutter)));
+            margin-inline: auto;
           }
 
-          .hero-copy h1, .scans h2 {
+          .hero {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            align-items: center;
+            min-height: clamp(690px, 90svh, 930px);
+            padding-block: clamp(48px, 7vw, 108px);
+            background: #f8f6f2;
+          }
+
+          .hero-image, .hero-image img, .hero::after {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+          }
+
+          .hero-image { z-index: -2; }
+          .hero-image img { object-fit: cover; object-position: center; }
+
+          .hero::after {
+            content: '';
+            z-index: -1;
+            background: linear-gradient(90deg, #fff 0%, rgb(255 255 255 / 92%) 31%, rgb(255 255 255 / 68%) 54%, rgb(255 255 255 / 8%) 100%);
+          }
+
+          .scans h2 {
             font-family: var(--font-editorial);
             font-weight: 400;
             line-height: 1.12;
           }
-          .scan-link, .scans a {
+          .renovation-link, .scans a {
             color: #983d15;
             font-weight: 700;
             font-size: .93rem;
@@ -82,6 +102,12 @@ export default customElements.define(
             border-radius: 6px;
           }
           .scans h2 { margin: 0 0 26px; font-size: clamp(1.9rem, 3vw, 3rem); }
+          .scan-situations {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            margin-bottom: 24px;
+          }
           .scan-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
@@ -102,8 +128,8 @@ export default customElements.define(
           .hero-copy {
             display: flex;
             flex-direction: column;
-            padding-top: 0;
-            grid-column: span 6;
+            max-width: 560px;
+            align-items: flex-start;
           }
 
           custom-eyebrow {
@@ -112,11 +138,11 @@ export default customElements.define(
 
           h1 {
             margin: 0 0 20px;
-            font-family: var(--font-display);
-            max-width: 15ch;
-            font-size: clamp(2.75rem, 4.1vw, 4.6rem);
-            font-weight: 700;
-            line-height: 1.06;
+            font-family: var(--font-editorial);
+            max-width: 13ch;
+            font-size: clamp(2.35rem, 5.6vw, 4.65rem);
+            font-weight: 400;
+            line-height: 1.02;
             letter-spacing: var(--hero-title-letter-spacing);
             color: var(--md-sys-color-on-surface);
           }
@@ -133,7 +159,19 @@ export default customElements.define(
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 28px;
+            margin-bottom: 14px;
+          }
+
+          .hero-prices {
+            margin: 0 0 18px;
+            font-size: .88rem;
+            line-height: 1.6;
+            color: var(--md-sys-color-on-surface-variant);
+          }
+
+          .hero-prices a {
+            color: inherit;
+            text-underline-offset: 3px;
           }
 
           .cta,
@@ -159,17 +197,8 @@ export default customElements.define(
           }
 
           .secondary-cta {
-            min-height: 44px;
-            padding: 0 4px;
-            border: 0;
-            border-radius: 0;
-            background: transparent;
-            color: var(--md-sys-color-primary);
-            box-shadow: inset 0 -1px transparent;
-          }
-
-          .secondary-cta:hover {
-            box-shadow: inset 0 -1px currentColor;
+            border: 1px solid #e6d9cd;
+            background: #fffaf5;
             color: var(--md-sys-color-on-surface);
           }
 
@@ -218,54 +247,6 @@ export default customElements.define(
           }
 
           .trust-item > span {
-            color: var(--md-sys-color-on-surface-variant);
-          }
-
-          /* ── Media ─────────────────────────────────── */
-          .hero-media {
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            gap: 0;
-            grid-column: span 6;
-          }
-
-          .project-figure {
-            margin: 0;
-            width: 100%;
-          }
-
-          .project-figure img {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
-            border-radius: 4px;
-          }
-
-          .media-label {
-            position: static;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding-top: 12px;
-          }
-
-          .media-kicker {
-            display: inline-flex;
-            padding: 0;
-            background: transparent;
-            color: var(--md-sys-color-primary);
-            font-size: 12px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            white-space: nowrap;
-          }
-
-          .media-location {
-            font-size: 0.88rem;
             color: var(--md-sys-color-on-surface-variant);
           }
 
@@ -686,20 +667,6 @@ export default customElements.define(
           /* ── Responsive ─────────────────────────────── */
 
           @media (max-width: 1100px) {
-            .hero {
-              grid-template-columns: 1fr;
-              gap: 32px;
-            }
-
-            .hero-media {
-              width: 100%;
-              grid-column: 1;
-            }
-
-            .hero { min-height: auto; }
-
-            .hero-copy { grid-column: 1; max-width: 720px; }
-
             .process, .faq { grid-template-columns: 1fr; }
 
             .closing-cta { grid-template-columns: 1fr; align-items: start; }
@@ -709,8 +676,6 @@ export default customElements.define(
             .featured-image img { min-height: 0; aspect-ratio: 16 / 9; }
 
             .section-heading { align-items: start; flex-direction: column; }
-
-            h1 { max-width: 12ch; }
 
             .services-grid {
               grid-template-columns: 1fr;
@@ -741,47 +706,29 @@ export default customElements.define(
             }
 
             .hero {
-              padding-top: 16px;
-              gap: 18px;
+              min-height: 0;
+              padding-block: 48px;
             }
 
-            .hero-copy {
-              padding-top: 0;
+            .hero::after {
+              background: linear-gradient(180deg, rgb(255 255 255 / 83%), rgb(255 255 255 / 95%));
             }
 
             .lead {
-              font-size: 0.96rem;
+              font-size: .96rem;
               line-height: 1.65;
               margin-bottom: 20px;
             }
 
             .cta-group {
-              margin-bottom: 24px;
-              flex-direction: row;
-              flex-wrap: nowrap;
-              gap: 10px;
+              display: grid;
+              width: 100%;
             }
 
-            .cta {
-              width: auto;
-              min-height: 52px;
-              padding: 0 18px;
-            }
-
-            .secondary-cta {
-              width: auto;
-              min-height: 52px;
-              padding: 0;
-              border: 0;
-              background: transparent;
-              color: var(--md-sys-color-primary);
-            }
-
-            .cta,
-            .secondary-cta {
-              flex: 0 1 auto;
-              white-space: nowrap;
-              font-size: 0.88rem;
+            .cta, .secondary-cta {
+              min-height: 48px;
+              padding-inline: 16px;
+              font-size: .9rem;
             }
 
             custom-eyebrow {
@@ -845,7 +792,6 @@ export default customElements.define(
               font-size: 0.94rem;
             }
 
-            .media-label { left: 12px; bottom: 12px; }
           }
 
           @media (prefers-reduced-motion: reduce) {
@@ -856,46 +802,34 @@ export default customElements.define(
         </style>
 
         <main>
-          <div class="hero">
-            <div class="hero-copy">
-              <custom-eyebrow>Renovatie & vastgoed · regio Diest</custom-eyebrow>
-              <h1>Renoveren met overzicht.</h1>
-              <p class="lead">
-                Van een nieuwe badkamer tot een volledige renovatie. Eén team plant en
-                coördineert de werken, van de eerste leidingen tot de laatste afwerking.
-              </p>
-              <div class="cta-group">
-                <a
-                  class="cta"
-                  href="./contact.html"
-                  >Offerte aanvragen</a
-                >
-                <a
-                  class="secondary-cta"
-                  href="./quickscan.html"
-                  >Gratis Quickscan</a
-                >
-              </div>
-              <a class="scan-link" href="./woningscan.html">Woningscan ter plaatse vanaf ${formatScanPrice(Math.min(...scanPackages.map(item => item.price)))} incl. btw →</a>
-            </div>
-
-            <div class="hero-media">
-              <figure class="project-figure">
-                <img
-                  src="./assets/__realizations/postbaan schaffen/badkamer_lot3_1200x900.webp"
-                  alt="Nieuwe badkamer door Dimac in Schaffen"
-                  width="1200"
-                  height="900"
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="async" />
-              </figure>
-              <div class="media-label">
-                <span class="media-kicker">Badkamer</span>
-                <span class="media-location">Schaffen</span>
+          <section class="hero" aria-labelledby="hero-title">
+            <picture class="hero-image">
+              <source media="(min-width: 1024px)" srcset="./assets/hero-living-desktop.webp" />
+              <img src="./assets/hero-living.avif" alt="" width="1000" height="667" fetchpriority="high" />
+            </picture>
+            <div class="hero-inner">
+              <div class="hero-copy">
+                <custom-eyebrow>Vastgoedontwikkeling & bouwexpertise</custom-eyebrow>
+                <h1 id="hero-title">Vastgoed met potentieel.<br />Ontwikkeld met inzicht.</h1>
+                <p class="lead">
+                  Een woning kopen of renoveren? Maak onderbouwde keuzes dankzij onze praktijkervaring
+                  in vastgoedontwikkeling. Met de Woningscan ontdekt u aandachtspunten,
+                  renovatieprioriteiten en de stappen die mogelijk volgen.
+                </p>
+                <div class="cta-group">
+                  <a class="cta" href="./woningscan.html">Ontdek de Woningscan →</a>
+                  <a class="secondary-cta" href="./about.html">Ontdek DIMAC</a>
+                </div>
+                <p class="hero-prices">
+                  <a href="./quickscan.html">Gratis online Quickscan</a> · Woningscan ter plaatse
+                  vanaf ${formatScanPrice(Math.min(...scanPackages.map(item => item.price)))} incl. 21% btw
+                </p>
+                <a class="renovation-link" href="./totaalrenovatie.html">
+                  Een volledige renovatie plannen? Ontdek onze totaalrenovaties ↗
+                </a>
               </div>
             </div>
-          </div>
+          </section>
 
           <div class="trust-bar" aria-label="Waarom klanten voor Dimac kiezen">
             <span class="trust-item"><strong>20+ jaar</strong><span>bouwervaring</span></span>
@@ -907,6 +841,10 @@ export default customElements.define(
           <section class="scans" aria-labelledby="scan-title">
             <custom-eyebrow>Voor aankoop of renovatie</custom-eyebrow>
             <h2 id="scan-title">Wat heeft uw woning nodig?</h2>
+            <div class="scan-situations">
+              <a href="./woningscan.html?situatie=kopen">Ik wil een woning kopen →</a>
+              <a href="./woningscan.html?situatie=renoveren">Ik wil mijn woning renoveren →</a>
+            </div>
             <div class="scan-grid">
               ${PRODUCTS.map(product => html`
                 <article>

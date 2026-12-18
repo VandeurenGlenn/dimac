@@ -1,8 +1,20 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
 import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
 import { dronePrice, formatScanPrice, scanPackages } from '../woningscan-catalog.js'
+import { PRODUCTS } from '../quickscan/catalog.js'
 import { functionsUrl, publishableKey } from '../dimac-api.js'
 import { currentScanParams, reportReference } from '../quickscan/links.js'
+
+const situationIntro = {
+  kopen: {
+    title: 'Een woning op het oog?',
+    description: 'Krijg vóór uw aankoop zicht op bouwkundige aandachtspunten en mogelijke renovatieprioriteiten. Voor een bezoek hebt u toestemming nodig om de woning te betreden.'
+  },
+  renoveren: {
+    title: 'Waar begint uw renovatie?',
+    description: 'Breng in kaart welke werken voorrang hebben en wat samen gepland kan worden. Zo kunt u beslissen welke werken u eerst laat uitvoeren.'
+  }
+}
 
 export default customElements.define(
   'woningscan-view',
@@ -49,6 +61,14 @@ export default customElements.define(
       if (section === 'pakketten' || section === 'aanvraag') {
         queueMicrotask(() => this.shadowRoot?.querySelector(`#${section}`)?.scrollIntoView({ block: 'start' }))
       }
+    }
+
+    private renderIntro() {
+      const situation = currentScanParams().get('situatie')
+      const intro = situation === 'kopen' || situation === 'renoveren' ? situationIntro[situation] : undefined
+      return intro
+        ? html`<h1>${intro.title}</h1><p>${intro.description}</p>`
+        : html`<h1>Scan uw woning met inzicht.</h1>`
     }
 
     private choosePackage = (id: string) => {
@@ -429,7 +449,7 @@ export default customElements.define(
         <main>
           <section class="hero">
             <span class="eyebrow">Woningscan</span>
-            <h1>Scan uw woning met inzicht.</h1>
+            ${this.renderIntro()}
             <p>
               De gratis Quickscan geeft u online een eerste inzicht op basis van uw antwoorden.
               Bij een Woningscan ter plaatse bekijken we zichtbare bouwkundige en technische
@@ -439,7 +459,7 @@ export default customElements.define(
               <a class="btn btn-primary" href="./quickscan.html">Start de gratis Quickscan</a>
               <a
                 class="btn btn-secondary"
-                href="./woningscan.html"
+                href="./woningscan.html?sectie=pakketten"
                 @click=${(event: Event) => { event.preventDefault(); this.shadowRoot?.querySelector('#pakketten')?.scrollIntoView({ behavior: 'smooth' }) }}
                 >Bekijk de pakketten</a>
               <a
@@ -475,8 +495,20 @@ export default customElements.define(
           </section>
 
           <section id="pakketten">
-            <h2>Kies de woningscan die bij u past</h2>
+            <h2>Vergelijk de vier mogelijkheden</h2>
             <div class="two-col">
+              ${PRODUCTS.filter(product => product.delivery === 'online').map(product => html`
+                <div class="info-block">
+                  <h3>${product.shortTitle}</h3>
+                  <p class="package-price">
+                    ${product.price ? html`${formatScanPrice(product.price)} <small>incl. 21% btw</small>` : 'Gratis'}
+                  </p>
+                  <p>${product.description}</p>
+                  ${product.availability === 'available' && product.id === 'quickscan'
+                    ? html`<a class="btn btn-primary" href="./quickscan.html">${product.cta}</a>`
+                    : html`<p>Binnenkort beschikbaar</p>`}
+                </div>
+              `)}
               ${scanPackages.map((item) => html`
                 <div class="info-block">
                   <h3>${item.name}</h3>

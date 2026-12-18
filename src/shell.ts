@@ -348,7 +348,7 @@ export class DimacShell extends LiteElement {
 
         <main
           slot="content"
-          class="page-content">
+          class="page-content ${this.selected === 'home' ? 'page-content--home' : ''}">
           ${this.#renderSelected(this.selected)}
           ${this.loaded ? html`<custom-footer></custom-footer>` : ''}
         </main>
