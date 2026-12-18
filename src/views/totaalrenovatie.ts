@@ -21,7 +21,7 @@ export default customElements.define(
       },
       {
         title: 'Isolatie en bepleistering',
-        text: 'Energetisch correct uitgewerkt met aandacht voor normen en comfort.'
+        text: 'Isolatie en afwerking afgestemd op de woning, ventilatie en het gewenste comfort.'
       },
       {
         title: 'Schrijnwerk en deuren',
@@ -39,7 +39,7 @@ export default customElements.define(
 
     voordelen = [
       'Één aanspreekpunt voor het volledige project',
-      'Geen coördinatieproblemen tussen aannemers',
+      'Afstemming tussen de verschillende vakmensen',
       'Duidelijke planning en transparante prijs',
       'Van analyse tot oplevering door hetzelfde team',
       'Jarenlange ervaring in regio Diest'
@@ -207,18 +207,19 @@ export default customElements.define(
             <span class="eyebrow">Totaalrenovatie · regio Diest</span>
             <h1>Uw woning vernieuwd als één geheel.</h1>
             <p>
-              Indeling, technieken, isolatie en afwerking beïnvloeden elkaar. Daarom brengen we uw
-              volledige renovatie samen in één plan, één planning en één uitvoeringsteam.
+              Een volledige renovatie vraagt inzicht, een duidelijke planning en afstemming tussen
+              de werken. Dimac combineert praktijkervaring uit vastgoedontwikkeling met één
+              samenhangende aanpak.
             </p>
             <div class="cta-row">
               <a
                 class="btn btn-primary"
-                href="#!/contact"
+                href="./contact.html"
                 >Vraag een offerte aan</a
               >
               <a
                 class="btn btn-secondary"
-                href="#!/woningscan"
+                href="./woningscan.html"
                 >Plan uw woningscan</a
               >
             </div>
@@ -228,9 +229,9 @@ export default customElements.define(
           <section>
             <h2>Geen verzameling losse werken</h2>
             <p>
-              Een totaalrenovatie vraagt een doordachte aanpak en een goede coördinatie van alle
-              werken. Dimac begeleidt uw renovatie van begin tot einde, zodat u niet hoeft te werken
-              met meerdere aannemers en alles correct op elkaar afgestemd is.
+              Leidingen vóór vloeren, waterdichting vóór afwerking en isolatie afgestemd op
+              ventilatie: door de werken samen voor te bereiden, helpen we onnodig openbreken en
+              dubbel werk vermijden.
             </p>
           </section>
 
@@ -250,9 +251,8 @@ export default customElements.define(
           <section>
             <h2>Waarom kiezen voor Dimac?</h2>
             <p>
-              Een totaalrenovatie impliceert meerdere vakgebieden. Dimac bundelt die expertise en
-              stuurt het volledige traject aan, zodat u zich geen zorgen hoeft te maken over
-              coördinatie tussen aannemers.
+              Een totaalrenovatie brengt meerdere vakgebieden samen. Dimac stemt die op elkaar af
+              en bespreekt vooraf welke werken binnen de opdracht vallen.
             </p>
             <ul>
               ${this.voordelen.map((v) => html`<li>${v}</li>`)}
@@ -262,19 +262,19 @@ export default customElements.define(
           <section>
             <h2>Weet u nog niet wat uw woning nodig heeft?</h2>
             <p>
-              Start met een woningscan. Dimac brengt uw woning in kaart op meer dan 25 punten en
-              geeft u concreet inzicht in de staat, de prioriteiten en de aanpak. Het ideale
-              startpunt voor uw totaalrenovatie.
+              Een woningscan is niet verplicht, maar kan vooraf inzicht geven in zichtbare
+              aandachtspunten en renovatieprioriteiten. De gratis Quickscan biedt een eerste online
+              inzicht op basis van uw antwoorden.
             </p>
             <div class="cta-row">
               <a
                 class="btn btn-primary"
-                href="#!/woningscan"
+                href="./woningscan.html"
                 >Ontdek de woningscan</a
               >
               <a
                 class="btn btn-secondary"
-                href="#!/contact"
+                href="./contact.html"
                 >Stel uw vraag</a
               >
             </div>
@@ -284,17 +284,17 @@ export default customElements.define(
             <h2>Uw renovatievraag scherpstellen?</h2>
             <p>
               Bezorg ons de locatie, de gewenste werken en uw timing. Zijn de prioriteiten nog niet
-              duidelijk, dan brengen we ze eerst in kaart met een woningscan.
+              duidelijk, dan bespreken we welke eerste stap past, bijvoorbeeld een woningscan.
             </p>
             <div class="cta-row">
               <a
                 class="btn btn-primary"
-                href="#!/contact"
+                href="./contact.html"
                 >Vraag een offerte aan</a
               >
               <a
                 class="btn btn-secondary"
-                href="#!/services"
+                href="./services.html"
                 >Bekijk alle diensten</a
               >
             </div>

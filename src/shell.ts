@@ -15,7 +15,10 @@ export class DimacShell extends LiteElement {
     'home',
     'about',
     'services',
+    'vastgoedontwikkeling',
     'woningscan',
+    'quickscan',
+    'quickscan-info',
     'totaalrenovatie',
     'nieuwbouw',
     'badkamerrenovatie',
@@ -59,8 +62,6 @@ export class DimacShell extends LiteElement {
 
   declare shadowRoot: ShadowRoot
 
-  #hashBang = '#!/'
-
   #onPreviewMessage = (event: MessageEvent<{ type?: string; payload?: unknown }>) => {
     if (event.data?.type !== 'keepit-preview') return
     this.keepitPreview = event.data.payload
@@ -74,27 +75,13 @@ export class DimacShell extends LiteElement {
     mediaQuery.onchange = this.#onqueryChange.bind(this)
     this.#onqueryChange(mediaQuery)
     this.setAttribute('shown', '')
-    onhashchange = this.#onhashchange.bind(this)
     globalThis.addEventListener('message', this.#onPreviewMessage)
-
-    this.#onhashchange()
+    this.#loadPage()
   }
 
   disconnectedCallback(): void {
     super.disconnectedCallback()
     globalThis.removeEventListener('message', this.#onPreviewMessage)
-  }
-
-  #validView(hash: string) {
-    return DimacShell.#views.has(hash)
-  }
-
-  #removeHashBang(hash = location.hash) {
-    return hash.slice(this.#hashBang.length, hash.length)
-  }
-
-  #addHashBang(hash = location.hash) {
-    return this.#hashBang + hash
   }
 
   #updateHeadMeta(hash: string) {
@@ -121,12 +108,13 @@ export class DimacShell extends LiteElement {
 
     const canonical = document.head.querySelector('link[rel="canonical"]')
     canonical?.setAttribute('href', `https://dimac.be${meta.path}`)
+    updateMetaTag('meta[property="og:url"]', `https://dimac.be${meta.path}`)
   }
 
   #renderNavLink(route: string, label: string, icon: string) {
     return html`
       <a
-        href="#!/${route}"
+        href=${routeMeta[route].path.slice(1)}
         data-route=${route}
         aria-current=${this.selected === route ? 'page' : 'false'}
         @click=${() => this.drawer?.closeDrawer()}
@@ -141,30 +129,40 @@ export class DimacShell extends LiteElement {
     return html`<a
       slot="desktop-nav"
       aria-current=${this.selected === route ? 'page' : 'false'}
-      href="#!/${route}"
+      href=${routeMeta[route].path.slice(1)}
       class="top-nav-link ${this.selected === route ? 'active' : ''}">${label}</a>`
   }
 
-  async #onhashchange() {
-    let hash = location.hash
-    hash = this.#removeHashBang()
-    if (!location.hash || !this.#validView(hash)) return (location.hash = this.#addHashBang('home'))
-    if (!customElements.get(`${hash}-view`)) await import(`./${hash}.js`)
-    this.selected = hash
+  async #loadPage() {
+    if (location.hash.startsWith('#!/')) {
+      const [oldRoute, query = ''] = location.hash.slice(3).split('?', 2)
+      const legacyRoute = oldRoute || 'home'
+      if (DimacShell.#views.has(legacyRoute) && routeMeta[legacyRoute]) {
+        location.replace(`${routeMeta[legacyRoute].path.slice(1)}${query ? `?${query}` : ''}`)
+        return
+      }
+    }
+    const page = location.pathname.split('/').pop() || 'index.html'
+    const route = page === 'index.html' ? 'home' : page.replace(/\.html$/, '')
+    if (!DimacShell.#views.has(route) || !routeMeta[route]) {
+      throw new Error(`Onbekende pagina: ${page}`)
+    }
+    if (!customElements.get(`${route}-view`)) await import(`./${route}.js`)
+    this.selected = route
     this.drawer?.closeDrawer()
 
     this.main?.scrollTo(0, 0)
 
-    if (hash === 'realizations' || hash === 'admin') {
+    if (route === 'realizations' || route === 'admin') {
       const response = await fetch('./realizations-manifest.json')
       if (response.ok) {
         this.realizationsManifest = await response.json()
       }
     }
 
-    this.#updateHeadMeta(hash)
+    this.#updateHeadMeta(route)
 
-    await (this.shadowRoot.querySelector(`${hash}-view`) as { loaded?: Promise<boolean> })?.loaded
+    await (this.shadowRoot.querySelector(`${route}-view`) as { loaded?: Promise<boolean> })?.loaded
 
     this.loaded = true
   }
@@ -177,8 +175,17 @@ export class DimacShell extends LiteElement {
     if (selected === 'services') {
       return html` <services-view></services-view> `
     }
+    if (selected === 'vastgoedontwikkeling') {
+      return html`<vastgoedontwikkeling-view></vastgoedontwikkeling-view>`
+    }
     if (selected === 'woningscan') {
       return html` <woningscan-view></woningscan-view> `
+    }
+    if (selected === 'quickscan') {
+      return html` <quickscan-view></quickscan-view> `
+    }
+    if (selected === 'quickscan-info') {
+      return html` <quickscan-info-view></quickscan-info-view> `
     }
     if (selected === 'totaalrenovatie') {
       return html` <totaalrenovatie-view></totaalrenovatie-view> `
@@ -259,26 +266,27 @@ export class DimacShell extends LiteElement {
       <dimac-drawer .narrow=${this.narrow}>
         <a
           slot="mobile-brand"
-          href="#!/home"
+          href="./index.html"
           aria-label="Dimac — naar de startpagina">Dimac</a
         >
-        <span slot="mobile-status">Technieken en meer</span>
+        <span slot="mobile-status">Renovatie & vastgoed</span>
         ${this.#renderTopNavLink('home', 'Home')}
         ${this.#renderTopNavLink('services', 'Diensten')}
+        ${this.#renderTopNavLink('woningscan', 'Woningscan')}
         ${this.#renderTopNavLink('realizations', 'Realisaties')}
         ${this.#renderTopNavLink('werkwijze', 'Werkwijze')}
         ${this.#renderTopNavLink('about', 'Over Dimac')}
-        <a slot="mobile-action" href="#!/contact">Offerte</a>
+        <a slot="mobile-action" href="./contact.html">Offerte</a>
         <div
           slot="drawer-content"
           class="drawer-content">
           <div class="brand-stack">
             <a
               class="brand-panel"
-              href="#!/home"
+              href="./index.html"
               aria-label="Dimac — naar de startpagina">
               <span class="drawer-wordmark">Dimac</span>
-              <span class="drawer-tagline">Technieken en meer</span>
+              <span class="drawer-tagline">Renovatie & vastgoed</span>
             </a>
           </div>
 
@@ -289,7 +297,9 @@ export class DimacShell extends LiteElement {
               ${this.#renderNavLink('home', 'Home', 'home')}
               ${this.#renderNavLink('about', 'Over Dimac', 'info')}
               ${this.#renderNavLink('services', 'Diensten', 'home_repair_service')}
+              ${this.#renderNavLink('vastgoedontwikkeling', 'Vastgoedontwikkeling', 'home')}
               ${this.#renderNavLink('woningscan', 'Woningscan', 'home_health')}
+              ${this.#renderNavLink('quickscan', 'Gratis Quickscan', 'checklist')}
               ${this.#renderNavLink('werkwijze', 'Werkwijze', 'checklist')}
               ${this.#renderNavLink('realizations', 'Realisaties', 'cheer')}
               ${this.#renderNavLink('reviews', 'Reviews', 'star')}

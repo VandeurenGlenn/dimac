@@ -13,11 +13,11 @@ export default customElements.define(
     stappen = [
       {
         title: 'Kennismaking of woningscan',
-        text: 'We bekijken uw woning en situatie, luisteren naar uw plannen en bepalen wat de juiste eerste stap is.'
+        text: 'We bespreken uw woning, plannen en verwachtingen en bekijken of een woningscan zinvol is.'
       },
       {
         title: 'Analyse en advies',
-        text: 'We leggen prioriteiten, technische randvoorwaarden en haalbare keuzes naast elkaar.'
+        text: 'We bekijken de toestand, mogelijkheden en beperkingen van de woning en bepalen prioriteiten.'
       },
       {
         title: 'Offerte en planning',
@@ -29,7 +29,7 @@ export default customElements.define(
       },
       {
         title: 'Oplevering',
-        text: 'We controleren het uitgevoerde werk, bespreken de laatste punten en leveren samen met u op.'
+        text: 'We controleren het uitgevoerde werk en overlopen de aansluitingen en laatste punten samen met u.'
       }
     ]
 
@@ -265,17 +265,17 @@ export default customElements.define(
 
           <section>
             <h2>Niet zeker waar te beginnen?</h2>
-            <p>Start met een woningscan, zo weet u beter wat nodig is vóór de werken starten.</p>
-            <p>Of weet je al wat je wilt, dan kan je altijd een offerte aanvragen.</p>
+            <p>De gratis Quickscan geeft online een eerste inzicht. Voor een beoordeling van de zichtbare toestand is er de woningscan ter plaatse.</p>
+            <p>Heeft u uw plannen al duidelijk, dan kunt u meteen een offerte aanvragen.</p>
             <div class="cta-row">
               <a
                 class="btn btn-primary"
-                href="#!/woningscan"
+                href="./woningscan.html"
                 >Plan uw woningscan</a
               >
               <a
                 class="btn btn-secondary"
-                href="#!/contact"
+                href="./contact.html"
                 >Vraag een offerte aan</a
               >
             </div>

@@ -140,12 +140,12 @@ export default customElements.define(
             <div class="cta-row">
               <a
                 class="btn btn-primary"
-                href="#!/contact"
+                href="./contact.html"
                 >Vraag een offerte aan</a
               >
               <a
                 class="btn btn-secondary"
-                href="#!/technieken"
+                href="./technieken.html"
                 >Meer over technieken</a
               >
             </div>

@@ -422,6 +422,28 @@ main[slot='content'] > * {
   justify-content: flex-start;
 }
 
+@media print {
+  :host([print-quickscan]) {
+    position: static;
+    display: block;
+    overflow: visible;
+    background: white;
+  }
+
+  :host([print-quickscan]) dimac-drawer,
+  :host([print-quickscan]) main[slot='content'] {
+    display: block;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+
+  :host([print-quickscan]) custom-footer,
+  :host([print-quickscan]) .wa-mobile-button {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;

@@ -213,6 +213,20 @@ a.footer-contact:hover {
   color: var(--md-sys-color-on-surface-variant);
 }
 
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 22px;
+  margin-top: 28px;
+}
+nav a {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: .85rem;
+  text-underline-offset: 4px;
+}
+nav a:hover { color: var(--md-sys-color-primary); }
+
 small {
   display: flex;
   justify-content: center;

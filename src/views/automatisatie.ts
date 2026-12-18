@@ -199,8 +199,8 @@ export default customElements.define(
                 Eén overzicht, logische automatisaties en gewone bediening die blijft werken.
               </p>
               <div class="cta-row">
-                <a class="btn btn-primary" href="#!/contact">Bespreek uw installatie</a>
-                <a class="btn btn-secondary" href="#!/technieken">Bekijk alle technieken</a>
+                <a class="btn btn-primary" href="./contact.html">Bespreek uw installatie</a>
+                <a class="btn btn-secondary" href="./technieken.html">Bekijk alle technieken</a>
               </div>
             </div>
 

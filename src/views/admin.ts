@@ -213,7 +213,7 @@ export default customElements.define(
         <main>
           <section class="intro">
             <span class="eyebrow">Verborgen route</span>
-            <h4>Adminbeheer voor beelden en projectmappen via #!/admin.</h4>
+            <h4>Adminbeheer voor beelden en projectmappen via /admin.html.</h4>
             <p>
               Deze route staat bewust niet in de publieke navigatie. Pas na een geldige admin-login worden de
               beheercomponenten lazy-loaded en kan je lokale assets beheren.
@@ -221,7 +221,7 @@ export default customElements.define(
             <div class="action-row">
               <a
                 class="ghost-link"
-                href="#!/realizations">
+                href="./realizations.html">
                 Terug naar realisaties
               </a>
               ${this.adminLoggedIn ? html`<span class="admin-status">Admin ingelogd</span>` : ''}

@@ -13,17 +13,17 @@ export default customElements.define(
     onderdelen = [
       {
         title: 'Gyproc werken',
-        href: '#!/gyprocwerken',
+        href: './gyprocwerken.html',
         text: 'Strakke wanden, plafonds en scheidingswanden als basis voor een verzorgde binnenafwerking.'
       },
       {
         title: 'Schilderwerken',
-        href: '#!/schilderwerken',
+        href: './schilderwerken.html',
         text: 'Een nette eindlaag met aandacht voor voorbereiding, detail en duurzaamheid.'
       },
       {
         title: 'Vloerwerken',
-        href: '#!/vloerwerken',
+        href: './vloerwerken.html',
         text: 'Tegels, vinyl of parket die technisch correct geplaatst en mooi afgewerkt worden.'
       }
     ]

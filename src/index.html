@@ -13,7 +13,7 @@
         "url": "https://dimac.be/",
         "logo": "https://dimac.be/assets/icon-512.png",
         "name": "Dimac BV",
-        "description": "Dimac is uw aannemer in regio Diest voor totaalrenovaties en nieuwbouw. Start met een woningscan en krijg duidelijkheid voor u verbouwt.",
+        "description": "Een woning kopen of renoveren? Dimac biedt een gratis Quickscan, woningscans ter plaatse, totaalrenovaties en vastgoedontwikkeling in regio Diest.",
         "email": "info@dimac.be",
         "telephone": "+32-473-71-11-23",
         "address": {
@@ -34,7 +34,7 @@
 
     <meta
       name="description"
-      content="Dimac is uw aannemer in regio Diest voor totaalrenovaties en nieuwbouw. Start met een woningscan en krijg duidelijkheid voor u verbouwt." />
+      content="Een woning kopen of renoveren? Dimac biedt een gratis Quickscan, woningscans ter plaatse, totaalrenovaties en vastgoedontwikkeling in regio Diest." />
 
     <meta
       name="keywords"
@@ -49,7 +49,7 @@
       content="Aannemer in Diest | Totaalrenovatie & Woningscan | Dimac" />
     <meta
       property="og:description"
-      content="Dimac is uw aannemer in regio Diest voor totaalrenovaties en nieuwbouw. Start met een woningscan en krijg duidelijkheid voor u verbouwt." />
+      content="Een woning kopen of renoveren? Dimac biedt een gratis Quickscan, woningscans ter plaatse, totaalrenovaties en vastgoedontwikkeling in regio Diest." />
     <meta
       property="og:type"
       content="website" />
@@ -72,7 +72,7 @@
       content="Aannemer in Diest | Totaalrenovatie & Woningscan | Dimac" />
     <meta
       name="twitter:description"
-      content="Dimac is uw aannemer in regio Diest voor totaalrenovaties en nieuwbouw. Start met een woningscan en krijg duidelijkheid voor u verbouwt." />
+      content="Een woning kopen of renoveren? Dimac biedt een gratis Quickscan, woningscans ter plaatse, totaalrenovaties en vastgoedontwikkeling in regio Diest." />
     <meta
       name="twitter:image"
       content="https://dimac.be/assets/__realizations/postbaan%20schaffen/badkamer_lot3_1200x900.webp" />
@@ -143,7 +143,13 @@
         color: var(--md-sys-color-on-background);
         background: transparent;
       }
+      @font-face {
+        font-family: 'Playfair Display';
+        src: url('./quickscan-assets/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
+        font-display: swap;
+      }
       :root {
+        --font-editorial: 'Playfair Display', Georgia, serif;
         --font-body: 'Manrope', 'Segoe UI', sans-serif;
         --font-display: 'Manrope', 'Segoe UI', sans-serif;
 
@@ -171,6 +177,15 @@
         --md-sys-color-outline: #b6b9ba;
 
         --md-sys-typescale-title-large-font-family-name: var(--font-display);
+      }
+      @media print {
+        html[data-print-quickscan],
+        html[data-print-quickscan] body {
+          position: static;
+          min-height: 0;
+          height: auto;
+          overflow: visible;
+        }
       }
     </style>
 

@@ -180,8 +180,8 @@ export default customElements.define(
           <custom-section
             type="hero"
             eyebrow="Realisaties"
-            title="Werk dat voor zichzelf spreekt."
-            description="Bekijk echte projecten tijdens en na de uitvoering. Zo ziet u niet alleen het eindbeeld, maar ook wat erachter zit.">
+            title="Bouwexpertise in de praktijk."
+            description="Bekijk onze projecten in en rond Diest en ontdek hoe technische keuzes, uitvoering en afwerking samenkomen.">
           </custom-section>
 
           <div class="project-tools">

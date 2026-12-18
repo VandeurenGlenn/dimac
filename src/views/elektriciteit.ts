@@ -198,12 +198,12 @@ export default customElements.define(
             <div class="cta-row">
               <a
                 class="btn btn-primary"
-                href="#!/contact"
+                href="./contact.html"
                 >Vraag een offerte aan</a
               >
               <a
                 class="btn btn-secondary"
-                href="#!/realizations"
+                href="./realizations.html"
                 >Bekijk realisaties</a
               >
             </div>
@@ -249,12 +249,12 @@ export default customElements.define(
             </p>
             <a
               class="btn btn-secondary"
-              href="#!/totaalrenovatie"
+              href="./totaalrenovatie.html"
               >Meer over totaalrenovatie</a
             >
             <a
               class="btn btn-secondary"
-              href="#!/automatisatie"
+              href="./automatisatie.html"
               >Meer over automatisatie</a
             >
           </section>
@@ -268,12 +268,12 @@ export default customElements.define(
             <div class="cta-row">
               <a
                 class="btn btn-primary"
-                href="#!/contact"
+                href="./contact.html"
                 >Neem contact op</a
               >
               <a
                 class="btn btn-secondary"
-                href="#!/services"
+                href="./services.html"
                 >Bekijk alle diensten</a
               >
             </div>

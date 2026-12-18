@@ -8,11 +8,11 @@
   ],
   "name": "Dimac BV",
   "short_name": "Dimac",
-  "description": "Dimac BV is a company that specializes in providing innovative solutions and services.",
-  "start_url": "/index.html",
+  "description": "Renovatie, woningscans en vastgoedontwikkeling in regio Diest.",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#000",
   "theme_color": "#000000",
   "orientation": "portrait-primary",
-  "scope": "/"
+  "scope": "./"
 }

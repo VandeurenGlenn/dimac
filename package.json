@@ -7,12 +7,15 @@
   "scripts": {
     "start": "npx serve www",
     "watch": "rollup -c -w",
-    "build": "cross-env NODE_ENV=production rollup -c"
+    "build": "cross-env NODE_ENV=production rollup -c",
+    "test:quickscan": "node --test tests/quickscan.test.mjs",
+    "test:mpa": "node --test tests/mpa.test.mjs"
   },
   "description": "Website van Dimac BV — renovatie, technieken en afwerking in regio Diest",
   "repository": "https://github.com/vandeurenglenn/dimac",
   "author": "vandeurenglenn <vandeurenglenn@gmail.com>",
   "devDependencies": {
+    "@rollup/plugin-commonjs": "^29.0.0",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-terser": "^1.0.0",
     "@rollup/plugin-typescript": "^12.3.0",
@@ -27,6 +30,8 @@
     "@vandeurenglenn/lite": "^1.1.3",
     "@vandeurenglenn/lite-elements": "^0.4.1",
     "cross-env": "^10.1.0",
+    "jspdf": "^4.2.1",
+    "lit-html": "^3.3.2",
     "rollup-plugin-material-symbols": "^2.1.7",
     "typed.js": "^3.0.0"
   }

@@ -123,10 +123,10 @@ export default customElements.define(
               <li>Minder fouten door betere coördinatie tussen disciplines</li>
             </ul>
             <div class="links">
-              <a href="#!/elektriciteit">Meer over elektriciteit</a>
-              <a href="#!/sanitair">Meer over sanitair</a>
-              <a href="#!/hernieuwbare-energie">Meer over hernieuwbare energie</a>
-              <a href="#!/automatisatie">Meer over automatisatie</a>
+              <a href="./elektriciteit.html">Meer over elektriciteit</a>
+              <a href="./sanitair.html">Meer over sanitair</a>
+              <a href="./hernieuwbare-energie.html">Meer over hernieuwbare energie</a>
+              <a href="./automatisatie.html">Meer over automatisatie</a>
             </div>
           </section>
         </main>

@@ -261,26 +261,25 @@ export default customElements.define(
           <custom-section
             type="hero"
             eyebrow="Over Dimac"
-            title="We bouwen zoals we zelf zouden willen wonen."
+            title="Vastgoed ontwikkelen. Expertise delen. Waarde creëren."
             subtitle="Doordacht, degelijk en zonder onnodige omwegen.">
             <div
               slot="content"
               class="hero">
               <div>
                 <p>
-                  Dimac is een bouw bedrijf met een focus op woningscans, renovatie, nieuwbouw en
-                  technieken. We combineren uitvoering, technische kennis en projectcoördinatie
-                  binnen één team.
+                  Dimac ontwikkelt eigen vastgoedprojecten en deelt die praktijkervaring met
+                  kandidaat-kopers en eigenaars via woningscans, renovaties en technieken.
                 </p>
                 <p>
-                  Die brede blik helpt ons om problemen vroeg te zien. Een leiding, lichtpunt of
-                  materiaalovergang wordt niet los bekeken, maar als onderdeel van de hele woning.
+                  Goed vastgoed begint met inzicht: in de mogelijkheden van een pand, de technische
+                  uitdagingen en de keuzes voor later.
                 </p>
                 <p>
                   U krijgt duidelijke afspraken, rechtstreeks contact en vakmensen die weten wat er
                   vóór en na hun werk moet gebeuren.
                 </p>
-                <a href="#!/contact">Bespreek uw project</a>
+                <a href="./contact.html">Bespreek uw project</a>
               </div>
               <aside
                 class="stat-card"
@@ -320,8 +319,8 @@ export default customElements.define(
             <div>
               <h2>Wat doen we?</h2>
               <p>
-                We realiseren totaalrenovaties, badkamers, keukens, technieken en binnenafwerking
-                voor particuliere klanten in en rond Diest.
+                Naast totaalrenovaties, badkamers, keukens, technieken en binnenafwerking bieden we
+                woningscans aan kandidaat-kopers en eigenaars in en rond Diest.
               </p>
               <p>
                 Doordat we verschillende disciplines samenbrengen, kunnen we de volgorde bewaken en
@@ -331,8 +330,8 @@ export default customElements.define(
             <div>
               <h2>Samenwerken?</h2>
               <p>
-                Vertel ons wat u wil veranderen en waar u vandaag vastloopt. We bekijken welke
-                eerste stap zinvol is: een gesprek, een woningscan of meteen een gerichte offerte.
+                Of u nu een woning overweegt te kopen of wilt renoveren: we bekijken welke eerste
+                stap past, van de gratis Quickscan tot een bezoek of gerichte offerte.
               </p>
             </div>
           </section>
@@ -344,27 +343,27 @@ export default customElements.define(
                 {
                   icon: 'engineering',
                   title: 'Eigen team van vaklui',
-                  text: 'Vaste mensen en vertrouwde uitvoerende partners.'
+                  text: 'Vaste mensen en vertrouwde partners met praktische bouwervaring.'
                 },
                 {
                   icon: 'cheer',
-                  title: 'Onberispelijke afwerking',
-                  text: 'Met aandacht voor proportie, materiaal en detail.'
+                  title: 'Zorgvuldige afwerking',
+                  text: 'Aandacht voor materialen, aansluitingen en details.'
                 },
                 {
                   icon: 'phone_in_talk',
                   title: 'Heldere communicatie',
-                  text: 'Korte opvolging van offerte tot oplevering.'
+                  text: 'Duidelijkheid over mogelijkheden, beperkingen en verwachtingen.'
                 },
                 {
                   icon: 'home_repair_service',
                   title: 'Ontwikkelaar én aannemer',
-                  text: 'Met ervaring en zicht op het volledige project.'
+                  text: 'Praktijkervaring uit eigen projecten, van voorbereiding tot uitvoering.'
                 },
                 {
                   icon: 'checklist',
                   title: 'Correcte prijzen',
-                  text: 'Zonder in te boeten op kwaliteit of duurzaamheid.'
+                  text: 'Duidelijke afspraken over werken, kosten en verwachtingen.'
                 }
               ].map(
                 (r) => html`

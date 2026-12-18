@@ -1,5 +1,8 @@
 import { html, LiteElement } from '@vandeurenglenn/lite'
 import premiumStyles from './../elements/styles/premium-page.css' with { type: 'css' }
+import { dronePrice, formatScanPrice, scanPackages } from '../woningscan-catalog.js'
+import { functionsUrl, publishableKey } from '../dimac-api.js'
+import { currentScanParams, reportReference } from '../quickscan/links.js'
 
 export default customElements.define(
   'woningscan-view',
@@ -12,24 +15,137 @@ export default customElements.define(
 
     faq = [
       {
-        q: 'Wat kost de scan?',
-        a: 'Dat hangt af van de grootte en de toestand van de woning. We spreken de prijs af vóór we langskomen.'
+        q: 'Wat kosten de scans?',
+        a: `De Quickscan is gratis en gebeurt online. De Woningscan kost ${formatScanPrice(scanPackages[0].price)} en Woningscan Plus ${formatScanPrice(scanPackages[1].price)}, inclusief 21% btw.`
       },
       {
         q: 'Moet ik daarna ook met Dimac werken?',
-        a: 'Nee. U krijgt ons advies en beslist daarna zelf wat u ermee doet.'
+        a: 'Nee. De woningscan is een zelfstandige dienst. U beslist zelf wat u met het advies doet.'
       },
       {
-        q: 'Krijg ik de kost van de scan terug?',
-        a: 'Als Dimac de renovatie uitvoert, verrekenen we de kost van de scan in het project.'
+        q: 'Is een kostenraming inbegrepen?',
+        a: 'Nee. De Quickscan geeft geen renovatiebudget. Ook de Woningscan en Woningscan Plus bevatten standaard geen uitgebreide kostenraming.'
       },
       {
-        q: 'Hoe lang zijn jullie ter plaatse?',
-        a: 'Meestal anderhalf tot twee uur. Bij een grote of complexe woning kan het wat langer duren.'
+        q: 'Vervangt de scan een wettelijke keuring?',
+        a: 'Nee. De scan is een visuele, niet-destructieve screening en vervangt geen wettelijke keuring, EPC, asbestattest, stabiliteitsstudie of architectenonderzoek.'
       }
     ]
 
+    private startedAt = Date.now()
+    private requestId = ''
+    private previousRequest = ''
+
+    private applyReferral = () => {
+      const params = currentScanParams()
+      const packageId = params.get('pakket')
+      const selected = scanPackages.find((item) => item.id === packageId)
+      const select = this.shadowRoot?.querySelector<HTMLSelectElement>('[name="packageId"]')
+      if (selected && select) {
+        select.value = selected.id
+        this.updateTotal()
+      }
+      const section = params.get('sectie')
+      if (section === 'pakketten' || section === 'aanvraag') {
+        queueMicrotask(() => this.shadowRoot?.querySelector(`#${section}`)?.scrollIntoView({ block: 'start' }))
+      }
+    }
+
+    private choosePackage = (id: string) => {
+      const select = this.shadowRoot?.querySelector<HTMLSelectElement>('[name="packageId"]')
+      if (!select) return
+      select.value = id
+      this.updateTotal()
+      this.shadowRoot?.querySelector('#aanvraag')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      select.focus({ preventScroll: true })
+    }
+
+    private updateTotal = () => {
+      const form = this.shadowRoot?.querySelector<HTMLFormElement>('form')
+      const total = this.shadowRoot?.querySelector<HTMLElement>('[data-total]')
+      if (!form || !total) return
+      const status = form.querySelector<HTMLElement>('[data-status]')
+      if (status) status.textContent = ''
+      const values = new FormData(form)
+      const selected = scanPackages.find((item) => item.id === values.get('packageId'))
+      total.textContent = selected
+        ? `Totaal: ${formatScanPrice(selected.price + (values.has('drone') ? dronePrice : 0))} inclusief 21% btw`
+        : 'Kies een pakket om het totaal te zien.'
+    }
+
+    private submit = async (event: SubmitEvent) => {
+      event.preventDefault()
+      const form = event.currentTarget as HTMLFormElement
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')
+      const status = form.querySelector<HTMLElement>('[data-status]')
+      if (!submit || !status || submit.disabled) return
+
+      const values = new FormData(form)
+      const packageId = String(values.get('packageId') || '')
+      if (!scanPackages.some((item) => item.id === packageId)) {
+        status.textContent = 'Kies een geldig pakket.'
+        return
+      }
+      const request = {
+        type: 'woningscan',
+        name: String(values.get('name') || '').trim(),
+        email: String(values.get('email') || '').trim(),
+        phone: String(values.get('phone') || '').trim(),
+        address: String(values.get('address') || '').trim(),
+        timing: String(values.get('timing') || '').trim(),
+        message: String(values.get('message') || '').trim(),
+        packageId,
+        drone: values.has('drone'),
+        reportRef: reportReference(currentScanParams().get('rapport')),
+        website: String(values.get('website') || ''),
+        startedAt: this.startedAt
+      }
+      if (!request.name || !request.address) {
+        status.textContent = 'Vul uw naam en het adres van de woning in.'
+        return
+      }
+      const signature = JSON.stringify(request)
+      if (!this.requestId || this.previousRequest !== signature) {
+        this.requestId = crypto.randomUUID()
+        this.previousRequest = signature
+      }
+
+      submit.disabled = true
+      status.textContent = 'Uw aanvraag wordt verzonden…'
+      try {
+        const response = await fetch(`${functionsUrl}/contact-submit`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: publishableKey },
+          body: JSON.stringify({ ...request, id: this.requestId })
+        })
+        const result: { ok?: boolean; saved?: boolean; duplicate?: boolean; ownerStatus?: string; confirmationStatus?: string; error?: string } = await response.json()
+        if (!response.ok || !result.ok || !result.saved) {
+          status.textContent = result.error || 'Uw aanvraag kon niet worden bevestigd. Probeer opnieuw of mail info@dimac.be.'
+          return
+        }
+        form.reset()
+        this.updateTotal()
+        this.requestId = ''
+        this.previousRequest = ''
+        this.startedAt = Date.now()
+        if (result.duplicate) {
+          status.textContent = 'Uw aanvraag was al geregistreerd. De status van de e-mailbevestiging is niet bekend.'
+        } else if (result.ownerStatus !== 'accepted') {
+          status.textContent = 'Uw aanvraag is geregistreerd, maar de e-mailmelding aan Dimac kon niet worden bevestigd. Neem zo nodig contact op via info@dimac.be.'
+        } else if (result.confirmationStatus !== 'accepted') {
+          status.textContent = 'Uw aanvraag is geregistreerd, maar de bevestigingsmail kon niet worden verstuurd.'
+        } else {
+          status.textContent = 'Uw aanvraag is geregistreerd. De bevestigingsmail is aangeboden aan de maildienst; aflevering is nog niet bevestigd.'
+        }
+      } catch {
+        status.textContent = 'Uw aanvraag kon niet worden bevestigd. Uw gegevens blijven staan. Probeer opnieuw of mail info@dimac.be.'
+      } finally {
+        submit.disabled = false
+      }
+    }
+
     async firstRender(): Promise<void> {
+      this.applyReferral()
       this.loadedResolve(true)
     }
 
@@ -50,6 +166,8 @@ export default customElements.define(
             display: grid;
             gap: 0;
           }
+
+          #aanvraag, #pakketten { scroll-margin-top: 88px; }
 
           section {
             padding: clamp(32px, 3vw, 56px) 0;
@@ -245,6 +363,52 @@ export default customElements.define(
             gap: 6px;
           }
 
+          .package-price {
+            color: var(--md-sys-color-on-surface);
+            font-size: 1.5rem;
+            font-weight: 800;
+          }
+
+          button.btn {
+            border: 0;
+            cursor: pointer;
+            width: fit-content;
+          }
+
+          form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            max-width: 760px;
+          }
+
+          label {
+            display: grid;
+            gap: 6px;
+            color: var(--md-sys-color-on-surface);
+            font-weight: 700;
+          }
+
+          input:not([type='checkbox']),
+          select,
+          textarea {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 48px;
+            padding: 12px;
+            border: 1px solid #cfcfc9;
+            border-radius: 4px;
+            background: #fff;
+            color: var(--md-sys-color-on-surface);
+            font: inherit;
+          }
+
+          textarea { resize: vertical; }
+          .wide { grid-column: 1 / -1; }
+          .checkbox { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; }
+          .checkbox input { margin-top: 5px; }
+          .honeypot { position: absolute; left: -10000px; }
+
           @media (max-width: 900px) {
             .two-col,
             .faq {
@@ -256,7 +420,7 @@ export default customElements.define(
           }
 
           @media (max-width: 560px) {
-            .steps {
+            .steps, form {
               grid-template-columns: 1fr;
             }
           }
@@ -267,56 +431,73 @@ export default customElements.define(
             <span class="eyebrow">Woningscan</span>
             <h1>Scan uw woning met inzicht.</h1>
             <p>
-              Tijdens een bezoek brengen we de zichtbare bouwkundige en technische aandachtspunten
-              in kaart. U krijgt prioriteiten en concrete vervolgstappen voor aankoop of renovatie.
+              De gratis Quickscan geeft u online een eerste inzicht op basis van uw antwoorden.
+              Bij een Woningscan ter plaatse bekijken we zichtbare bouwkundige en technische
+              aandachtspunten en ontvangt u een digitaal rapport met renovatieprioriteiten.
             </p>
             <div class="cta-row">
-              <a
-                class="btn btn-primary"
-                href="#!/contact"
-                >Plan uw woningscan</a
-              >
+              <a class="btn btn-primary" href="./quickscan.html">Start de gratis Quickscan</a>
               <a
                 class="btn btn-secondary"
-                href="#!/contact"
+                href="./woningscan.html"
+                @click=${(event: Event) => { event.preventDefault(); this.shadowRoot?.querySelector('#pakketten')?.scrollIntoView({ behavior: 'smooth' }) }}
+                >Bekijk de pakketten</a>
+              <a
+                class="btn btn-secondary"
+                href="./contact.html"
                 >Vraag een offerte aan</a
               >
             </div>
           </section>
 
           <section>
-            <h2>Geen los advies, maar een bruikbaar vertrekpunt</h2>
+            <h2>Wat krijgt u na een bezoek?</h2>
             <div class="two-col">
               <div class="info-block">
-                <h3>25-punten rapport</h3>
+                <h3>Een digitaal rapport</h3>
                 <ul>
-                  <li>Structurele staat van de woning</li>
-                  <li>Technische installaties</li>
-                  <li>Mogelijke gebreken en aandachtspunten</li>
-                  <li>Renovatieprioriteiten en inschatting</li>
+                  <li>Zichtbare onderdelen van dak, gevel en technieken</li>
+                  <li>Aandachtspunten zoals vocht en zichtbare scheuren</li>
+                  <li>Renovatieprioriteiten en mogelijke vervolgstappen</li>
                 </ul>
               </div>
               <div class="info-block">
                 <h3>Geschikt voor</h3>
                 <ul>
                   <li>Woningen die u wil renoveren</li>
-                  <li>Woningen die u overweegt te kopen</li>
-                  <li>Projecten waarbij u twijfelt over aanpak of budget</li>
+                  <li>Woningen die u overweegt te kopen, met toestemming voor toegang</li>
+                  <li>Projecten waarbij u renovatieprioriteiten wilt bepalen</li>
                   <li>Totaalrenovaties in voorbereiding</li>
                 </ul>
               </div>
             </div>
-            <p>Beslist u daarna om de werken door Dimac te laten uitvoeren, dan wordt de kost van de scan verrekend.</p>
+            <p>Een woningscan is een visuele, niet-destructieve inspectie. Wat we kunnen beoordelen hangt af van de zichtbaarheid en bereikbaarheid; verborgen gebreken kunnen niet worden uitgesloten.</p>
+          </section>
+
+          <section id="pakketten">
+            <h2>Kies de woningscan die bij u past</h2>
+            <div class="two-col">
+              ${scanPackages.map((item) => html`
+                <div class="info-block">
+                  <h3>${item.name}</h3>
+                  <p class="package-price">${formatScanPrice(item.price)} <small>incl. 21% btw</small></p>
+                  <p>${item.description}</p>
+                  <ul>${item.includes.map((entry) => html`<li>${entry}</li>`)}</ul>
+                  <button class="btn btn-primary" type="button" @click=${() => this.choosePackage(item.id)}>Vraag ${item.name} aan</button>
+                </div>
+              `)}
+            </div>
+            <p>Optioneel bij beide pakketten: drone-dakscreening voor ${formatScanPrice(dronePrice)} incl. 21% btw. De uitvoering hangt af van het weer, vliegveiligheid, privacy, de geldende droneregels en de bereikbaarheid.</p>
           </section>
 
           <section>
             <h2>Hoe verloopt een woningscan?</h2>
             <div class="steps">
               ${[
-                'Afspraak inplannen',
-                'Analyse ter plaatse',
-                'Advies en bespreking',
-                'Volgende stap'
+                'Kies uw woningscan',
+                'Plan het woningbezoek',
+                'Visuele inspectie ter plaatse',
+                'Ontvang uw digitaal rapport'
               ].map(
                 (title, i) =>
                   html`<div class="step">
@@ -342,20 +523,31 @@ export default customElements.define(
           </section>
 
           <section>
-            <h2>Klaar om te starten?</h2>
-            <p>Plan een woningscan en maak doordachte renovatiekeuzes van bij het begin.</p>
-            <div class="cta-row">
-              <a
-                class="btn btn-primary"
-                href="#!/contact"
-                >Plan uw woningscan</a
-              >
-              <a
-                class="btn btn-secondary"
-                href="#!/werkwijze"
-                >Bekijk onze werkwijze</a
-              >
-            </div>
+            <h2 id="aanvraag">Vraag uw woningscan aan</h2>
+            <p>Een aanvraag is nog geen afspraak of betaling. Na ontvangst stemmen we het bezoek met u af.</p>
+            <form @submit=${this.submit}>
+              <label class="wide">Gekozen woningscan *
+                <select name="packageId" required @change=${this.updateTotal}>
+                  <option value="">Kies een pakket</option>
+                  ${scanPackages.map((item) => html`<option value=${item.id}>${item.name} — ${formatScanPrice(item.price)} incl. 21% btw</option>`)}
+                </select>
+              </label>
+              <label class="checkbox wide">
+                <input type="checkbox" name="drone" @change=${this.updateTotal} />
+                <span>Voeg een drone-dakscreening toe (+${formatScanPrice(dronePrice)} incl. 21% btw).</span>
+              </label>
+              <p class="wide" data-total aria-live="polite">Kies een pakket om het totaal te zien.</p>
+              <label>Naam *<input name="name" autocomplete="name" maxlength="200" required /></label>
+              <label>E-mailadres *<input name="email" type="email" autocomplete="email" maxlength="255" required /></label>
+              <label>Telefoon<input name="phone" type="tel" autocomplete="tel" maxlength="200" /></label>
+              <label>Adres van de woning *<input name="address" maxlength="200" required /></label>
+              <label class="wide">Gewenste timing<input name="timing" maxlength="200" /></label>
+              <label class="wide">Bericht<textarea name="message" rows="4" maxlength="4000"></textarea></label>
+              <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+              <p class="wide">Uw gegevens worden gebruikt om uw aanvraag te registreren en te beantwoorden.</p>
+              <button class="btn btn-primary" type="submit">Aanvraag verzenden</button>
+              <p class="wide" data-status role="status" aria-live="polite"></p>
+            </form>
           </section>
         </main>
       `

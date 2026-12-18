@@ -14,8 +14,8 @@ export class CustomFooter extends LiteElement {
           </div>
         </div>
         <div class="footer-copy">
-          Van technieken en automatisatie tot complete renovaties: Dimac werkt met duidelijke
-          afspraken, verzorgde uitvoering en oplossingen die technisch blijven kloppen.
+          Van vastgoedontwikkeling en woningscans tot technieken en renovaties: Dimac combineert
+          bouwervaring met duidelijke afspraken en een doordachte uitvoering.
         </div>
       </div>
 
@@ -72,6 +72,14 @@ export class CustomFooter extends LiteElement {
         </section>
       </div>
 
+      <nav aria-label="Informatie en voorwaarden">
+        <a href="./vastgoedontwikkeling.html">Vastgoedontwikkeling</a>
+        <a href="./quickscan-info.html">Privacy en voorwaarden Quickscan</a>
+        <a href="https://dimac.be/algemene-voorwaarden">Algemene voorwaarden</a>
+        <a href="https://dimac.be/privacy">Privacyverklaring</a>
+        <a href="https://dimac.be/cookies">Cookiebeleid</a>
+        <a href="https://dimac.be/wettelijke-vermeldingen">Wettelijke vermeldingen</a>
+      </nav>
       <small>Dimac BV · Algemene technieken, renovatie en afwerking.</small>
     </footer>`
   }

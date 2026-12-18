@@ -1,5 +1,8 @@
 import { html, LiteElement, property } from '@vandeurenglenn/lite'
 import './../elements/eyebrow.js'
+import { PRODUCTS } from '../quickscan/catalog.js'
+import { formatScanPrice, dronePrice, scanPackages } from '../woningscan-catalog.js'
+import { woningscanLink } from '../quickscan/links.js'
 export default customElements.define(
   'home-view',
   class extends LiteElement {
@@ -62,6 +65,40 @@ export default customElements.define(
             padding: clamp(28px, 4vw, 56px) 0 24px;
           }
 
+          .hero-copy h1, .scans h2 {
+            font-family: var(--font-editorial);
+            font-weight: 400;
+            line-height: 1.12;
+          }
+          .scan-link, .scans a {
+            color: #983d15;
+            font-weight: 700;
+            font-size: .93rem;
+            text-underline-offset: 4px;
+          }
+          .scans {
+            background: #eee9df;
+            padding: clamp(20px, 3vw, 44px);
+            border-radius: 6px;
+          }
+          .scans h2 { margin: 0 0 26px; font-size: clamp(1.9rem, 3vw, 3rem); }
+          .scan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: 12px;
+          }
+          .scan-grid article {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 22px 18px;
+            background: #fffdf9;
+            border-top: 2px solid #bc5728;
+          }
+          .scan-grid h3 { margin: 0; font-size: 1.05rem; }
+          .scan-grid strong { font: 1.85rem var(--font-editorial); }
+          .scan-grid p { margin: 0 0 auto; line-height: 1.55; }
+          .scans small { display: block; margin-top: 18px; line-height: 1.6; }
           .hero-copy {
             display: flex;
             flex-direction: column;
@@ -821,24 +858,25 @@ export default customElements.define(
         <main>
           <div class="hero">
             <div class="hero-copy">
-              <custom-eyebrow>Renovatie, technieken & afwerking · regio Diest</custom-eyebrow>
-              <h1>Bouwen met overzicht.</h1>
+              <custom-eyebrow>Renovatie & vastgoed · regio Diest</custom-eyebrow>
+              <h1>Renoveren met overzicht.</h1>
               <p class="lead">
-                Dimac coördineert totaalrenovaties, badkamers, keukens en technieken. U werkt met
-                één team, één planning en korte communicatielijnen.
+                Van een nieuwe badkamer tot een volledige renovatie. Eén team plant en
+                coördineert de werken, van de eerste leidingen tot de laatste afwerking.
               </p>
               <div class="cta-group">
                 <a
                   class="cta"
-                  href="#!/contact"
+                  href="./contact.html"
                   >Offerte aanvragen</a
                 >
                 <a
                   class="secondary-cta"
-                  href="#!/woningscan"
-                  >Plan woningscan</a
+                  href="./quickscan.html"
+                  >Gratis Quickscan</a
                 >
               </div>
+              <a class="scan-link" href="./woningscan.html">Woningscan ter plaatse vanaf ${formatScanPrice(Math.min(...scanPackages.map(item => item.price)))} incl. btw →</a>
             </div>
 
             <div class="hero-media">
@@ -861,27 +899,46 @@ export default customElements.define(
 
           <div class="trust-bar" aria-label="Waarom klanten voor Dimac kiezen">
             <span class="trust-item"><strong>20+ jaar</strong><span>bouwervaring</span></span>
-            <a class="trust-item" href="#!/reviews"><strong>${this.googleRating ? `${this.googleRating.toLocaleString('nl-BE')} / 5` : 'Google'}</strong><span>${this.googleRatingCount ? `${this.googleRatingCount} reviews` : 'klantreviews'}</span></a>
+            <a class="trust-item" href="./reviews.html"><strong>${this.googleRating ? `${this.googleRating.toLocaleString('nl-BE')} / 5` : 'Google'}</strong><span>${this.googleRatingCount ? `${this.googleRatingCount} reviews` : 'klantreviews'}</span></a>
             <span class="trust-item"><strong>Regio Diest</strong><span>van dichtbij opgevolgd</span></span>
             <span class="trust-item"><strong>Eén verantwoordelijke</strong><span>voor uw hele project</span></span>
           </div>
 
+          <section class="scans" aria-labelledby="scan-title">
+            <custom-eyebrow>Voor aankoop of renovatie</custom-eyebrow>
+            <h2 id="scan-title">Wat heeft uw woning nodig?</h2>
+            <div class="scan-grid">
+              ${PRODUCTS.map(product => html`
+                <article>
+                  <h3>${product.shortTitle}</h3>
+                  <strong>${product.price ? formatScanPrice(product.price) : 'Gratis'}</strong>
+                  <p>${product.summary}</p>
+                  ${product.availability === 'available' && product.ctaTo
+                    ? html`<a href=${product.id === 'quickscan' ? './quickscan.html' : woningscanLink(product.ctaTo)}>${product.cta} →</a>`
+                    : html`<span>Binnenkort beschikbaar</span>`}
+                </article>
+              `)}
+            </div>
+            <small>Alle prijzen zijn inclusief 21% btw. Bij een bezoek kunt u een drone-dakscreening aanvragen voor ${formatScanPrice(dronePrice)} extra.</small>
+          </section>
+
           <section class="services" aria-labelledby="services-title">
             <div class="section-heading">
               <h2 id="services-title">Alles wat uw project nodig heeft.</h2>
-              <p>We stemmen ruwbouw, technieken en afwerking op elkaar af. Zo vermijdt u losse afspraken, dubbel werk en verrassingen onderweg.</p>
+              <p>Bij onze eigen vastgoedprojecten stemmen we indeling, technieken en afwerking al op elkaar af vóór de eerste werken. Zo bereiden we ook uw renovatie voor.</p>
+              <a class="text-link" href="./vastgoedontwikkeling.html">Bekijk onze aanpak voor vastgoedontwikkeling →</a>
             </div>
             <div class="services-grid">
                 ${[
-                  { number: '01', label: 'Totaalrenovatie', detail: 'Eén plan voor indeling, technieken, uitvoering en afwerking.', href: '#!/totaalrenovatie' },
-                  { number: '02', label: 'Badkamer', detail: 'Van leidingen en waterdichting tot meubels en tegelwerk.', href: '#!/badkamerrenovatie' },
-                  { number: '03', label: 'Keuken', detail: 'Een praktische indeling met correct geïntegreerde technieken.', href: '#!/keukenrenovatie' },
-                  { number: '04', label: 'Elektriciteit', detail: 'Nieuwe installaties, uitbreidingen en vernieuwing volgens de norm.', href: '#!/elektriciteit' },
-                  { number: '05', label: 'Sanitair', detail: 'Leidingen, toestellen en verwarming zorgvuldig geïnstalleerd.', href: '#!/sanitair' },
-                  { number: '06', label: 'Automatisatie', detail: 'Verlichting, klimaat, energie en beveiliging samen in Home Assistant.', href: '#!/automatisatie' },
-                  { number: '07', label: 'Hernieuwbare energie', detail: 'Energieoplossingen afgestemd op isolatie, verbruik en bestaande technieken.', href: '#!/hernieuwbare-energie' },
-                  { number: '08', label: 'Binnenafwerking', detail: 'Gyproc, schilderwerken en vloeren als verzorgd sluitstuk van de werken.', href: '#!/afwerking' },
-                  { number: '09', label: 'Nieuwbouw', detail: 'Van bouwplan en ruwbouw tot technieken, afwerking en oplevering.', href: '#!/nieuwbouw' }
+                  { number: '01', label: 'Totaalrenovatie', detail: 'Van technische voorbereiding tot een samenhangende uitvoering.', href: './totaalrenovatie.html' },
+                  { number: '02', label: 'Badkamer', detail: 'Van leidingen en waterdichting tot meubels en tegelwerk.', href: './badkamerrenovatie.html' },
+                  { number: '03', label: 'Keuken', detail: 'Een praktische indeling met correct geïntegreerde technieken.', href: './keukenrenovatie.html' },
+                  { number: '04', label: 'Elektriciteit', detail: 'Nieuwe installaties, uitbreidingen en vernieuwing volgens de norm.', href: './elektriciteit.html' },
+                  { number: '05', label: 'Sanitair', detail: 'Leidingen, toestellen en verwarming zorgvuldig geïnstalleerd.', href: './sanitair.html' },
+                  { number: '06', label: 'Automatisatie', detail: 'Verlichting, klimaat, energie en beveiliging samen in Home Assistant.', href: './automatisatie.html' },
+                  { number: '07', label: 'Hernieuwbare energie', detail: 'Energieoplossingen afgestemd op isolatie, verbruik en bestaande technieken.', href: './hernieuwbare-energie.html' },
+                  { number: '08', label: 'Binnenafwerking', detail: 'Gyproc, schilderwerken en vloeren als verzorgd sluitstuk van de werken.', href: './afwerking.html' },
+                  { number: '09', label: 'Nieuwbouw', detail: 'Van bouwplan en ruwbouw tot technieken, afwerking en oplevering.', href: './nieuwbouw.html' }
                 ].map(
                   (s) => html`
                     <a
@@ -908,7 +965,7 @@ export default customElements.define(
                 <div class="project-scope" aria-label="Onderdelen van het project">
                   <span>Keuken</span><span>Badkamer</span><span>Technieken</span><span>Afwerking</span>
                 </div>
-                <a class="featured-link" href="#!/realizations">Bekijk onze realisaties <span aria-hidden="true">&#8594;</span></a>
+                <a class="featured-link" href="./realizations.html">Bekijk onze realisaties <span aria-hidden="true">&#8594;</span></a>
               </div>
             </div>
             <figure class="featured-image">
@@ -918,7 +975,7 @@ export default customElements.define(
 
           <section class="project-selection" aria-label="Meer realisaties">
             <div class="project-grid">
-              <a class="project-card" href="#!/realizations">
+              <a class="project-card" href="./realizations.html">
                 <figure>
                   <img src="./assets/__realizations/oudebaan schulen/IMG-20201207-WA0019_1200x900.webp" alt="Afgewerkte badkamerrenovatie door Dimac in Schulen" width="1200" height="900" loading="lazy" decoding="async" />
                 </figure>
@@ -931,7 +988,7 @@ export default customElements.define(
                   <div class="project-card-footer"><span>Bekijk onze realisaties</span><span aria-hidden="true">&#8594;</span></div>
                 </div>
               </a>
-              <a class="project-card" href="#!/realizations">
+              <a class="project-card" href="./realizations.html">
                 <figure>
                   <img src="./assets/__realizations/oudebaan schulen/IMG_7618_1200x900.webp" alt="Uitgebreide en gerenoveerde woning door Dimac in Schulen" width="1200" height="900" loading="lazy" decoding="async" />
                 </figure>
@@ -951,12 +1008,12 @@ export default customElements.define(
             <div class="process-copy">
               <custom-eyebrow>Van idee tot oplevering</custom-eyebrow>
               <h2 id="process-title">Zo pakken we het aan.</h2>
-              <p>Goede uitvoering begint vóór de eerste werkdag. Daarom maken we keuzes, timing en verantwoordelijkheden vooraf helder.</p>
-              <a class="text-link" href="#!/werkwijze">Ontdek onze werkwijze <span aria-hidden="true">&#8594;</span></a>
+              <p>Een goede renovatie begint met inzicht in de woning, de technische mogelijkheden en de juiste volgorde van werken.</p>
+              <a class="text-link" href="./werkwijze.html">Ontdek onze werkwijze <span aria-hidden="true">&#8594;</span></a>
             </div>
             <div class="steps">
-              <div class="step"><span class="step-number">01</span><div><strong>We luisteren</strong><p>We brengen uw woning, wensen, budget en prioriteiten samen.</p></div></div>
-              <div class="step"><span class="step-number">02</span><div><strong>We maken een duidelijk plan</strong><p>Keuzes, timing en vakmensen worden afgestemd vóór de werken starten.</p></div></div>
+              <div class="step"><span class="step-number">01</span><div><strong>We luisteren</strong><p>We bespreken uw woning, plannen, budget en verwachtingen.</p></div></div>
+              <div class="step"><span class="step-number">02</span><div><strong>We maken een duidelijk plan</strong><p>Keuzes, timing en vakmensen worden afgestemd op wat technisch mogelijk is.</p></div></div>
               <div class="step"><span class="step-number">03</span><div><strong>We voeren uit en volgen op</strong><p>Eén verantwoordelijke bewaakt de werf, communiceert en levert verzorgd op.</p></div></div>
             </div>
           </section>
@@ -978,8 +1035,8 @@ export default customElements.define(
               </details>
               <details>
                 <summary>Mijn plannen zijn nog vaag. Heeft contact opnemen al zin?</summary>
-                <p>Zeker. We kunnen eerst bekijken wat dringend is, wat kan wachten en welke werken best samen gebeuren. Als er nog te veel onbekend is, kan een woningscan helpen.</p>
-                <p><a class="text-link" href="#!/woningscan">Meer over de woningscan</a></p>
+                <p>Zeker. De gratis Quickscan geeft online een eerste inzicht op basis van uw antwoorden. Voor een beoordeling van zichtbare onderdelen ter plaatse kunt u een woningscan aanvragen.</p>
+                <p><a class="text-link" href="./woningscan.html">Meer over de woningscan</a></p>
               </details>
             </div>
           </section>
@@ -988,9 +1045,9 @@ export default customElements.define(
             <div>
               <custom-eyebrow>Uw project</custom-eyebrow>
               <h2 id="closing-title">Uw project bespreken?</h2>
-              <p class="closing-copy">Vertel ons waar uw woning ligt en wat u wilt veranderen. Ook een eerste idee is een goed vertrekpunt.</p>
+              <p class="closing-copy">Of u nu een woning wilt kopen of renoveren: vertel ons wat u wilt bereiken. Samen bekijken we welke eerste stap past.</p>
             </div>
-            <a class="closing-action" href="#!/contact">Vertel ons over uw project</a>
+            <a class="closing-action" href="./contact.html">Vertel ons over uw project</a>
           </section>
         </main>
       `

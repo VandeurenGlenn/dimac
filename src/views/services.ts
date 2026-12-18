@@ -19,8 +19,8 @@ export default customElements.define(
         title: 'Totaalrenovatie',
         kicker: 'Renovatie',
         description:
-          'Indeling, ruwbouw, technieken en afwerking samengebracht in één uitvoerbare planning.',
-        href: '#!/totaalrenovatie',
+          'Van technische voorbereiding tot uitvoering: één plan waarin indeling, technieken en afwerking op elkaar aansluiten.',
+        href: './totaalrenovatie.html',
         icon: 'engineering'
       },
       {
@@ -28,7 +28,7 @@ export default customElements.define(
         kicker: 'Interieur',
         description:
           'Badkamers met logische indeling, degelijk sanitair en een afwerking die rust uitstraalt.',
-        href: '#!/badkamerrenovatie',
+        href: './badkamerrenovatie.html',
         icon: 'bathtub'
       },
       {
@@ -36,7 +36,7 @@ export default customElements.define(
         kicker: 'Interieur',
         description:
           'Keukens waarin materiaalkeuze, gebruiksgemak en technische integratie samenkomen.',
-        href: '#!/keukenrenovatie',
+        href: './keukenrenovatie.html',
         icon: 'kitchen'
       },
       {
@@ -44,7 +44,7 @@ export default customElements.define(
         kicker: 'Renovatie',
         description:
           'Meer ruimte creëren met een doordachte uitbreiding die logisch aansluit op uw woning.',
-        href: '#!/totaalrenovatie',
+        href: './totaalrenovatie.html',
         icon: 'add_home'
       },
       {
@@ -52,7 +52,7 @@ export default customElements.define(
         kicker: 'Technieken',
         description:
           'Van nieuwe installaties tot vernieuwing en uitbreiding, helder en veilig uitgevoerd.',
-        href: '#!/elektriciteit',
+        href: './elektriciteit.html',
         icon: 'bolt'
       },
       {
@@ -60,7 +60,7 @@ export default customElements.define(
         kicker: 'Technieken',
         description:
           'Sanitaire installaties en renovaties met aandacht voor comfort, detail en betrouwbare werking.',
-        href: '#!/sanitair',
+        href: './sanitair.html',
         icon: 'water_drop'
       },
       {
@@ -68,7 +68,7 @@ export default customElements.define(
         kicker: 'Slim wonen',
         description:
           'Verlichting, klimaat, energie en beveiliging samengebracht in Home Assistant.',
-        href: '#!/automatisatie',
+        href: './automatisatie.html',
         icon: 'settings'
       },
       {
@@ -76,7 +76,7 @@ export default customElements.define(
         kicker: 'Duurzaamheid',
         description:
           'Energieoplossingen die rendement combineren met een nette technische integratie in het geheel.',
-        href: '#!/hernieuwbare-energie',
+        href: './hernieuwbare-energie.html',
         icon: 'solar_power'
       },
       {
@@ -84,7 +84,7 @@ export default customElements.define(
         kicker: 'Afwerking',
         description:
           'Vloeren, schilderwerken en gyproc omkastingen — alle afwerking strak weggewerkt in één traject.',
-        href: '#!/afwerking',
+        href: './afwerking.html',
         icon: 'format_paint'
       }
     ]
@@ -346,9 +346,9 @@ export default customElements.define(
             <div class="intro-copy">
               <span class="eyebrow">Onze diensten</span>
               <h1>Van eerste ingreep tot volledige renovatie.</h1>
-              <p>Kies één gerichte dienst of laat het volledige traject coördineren. We stemmen werkzaamheden op elkaar af en maken vooraf duidelijk wat binnen uw project hoort.</p>
+              <p>Een totaalrenovatie vraagt inzicht, technische voorbereiding en afstemming tussen de werken. Ook voor een afzonderlijke ingreep bekijken we samen wat binnen uw project past.</p>
               <div class="intro-actions">
-                <a class="intro-cta" href="#!/contact">Bespreek uw project</a>
+                <a class="intro-cta" href="./contact.html">Bespreek uw project</a>
               </div>
             </div>
             <figure class="intro-media">
@@ -365,9 +365,9 @@ export default customElements.define(
           </section>
 
           <section class="process" aria-label="Onze aanpak">
-            <article><strong>01 · Bekijken</strong><p>We onderzoeken de bestaande toestand, uw wensen en de afhankelijkheden tussen de werken.</p></article>
-            <article><strong>02 · Afstemmen</strong><p>U krijgt een duidelijke scope, materiaalkeuzes en een planning die uitvoerbaar is.</p></article>
-            <article><strong>03 · Realiseren</strong><p>De werken worden gecoördineerd, gecontroleerd en samen met u opgeleverd.</p></article>
+            <article><strong>01 · Bekijken</strong><p>We bespreken uw woning en plannen en bekijken de technische mogelijkheden en beperkingen.</p></article>
+            <article><strong>02 · Afstemmen</strong><p>U krijgt duidelijkheid over de werken, de planning en wat binnen de opdracht valt.</p></article>
+            <article><strong>03 · Realiseren</strong><p>We stemmen vakmensen en werkzaamheden op elkaar af en overlopen het resultaat samen.</p></article>
           </section>
 
           <div class="card-container">
