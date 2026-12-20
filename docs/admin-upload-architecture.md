@@ -1,5 +1,7 @@
 # Admin Upload Architecture
 
+Dit was het oorspronkelijke voorstel. De implementatie en hostingopzet staan bij [Dimac Assets](https://github.com/VandeurenGlenn/asset-app).
+
 ## Doel
 
 De huidige adminroute `#!/admin` is geschikt voor lokaal beheer in een statische GitHub Pages workflow, maar niet als volwaardige productiebeveiliging. Dit document beschrijft de aanbevolen server-backed opvolger.

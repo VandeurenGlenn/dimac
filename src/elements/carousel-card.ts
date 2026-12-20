@@ -1,5 +1,6 @@
 import { LiteElement, property, html, css, query } from '@vandeurenglenn/lite'
 import './carousel.js'
+import type { GalleryImage } from '../realization-assets.js'
 import { CustomCarousel } from './carousel.js'
 import styles from './styles/carousel-card.css' with { type: 'css' }
 export class CustomCarouselCard extends LiteElement {
@@ -7,7 +8,7 @@ export class CustomCarouselCard extends LiteElement {
   @property({ type: String }) accessor kicker = ''
   @property({ type: String }) accessor description = ''
   @property({ type: String }) accessor href = ''
-  @property({ type: Array }) accessor images: string[] = []
+  @property({ type: Array }) accessor images: GalleryImage[] = []
 
   @query('custom-carousel') accessor carousel!: CustomCarousel
 

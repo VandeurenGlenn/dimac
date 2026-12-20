@@ -1,5 +1,10 @@
 # dimac
 
+## Dimac Assets
+
+De aparte [mediabibliotheek](https://github.com/VandeurenGlenn/asset-app) beheert foto's voor meerdere
+websites. Dimac Realisaties leest de gepubliceerde fotolijst.
+
 ## Navigatie en Quickscan
 
 De build maakt voor elke bestaande pagina een afzonderlijk HTML-bestand in

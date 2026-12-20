@@ -111,6 +111,14 @@ await Promise.all(
 )
 
 let indexHTML = await readFile('src/index.html', 'utf8')
+if (process.env.DIMAC_ASSETS_ORIGIN) {
+  const assetsOrigin = new URL(process.env.DIMAC_ASSETS_ORIGIN)
+  const local = ['localhost', '127.0.0.1'].includes(assetsOrigin.hostname)
+  if (assetsOrigin.protocol !== 'https:' && !(local && assetsOrigin.protocol === 'http:')) {
+    throw new Error('DIMAC_ASSETS_ORIGIN vereist HTTPS of HTTP op localhost')
+  }
+  indexHTML = indexHTML.replace('content="https://assets.dimac.be"', () => `content="${assetsOrigin.origin}"`)
+}
 
 if (isProduction) {
   const serviceWorkerScript = `<script>

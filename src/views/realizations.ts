@@ -3,6 +3,7 @@ import { html, LiteElement, property } from '@vandeurenglenn/lite'
 import './../elements/carousel-card.js'
 import { CustomCarouselCard } from './../elements/carousel-card.js'
 import './../elements/section.js'
+import type { GalleryImage, RealizationsManifest } from '../realization-assets.js'
 export default customElements.define(
   'realizations-view',
   class extends LiteElement {
@@ -11,6 +12,8 @@ export default customElements.define(
       string,
       string[]
     > = {}
+
+    @property({ type: Object, consumes: 'managedRealizations' }) accessor managedManifest: RealizationsManifest | null = null
 
     private loadedResolve!: (value: boolean) => void
     loaded = new Promise<boolean>((resolve) => {
@@ -23,7 +26,7 @@ export default customElements.define(
     }
 
     async onChange(propertyKey: string, value: any): Promise<void> {
-      if (propertyKey === 'manifest') {
+      if (propertyKey === 'manifest' || propertyKey === 'managedManifest') {
         await (this.shadowRoot?.querySelector('custom-carousel-card') as CustomCarouselCard | null)
           ?.loaded
         this.loadedResolve(true)
@@ -51,7 +54,7 @@ export default customElements.define(
       return 'Uitgevoerd project'
     }
 
-    #projectDescription(value: string, images: string[]) {
+    #projectDescription(value: string, images: GalleryImage[]) {
       const lower = value.toLowerCase()
       const imageCount = images?.length || 0
       if (lower.includes('postbaan')) {
@@ -70,7 +73,7 @@ export default customElements.define(
     }
 
     #sortedProjects() {
-      return Object.entries(this.manifest || {}).sort(([left], [right]) =>
+      return Object.entries(this.managedManifest ?? this.manifest ?? {}).sort(([left], [right]) =>
         left.localeCompare(right, 'nl')
       )
     }
@@ -197,7 +200,7 @@ export default customElements.define(
                 html` <custom-carousel-card
                   .title=${this.#formatTitle(key)}
                   .kicker=${this.#projectKicker(key)}
-                  .description=${this.#projectDescription(key, value as string[])}
+                  .description=${this.#projectDescription(key, value)}
                   .images=${value}></custom-carousel-card>`
             )}
           </span>

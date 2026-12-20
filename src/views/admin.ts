@@ -98,8 +98,7 @@ export default customElements.define(
           }
 
           .intro,
-          .admin-panel,
-          .security-panel {
+          .admin-panel {
             background: var(--md-sys-color-surface);
             border: var(--surface-border);
             border-radius: var(--panel-radius);
@@ -109,7 +108,6 @@ export default customElements.define(
 
           .intro,
           .admin-panel,
-          .security-panel,
           .admin-toolbar {
             display: grid;
             gap: 16px;
@@ -213,12 +211,13 @@ export default customElements.define(
         <main>
           <section class="intro">
             <span class="eyebrow">Verborgen route</span>
-            <h4>Adminbeheer voor beelden en projectmappen via /admin.html.</h4>
+            <h4>Mediabeheer voor Dimac</h4>
             <p>
               Deze route staat bewust niet in de publieke navigatie. Pas na een geldige admin-login worden de
               beheercomponenten lazy-loaded en kan je lokale assets beheren.
             </p>
             <div class="action-row">
+              <a class="ghost-link" href="https://assets.dimac.be/">Open Dimac Assets</a>
               <a
                 class="ghost-link"
                 href="./realizations.html">
@@ -231,7 +230,7 @@ export default customElements.define(
           <section class="admin-panel">
             <div class="admin-toolbar">
               <span class="eyebrow">Beheer</span>
-              <h5>Image manager</h5>
+              <h5>Lokale projectmappen</h5>
               <p>
                 De huidige manager werkt nog lokaal op de gekozen src/assets-map, zodat je bestaande Rollup-build de
                 afgeleide webp-bestanden en het manifest kan blijven genereren. Uploaden kan via picker of
@@ -274,20 +273,6 @@ export default customElements.define(
             ${this.adminMessage ? html`<p class="admin-note">${this.adminMessage}</p>` : ''}
           </section>
 
-          <section class="security-panel">
-            <span class="eyebrow">Volgende stap</span>
-            <h5>Server-backed variant</h5>
-            <p>
-              Voor echte productiebeveiliging is de client-side hashgate niet genoeg. De uitwerking staat klaar in
-              docs/admin-upload-architecture.md en vertrekt van HttpOnly sessies, een aparte upload-API en opslag buiten
-              GitHub Pages.
-            </p>
-            <ul>
-              <li>Admin-auth via server of edge backend in plaats van sessionStorage.</li>
-              <li>Uploads via gevalideerde API met logging, rate limiting en rolcontrole.</li>
-              <li>Publiek manifest losgekoppeld van lokale bestandsselectie.</li>
-            </ul>
-          </section>
         </main>
       `
     }

@@ -9,7 +9,8 @@
     "watch": "rollup -c -w",
     "build": "cross-env NODE_ENV=production rollup -c",
     "test:quickscan": "node --test tests/quickscan.test.mjs",
-    "test:mpa": "node --test tests/mpa.test.mjs"
+    "test:mpa": "node --test tests/mpa.test.mjs",
+    "test:realization-assets": "node --test tests/realization-assets.test.mjs"
   },
   "description": "Website van Dimac BV — renovatie, technieken en afwerking in regio Diest",
   "repository": "https://github.com/vandeurenglenn/dimac",

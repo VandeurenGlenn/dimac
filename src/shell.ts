@@ -8,6 +8,7 @@ import './elements/drawer.js'
 import './elements/footer.js'
 import { DimacDrawer } from './elements/drawer.js'
 import { routeMeta } from './route-meta.js'
+import { fetchRealizationAssets, type RealizationsManifest } from './realization-assets.js'
 
 export class DimacShell extends LiteElement {
   static #views = new Set([
@@ -57,6 +58,8 @@ export class DimacShell extends LiteElement {
     string,
     string[]
   > = {}
+
+  @property({ type: Object, provides: 'managedRealizations' }) accessor managedRealizations: RealizationsManifest | null = null
 
   @property({ type: Object, provides: 'keepitPreview' }) accessor keepitPreview: unknown = null
 
@@ -153,10 +156,22 @@ export class DimacShell extends LiteElement {
 
     this.main?.scrollTo(0, 0)
 
-    if (route === 'realizations' || route === 'admin') {
-      const response = await fetch('./realizations-manifest.json')
-      if (response.ok) {
-        this.realizationsManifest = await response.json()
+    if (route === 'realizations') {
+      const origin = document.querySelector<HTMLMetaElement>('meta[name="dimac-assets"]')?.content
+      if (origin) {
+        try {
+          this.managedRealizations = await fetchRealizationAssets(origin)
+        } catch {
+          this.managedRealizations = null
+        }
+      }
+    }
+    if (route === 'admin' || (route === 'realizations' && !this.managedRealizations)) {
+      try {
+        const response = await fetch('./realizations-manifest.json')
+        if (response.ok) this.realizationsManifest = await response.json()
+      } catch {
+        this.realizationsManifest = {}
       }
     }
 

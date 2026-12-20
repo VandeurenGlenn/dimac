@@ -1,5 +1,7 @@
 import { html, property, LiteElement, query } from '@vandeurenglenn/lite'
 import '@vandeurenglenn/lite-elements/icon-button.js'
+import { ifDefined } from 'lit-html/directives/if-defined.js'
+import type { GalleryImage } from '../realization-assets.js'
 import styles from './styles/carousel.css' with { type: 'css' }
 
 const DEFAULT_GLOW_RGB = '168, 84, 39'
@@ -8,7 +10,7 @@ const dominantColorCache = new Map<string, string>()
 export class CustomCarousel extends LiteElement {
   @query('img') accessor firstImage!: HTMLImageElement
   @property({ type: Number }) accessor carouselIndex = 0
-  @property({ type: Array }) accessor images: string[] = []
+  @property({ type: Array }) accessor images: GalleryImage[] = []
   @property({ type: String }) accessor label = 'Project van Dimac'
   @property({ type: Boolean, reflect: true }) accessor fullscreen = false
   @property({ type: Boolean, reflect: true }) accessor paused = false
@@ -129,7 +131,11 @@ export class CustomCarousel extends LiteElement {
       return
     }
 
-    this.#applyDominantColor(this.#extractDominantColor(image))
+    try {
+      this.#applyDominantColor(this.#extractDominantColor(image))
+    } catch {
+      this.#applyDominantColor()
+    }
   }
 
   #emitSlideChange() {
@@ -173,6 +179,7 @@ export class CustomCarousel extends LiteElement {
   }
 
   firstRender() {
+    this.firstImage?.addEventListener('error', () => this.loadedResolve(true), { once: true })
     this.firstImage?.addEventListener('load', () => {
       // Ensure the first image is fully loaded before starting the carousel
       this.loadedResolve(true)
@@ -283,21 +290,30 @@ export class CustomCarousel extends LiteElement {
           type="tonal"></custom-icon-button>
 
         ${this.images?.map(
-          (image: string, index: number) => html`
-            <img
-              loading="lazy"
-              fetchpriority="low"
-              decoding="async"
-              aria-hidden=${this.carouselIndex === index ? 'false' : 'true'}
-              src="${image}"
-              class="${index === 0 ? 'first' : ''}"
-              alt="${this.label}, foto ${index + 1} van ${this.images?.length || 0}" />
-          `
+          (image, index) => {
+            const managed = typeof image !== 'string'
+            const largest = managed ? image.variants[image.variants.length - 1] : undefined
+            return html`
+              <img
+                loading="lazy"
+                fetchpriority="low"
+                decoding="async"
+                aria-hidden=${this.carouselIndex === index ? 'false' : 'true'}
+                crossorigin=${ifDefined(managed ? 'anonymous' : undefined)}
+                width=${ifDefined(largest?.width)}
+                height=${ifDefined(largest?.height)}
+                sizes=${ifDefined(managed ? (this.fullscreen ? '100vw' : '(max-width: 800px) 100vw, (max-width: 1200px) 50vw, (max-width: 1500px) 33vw, 320px') : undefined)}
+                srcset=${ifDefined(managed ? image.variants.map(({ url, width }) => `${url} ${width}w`).join(', ') : undefined)}
+                src=${managed ? largest?.url : image}
+                class=${index === 0 ? 'first' : ''}
+                alt=${(managed && image.alt) || `${this.label}, foto ${index + 1} van ${this.images?.length || 0}`} />
+            `
+          }
         )}
       </div>
       <div class="indicators">
         ${this.images?.map(
-          (_image: string, index: number) => html`
+          (_image, index) => html`
             <div
               class="indicator-wrapper"
               role="button"

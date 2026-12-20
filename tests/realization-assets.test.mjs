@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { fetchRealizationAssets } from '../src/realization-assets.ts'
+
+test('Dimac accepts published responsive image descriptors and rejects off-origin image URLs', async (t) => {
+  const base = 'https://assets.dimac.be'
+  const url = base + '/media/9a688156-f842-4d81-9a05-38d450729c79/320.webp'
+  const photo = { alt: 'Afwerking', variants: [{ width: 320, height: 240, url }] }
+  const projects = [{ title: 'postbaan schaffen', photos: [photo] }]
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ version: 1, projects }))
+  assert.deepEqual(await fetchRealizationAssets(base), { 'postbaan schaffen': [photo] })
+  assert.equal(fetch.mock.calls[0].arguments[0].href, base + '/feeds/dimac/realisaties.json')
+  photo.variants[0].url = url.replace(base, 'https://other.invalid')
+  await assert.rejects(() => fetchRealizationAssets(base), /Ongeldig fotoformaat/)
+  projects.length = 0
+  assert.deepEqual(await fetchRealizationAssets(base), {})
+})

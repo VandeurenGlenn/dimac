@@ -37,6 +37,7 @@ jobs:
           node-version: 24
           cache: 'npm'
       - run: npm ci
+      - run: npm run test:realization-assets
       - name: Refresh Google reviews
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
