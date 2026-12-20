@@ -217,7 +217,7 @@ export default customElements.define(
               beheercomponenten lazy-loaded en kan je lokale assets beheren.
             </p>
             <div class="action-row">
-              <a class="ghost-link" href="https://assets.dimac.be/">Open Dimac Assets</a>
+              <a class="ghost-link" href="https://beheer-assets.dimac.be/">Open Dimac Assets</a>
               <a
                 class="ghost-link"
                 href="./realizations.html">
