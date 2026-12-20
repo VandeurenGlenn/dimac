@@ -9,8 +9,10 @@ type FeedPhoto = { alt?: unknown; variants?: unknown }
 type FeedVariant = { url?: unknown; width?: unknown; height?: unknown }
 
 export async function fetchRealizationAssets(base: string): Promise<RealizationsManifest> {
-  const origin = new URL(base).origin
-  const response = await fetch(new URL('/feeds/dimac/realisaties.json', origin), {
+  const root = new URL(base)
+  if (!root.pathname.endsWith('/')) root.pathname += '/'
+  const mediaPath = new URL('media/', root).pathname
+  const response = await fetch(new URL('feeds/dimac/realisaties.json', root), {
     signal: AbortSignal.timeout(3500),
     credentials: 'omit'
   })
@@ -33,14 +35,16 @@ export async function fetchRealizationAssets(base: string): Promise<Realizations
       let previousWidth = 0
       const variants = photo.variants.map((variant: FeedVariant | null) => {
         const { url, width, height } = variant ?? {}
-        if (typeof url !== 'string' || new URL(url).origin !== origin ||
-            !/^\/media\/[a-f0-9-]{36}\/\d{1,4}\.webp$/.test(new URL(url).pathname) ||
+        const location = typeof url === 'string' ? new URL(url) : null
+        if (!location || location.origin !== root.origin || location.username || location.password ||
+            !location.pathname.startsWith(mediaPath) ||
+            !/^[a-f0-9-]{36}\/\d{1,4}\.webp$/.test(location.pathname.slice(mediaPath.length)) ||
             typeof width !== 'number' || !Number.isInteger(width) || width <= previousWidth || width > 1200 ||
             typeof height !== 'number' || !Number.isInteger(height) || height <= 0) {
           throw new Error('Ongeldig fotoformaat')
         }
         previousWidth = width
-        return { url, width, height }
+        return { url: location.href, width, height }
       })
       return { alt: photo.alt, variants }
     }))

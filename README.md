@@ -3,7 +3,9 @@
 ## Dimac Assets
 
 De aparte [mediabibliotheek](https://github.com/VandeurenGlenn/asset-app) beheert foto's voor meerdere
-websites. Dimac Realisaties leest de gepubliceerde fotolijst.
+websites. Dimac Realisaties leest de fotolijst op assets.dimac.be of uit de
+[GitHub Pages-publicatie](https://vandeurenglenn.github.io/dimac-assets-public/).
+De ingebouwde fotolijst blijft beschikbaar bij een storing.
 
 ## Navigatie en Quickscan
 
