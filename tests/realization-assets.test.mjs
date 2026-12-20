@@ -26,3 +26,14 @@ test('Dimac accepts the GitHub Pages project path and rejects neighboring paths'
   picture.url = picture.url.replace('/dimac-assets-public/', '/another-project/')
   await assert.rejects(() => fetchRealizationAssets(base), /Ongeldig fotoformaat/)
 })
+
+test('Dimac accepts configurable WebP widths and static vector assets', async (t) => {
+  const base = 'https://assets.dimac.be'
+  const asset = base + '/media/9a688156-f842-4d81-9a05-38d450729c79/'
+  const photos = [
+    { alt: 'Afwerking', variants: [{ width: 2400, height: 1600, url: asset + '2400.webp' }] },
+    { alt: 'Logo', variants: [{ width: 200, height: 100, url: asset + 'vector.svg' }] }
+  ]
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ version: 1, projects: [{ title: 'Postbaan', photos }] }))
+  assert.deepEqual(await fetchRealizationAssets(base), { Postbaan: photos })
+})

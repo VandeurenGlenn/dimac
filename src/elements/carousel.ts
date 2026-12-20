@@ -292,6 +292,7 @@ export class CustomCarousel extends LiteElement {
         ${this.images?.map(
           (image, index) => {
             const managed = typeof image !== 'string'
+            const responsive = managed && image.variants.length > 1
             const largest = managed ? image.variants[image.variants.length - 1] : undefined
             return html`
               <img
@@ -302,8 +303,8 @@ export class CustomCarousel extends LiteElement {
                 crossorigin=${ifDefined(managed ? 'anonymous' : undefined)}
                 width=${ifDefined(largest?.width)}
                 height=${ifDefined(largest?.height)}
-                sizes=${ifDefined(managed ? (this.fullscreen ? '100vw' : '(max-width: 800px) 100vw, (max-width: 1200px) 50vw, (max-width: 1500px) 33vw, 320px') : undefined)}
-                srcset=${ifDefined(managed ? image.variants.map(({ url, width }) => `${url} ${width}w`).join(', ') : undefined)}
+                sizes=${ifDefined(responsive ? (this.fullscreen ? '100vw' : '(max-width: 800px) 100vw, (max-width: 1200px) 50vw, (max-width: 1500px) 33vw, 320px') : undefined)}
+                srcset=${ifDefined(responsive ? image.variants.map(({ url, width }) => `${url} ${width}w`).join(', ') : undefined)}
                 src=${managed ? largest?.url : image}
                 class=${index === 0 ? 'first' : ''}
                 alt=${(managed && image.alt) || `${this.label}, foto ${index + 1} van ${this.images?.length || 0}`} />

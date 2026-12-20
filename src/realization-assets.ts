@@ -33,14 +33,18 @@ export async function fetchRealizationAssets(base: string): Promise<Realizations
       }
 
       let previousWidth = 0
-      const variants = photo.variants.map((variant: FeedVariant | null) => {
+      const files = photo.variants
+      const variants = files.map((variant: FeedVariant | null) => {
         const { url, width, height } = variant ?? {}
         const location = typeof url === 'string' ? new URL(url) : null
+        const media = location?.pathname.slice(mediaPath.length) ?? ''
+        const svg = media.endsWith('/vector.svg')
         if (!location || location.origin !== root.origin || location.username || location.password ||
             !location.pathname.startsWith(mediaPath) ||
-            !/^[a-f0-9-]{36}\/\d{1,4}\.webp$/.test(location.pathname.slice(mediaPath.length)) ||
-            typeof width !== 'number' || !Number.isInteger(width) || width <= previousWidth || width > 1200 ||
-            typeof height !== 'number' || !Number.isInteger(height) || height <= 0) {
+            !/^[a-f0-9-]{36}\/(?:\d{1,4}\.webp|vector\.svg)$/.test(media) ||
+            typeof width !== 'number' || !Number.isSafeInteger(width) || width <= previousWidth ||
+            (svg ? files.length !== 1 : width > 4096) ||
+            typeof height !== 'number' || !Number.isSafeInteger(height) || height <= 0) {
           throw new Error('Ongeldig fotoformaat')
         }
         previousWidth = width
