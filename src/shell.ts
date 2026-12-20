@@ -159,11 +159,13 @@ export class DimacShell extends LiteElement {
     if (route === 'realizations') {
       const config = document.querySelector<HTMLMetaElement>('meta[name="dimac-assets"]')
       const sources = [...new Set([config?.content, config?.dataset.fallback].filter((source): source is string => Boolean(source)))]
-      if (sources.length) {
+      this.managedRealizations = null
+      for (const source of sources) {
         try {
-          this.managedRealizations = await Promise.any(sources.map(fetchRealizationAssets))
+          this.managedRealizations = await fetchRealizationAssets(source)
+          break
         } catch {
-          this.managedRealizations = null
+          // A failed request can fall back to the next published copy.
         }
       }
     }
